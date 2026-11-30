@@ -51,6 +51,7 @@ export function loadLocalState() {
         logs: [],
         customScripts: [],
         favorites: ['calm-body-fewest-words', 'true-boundary-what-i-will-do', 'two-things-are-true'],
+        chipUsage: {},
       };
     }
     const parsed = JSON.parse(raw);
@@ -82,6 +83,8 @@ export function loadLocalState() {
       logs: Array.isArray(parsed.logs) ? parsed.logs : [],
       customScripts: Array.isArray(parsed.customScripts) ? parsed.customScripts : [],
       favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
+      chipUsage:
+        parsed.chipUsage && typeof parsed.chipUsage === 'object' ? parsed.chipUsage : {},
     };
   } catch {
     return {
@@ -89,6 +92,7 @@ export function loadLocalState() {
       logs: [],
       customScripts: [],
       favorites: [],
+      chipUsage: {},
     };
   }
 }

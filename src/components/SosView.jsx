@@ -3,15 +3,20 @@ import { ArrowLeft, Moon, PlusCircle, Sparkles } from 'lucide-react';
 import { TRIGGERS, formatScript, getTriggerById } from '../data/strategies';
 import { getRankedStrategiesForMoment } from '../lib/insights';
 import BreathingAnchor from './BreathingAnchor';
+import QuickSituationMatcher from './QuickSituationMatcher';
 import StrategyCard from './StrategyCard';
 
 export default function SosView({
   profile,
+  activeParentName,
   allStrategies,
   logs,
   favorites,
+  chipUsage,
+  onRecordChipUsage,
   onToggleFav,
   onOpenLogSheet,
+  onAddCustomScript,
   onDeleteCustomScript,
 }) {
   const [selectedTriggerId, setSelectedTriggerId] = useState(null);
@@ -51,9 +56,25 @@ export default function SosView({
           <div className="page-intro">
             <h1 className="page-title">What’s happening right now?</h1>
             <p className="page-subtitle">
-              Tap the closest moment for fast, calm scripts tailored to {profile.childName || 'Liam'}.
+              Type or tap quick checkboxes below, or pick a moment for {profile.childName || 'Liam'}.
             </p>
           </div>
+
+          {/* V2.0 Quick Situation Matcher (Manual Input + 6 Adaptive Chips) */}
+          <QuickSituationMatcher
+            profile={profile}
+            activeParentName={activeParentName}
+            allStrategies={allStrategies}
+            logs={logs}
+            favorites={favorites}
+            chipUsage={chipUsage}
+            isTired={isTired}
+            onRecordChipUsage={onRecordChipUsage}
+            onToggleFav={onToggleFav}
+            onOpenLogSheet={onOpenLogSheet}
+            onAddCustomScript={onAddCustomScript}
+            onDeleteCustomScript={onDeleteCustomScript}
+          />
 
           {/* Tired Modifier Toggle */}
           <button

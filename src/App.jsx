@@ -60,7 +60,7 @@ export default function App() {
     saveDevicePrefs(devicePrefs);
   }, [devicePrefs]);
 
-  const { profile, logs, customScripts, favorites } = familyState;
+  const { profile, logs, customScripts, favorites, chipUsage = {} } = familyState;
   const latestStateRef = useRef(familyState);
   useEffect(() => {
     latestStateRef.current = familyState;
@@ -116,6 +116,7 @@ export default function App() {
             : await pullFamilyFromCloud(current.profile.familyCode, current.profile);
         if (result && result.connected) {
           setFamilyState((prev) => ({
+            ...prev,
             profile: result.profile || prev.profile,
             logs: result.logs,
             customScripts: result.customScripts,
@@ -183,6 +184,17 @@ export default function App() {
     setDevicePrefs((prev) => ({ ...prev, activeChildId: next.id }));
     showToast(`Switched to ${next.name} (${next.age})`);
   };
+
+  const handleRecordChipUsage = useCallback((chipIds) => {
+    if (!Array.isArray(chipIds) || chipIds.length === 0) return;
+    setFamilyState((prev) => {
+      const nextUsage = { ...(prev.chipUsage || {}) };
+      for (const id of chipIds) {
+        nextUsage[id] = (Number(nextUsage[id]) || 0) + 1;
+      }
+      return { ...prev, chipUsage: nextUsage };
+    });
+  }, []);
 
   const handleSaveLog = async (newLog) => {
     setFamilyState((prev) => ({
@@ -405,13 +417,17 @@ export default function App() {
           {activeTab === 'sos' && (
             <SosView
               profile={activeChildProfile}
+              activeParentName={activeParentName}
               allStrategies={allStrategies}
               logs={activeChildLogs}
               favorites={favorites}
+              chipUsage={chipUsage}
+              onRecordChipUsage={handleRecordChipUsage}
               onToggleFav={handleToggleFav}
               onOpenLogSheet={(data) =>
                 setLogSheetData({ ...data, childId: activeChild.id })
               }
+              onAddCustomScript={handleAddCustomScript}
               onDeleteCustomScript={handleDeleteCustomScript}
             />
           )}
