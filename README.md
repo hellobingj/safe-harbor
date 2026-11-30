@@ -2,7 +2,7 @@
 
 A calm, mobile-first Progressive Web App inspired by attachment- and connection-based parenting principles (*Good Inside*), designed for high-stress, one-handed moments with young kids.
 
-**Live App:** https://iambingjiang-maker.github.io/safe-harbor/
+**Live App:** https://hellobingj.github.io/safe-harbor/
 
 ---
 
