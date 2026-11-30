@@ -268,10 +268,13 @@ export default function QuickSituationMatcher({
             borderTop: '1px solid var(--border-soft)',
           }}
         >
-          <div className="section-header">
+          <div className="section-header" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 2 }}>
             <span className="section-label">
               Best Right Now
               {matchResult.matchSummary ? ` · ${matchResult.matchSummary}` : ''}
+            </span>
+            <span style={{ fontSize: '0.73rem', color: 'var(--ink-muted)' }}>
+              Backed by Dr. Becky’s <em>Good Inside</em> & clinical child development (sources cited on each card)
             </span>
           </div>
 

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
+  BookOpen,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
@@ -135,14 +136,39 @@ export default function StrategyCard({
         </div>
       )}
 
-      {/* Collapsible Why + Avoid */}
+      {/* Always-visible Good Inside Source Citation */}
+      {strategy.source && (
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'flex-start',
+            gap: 6,
+            fontSize: '0.75rem',
+            color: 'var(--sage-700)',
+            background: 'var(--sage-50)',
+            padding: '7px 10px',
+            borderRadius: 'var(--radius-sm)',
+            lineHeight: 1.38,
+          }}
+        >
+          <BookOpen size={13} style={{ flexShrink: 0, marginTop: 2 }} />
+          <span>
+            <strong>Source:</strong> {strategy.source.book}
+            {strategy.source.media ? ` · ${strategy.source.media}` : ''}
+          </span>
+        </div>
+      )}
+
+      {/* Collapsible Why + Science + Avoid */}
       <button
         type="button"
         className="expand-toggle"
         onClick={() => setDetailsOpen((o) => !o)}
       >
         {detailsOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-        {detailsOpen ? 'Hide why it works & what to avoid' : 'Why it works & what to avoid'}
+        {detailsOpen
+          ? 'Hide why it works, science & what to avoid'
+          : 'Why it works, science & what to avoid'}
       </button>
 
       {detailsOpen && (
@@ -151,6 +177,12 @@ export default function StrategyCard({
             <div className="strategy-detail">
               <div className="detail-heading">Most Generous Interpretation</div>
               <p className="detail-text">{formatScript(strategy.mgi, childName)}</p>
+            </div>
+          )}
+          {strategy.source?.science && (
+            <div className="strategy-detail">
+              <div className="detail-heading">Developmental Science Backing</div>
+              <p className="detail-text">{strategy.source.science}</p>
             </div>
           )}
           {Array.isArray(strategy.avoid) && strategy.avoid.length > 0 && (

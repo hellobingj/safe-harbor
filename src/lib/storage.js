@@ -52,6 +52,9 @@ export function loadLocalState() {
         customScripts: [],
         favorites: ['calm-body-fewest-words', 'true-boundary-what-i-will-do', 'two-things-are-true'],
         chipUsage: {},
+        growthLogs: [],
+        growthCustomTracks: [],
+        growthStages: {},
       };
     }
     const parsed = JSON.parse(raw);
@@ -85,6 +88,14 @@ export function loadLocalState() {
       favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
       chipUsage:
         parsed.chipUsage && typeof parsed.chipUsage === 'object' ? parsed.chipUsage : {},
+      growthLogs: Array.isArray(parsed.growthLogs) ? parsed.growthLogs : [],
+      growthCustomTracks: Array.isArray(parsed.growthCustomTracks)
+        ? parsed.growthCustomTracks
+        : [],
+      growthStages:
+        parsed.growthStages && typeof parsed.growthStages === 'object'
+          ? parsed.growthStages
+          : {},
     };
   } catch {
     return {
@@ -93,6 +104,9 @@ export function loadLocalState() {
       customScripts: [],
       favorites: [],
       chipUsage: {},
+      growthLogs: [],
+      growthCustomTracks: [],
+      growthStages: {},
     };
   }
 }
@@ -211,6 +225,93 @@ function mapScriptToDb(script, familyCode) {
   };
 }
 
+// ── Growth <-> Cloud row mappers (syncs seamlessly over existing Moments & CustomScripts tabs) ──
+
+function mapGrowthLogToCloudLog(entry) {
+  const outcome =
+    entry.kind === 'win' ? 'helped' : entry.kind === 'practiced' ? 'somewhat' : 'escalated';
+  return {
+    id: entry.id,
+    createdAt: entry.createdAt,
+    parentName: entry.parentName || 'Mom',
+    childId: entry.childId || 'child1',
+    childName: entry.childName || 'Liam',
+    triggerId: 'growth-checkin',
+    strategyId: entry.trackId,
+    strategyTitle: entry.trackTitle,
+    outcome,
+    wasTired: false,
+    wasFlooded: false,
+    contextTags: [entry.kind || 'practiced'],
+    notes: entry.notes || '',
+  };
+}
+
+function mapCloudLogToGrowthLog(log) {
+  const tagKind = Array.isArray(log.contextTags) ? log.contextTags[0] : null;
+  const kind =
+    tagKind === 'win' || tagKind === 'practiced' || tagKind === 'tough'
+      ? tagKind
+      : log.outcome === 'helped'
+        ? 'win'
+        : log.outcome === 'somewhat'
+          ? 'practiced'
+          : 'tough';
+  return {
+    id: log.id,
+    createdAt: log.createdAt,
+    parentName: log.parentName || 'Mom',
+    childId: log.childId || 'child1',
+    childName: log.childName || 'Liam',
+    trackId: log.strategyId,
+    trackTitle: log.strategyTitle,
+    kind,
+    notes: log.notes || '',
+  };
+}
+
+function splitCloudData(rawLogs = [], rawScripts = []) {
+  const logs = [];
+  const growthLogs = [];
+  for (const row of rawLogs) {
+    if (row.triggerId === 'growth-checkin') {
+      growthLogs.push(mapCloudLogToGrowthLog(row));
+    } else {
+      logs.push(row);
+    }
+  }
+
+  const customScripts = [];
+  const growthCustomTracks = [];
+  let growthStages = null;
+
+  for (const row of rawScripts) {
+    if (row.triggerId === 'growth-track') {
+      try {
+        const parsed = JSON.parse(row.scriptStandard || '{}');
+        if (parsed && parsed.id) {
+          growthCustomTracks.push(parsed);
+        }
+      } catch {
+        // ignore malformed row
+      }
+    } else if (row.triggerId === 'growth-stages') {
+      try {
+        const parsed = JSON.parse(row.scriptStandard || '{}');
+        if (parsed && typeof parsed === 'object') {
+          growthStages = parsed;
+        }
+      } catch {
+        // ignore
+      }
+    } else {
+      customScripts.push(row);
+    }
+  }
+
+  return { logs, growthLogs, customScripts, growthCustomTracks, growthStages };
+}
+
 // ── Cloud sync helpers (Google Sheets primary, Supabase optional fallback) ──
 
 export async function pullFamilyFromCloud(familyCode, fallbackProfile) {
@@ -219,6 +320,7 @@ export async function pullFamilyFromCloud(familyCode, fallbackProfile) {
 
   if (provider === 'sheets') {
     const data = await sheetsGet();
+    const split = splitCloudData(data.logs, data.customScripts);
     return {
       connected: true,
       provider: 'sheets',
@@ -227,8 +329,11 @@ export async function pullFamilyFromCloud(familyCode, fallbackProfile) {
         ...(fallbackProfile || {}),
         ...(data.profile || {}),
       },
-      logs: Array.isArray(data.logs) ? data.logs : [],
-      customScripts: Array.isArray(data.customScripts) ? data.customScripts : [],
+      logs: split.logs,
+      growthLogs: split.growthLogs,
+      customScripts: split.customScripts,
+      growthCustomTracks: split.growthCustomTracks,
+      growthStages: split.growthStages,
       favorites: Array.isArray(data.favorites) ? data.favorites : [],
     };
   }
@@ -289,6 +394,11 @@ export async function pullFamilyFromCloud(familyCode, fallbackProfile) {
   if (scriptsRes.error) throw scriptsRes.error;
   if (favsRes.error) throw favsRes.error;
 
+  const split = splitCloudData(
+    (logsRes.data || []).map(mapLogFromDb),
+    (scriptsRes.data || []).map(mapScriptFromDb)
+  );
+
   return {
     connected: true,
     provider: 'supabase',
@@ -302,20 +412,43 @@ export async function pullFamilyFromCloud(familyCode, fallbackProfile) {
       childName: familyRow.child_name,
       childAge: familyRow.child_age,
     },
-    logs: (logsRes.data || []).map(mapLogFromDb),
-    customScripts: (scriptsRes.data || []).map(mapScriptFromDb),
+    logs: split.logs,
+    growthLogs: split.growthLogs,
+    customScripts: split.customScripts,
+    growthCustomTracks: split.growthCustomTracks,
+    growthStages: split.growthStages,
     favorites: (favsRes.data || []).map((f) => f.strategy_id),
   };
 }
 
 export async function pushBulkToCloud(localState) {
   if (getActiveCloudProvider() !== 'sheets') return null;
+  const combinedLogs = [
+    ...(localState.logs || []),
+    ...(localState.growthLogs || []).map(mapGrowthLogToCloudLog),
+  ];
+  const combinedScripts = [
+    ...(localState.customScripts || []),
+    ...(localState.growthCustomTracks || []).map((t) => ({
+      id: t.id,
+      createdAt: t.createdAt || new Date().toISOString(),
+      createdBy: t.createdBy || 'Mom',
+      triggerId: 'growth-track',
+      title: t.title,
+      scriptFlooded: '',
+      scriptStandard: JSON.stringify(t),
+      bodyAction: '',
+      avoid: [],
+      childId: t.childId || 'child1',
+    })),
+  ];
   const data = await sheetsPost({
     action: 'pushBulk',
-    logs: localState.logs || [],
-    customScripts: localState.customScripts || [],
+    logs: combinedLogs,
+    customScripts: combinedScripts,
     favorites: localState.favorites || [],
   });
+  const split = splitCloudData(data.logs, data.customScripts);
   return {
     connected: true,
     provider: 'sheets',
@@ -324,10 +457,61 @@ export async function pushBulkToCloud(localState) {
       ...(localState.profile || {}),
       ...(data.profile || {}),
     },
-    logs: Array.isArray(data.logs) ? data.logs : [],
-    customScripts: Array.isArray(data.customScripts) ? data.customScripts : [],
+    logs: split.logs,
+    growthLogs: split.growthLogs,
+    customScripts: split.customScripts,
+    growthCustomTracks: split.growthCustomTracks,
+    growthStages: split.growthStages,
     favorites: Array.isArray(data.favorites) ? data.favorites : [],
   };
+}
+
+export async function pushGrowthLogToCloud(entry, familyCode) {
+  return pushLogToCloud(mapGrowthLogToCloudLog(entry), familyCode);
+}
+
+export async function deleteGrowthLogFromCloud(logId, familyCode) {
+  return deleteLogFromCloud(logId, familyCode);
+}
+
+export async function pushGrowthTrackToCloud(track, familyCode) {
+  return pushCustomScriptToCloud(
+    {
+      id: track.id,
+      createdAt: track.createdAt || new Date().toISOString(),
+      createdBy: track.createdBy || 'Mom',
+      triggerId: 'growth-track',
+      title: track.title,
+      scriptFlooded: '',
+      scriptStandard: JSON.stringify(track),
+      bodyAction: '',
+      avoid: [],
+      childId: track.childId || 'child1',
+    },
+    familyCode
+  );
+}
+
+export async function deleteGrowthTrackFromCloud(trackId, familyCode) {
+  return deleteCustomScriptFromCloud(trackId, familyCode);
+}
+
+export async function pushGrowthStagesToCloud(stagesMap, familyCode) {
+  return pushCustomScriptToCloud(
+    {
+      id: 'growth-stages-map',
+      createdAt: new Date().toISOString(),
+      createdBy: 'Family',
+      triggerId: 'growth-stages',
+      title: 'Growth Stage Progress',
+      scriptFlooded: '',
+      scriptStandard: JSON.stringify(stagesMap || {}),
+      bodyAction: '',
+      avoid: [],
+      childId: 'all',
+    },
+    familyCode
+  );
 }
 
 export async function pushProfileToCloud(profile) {

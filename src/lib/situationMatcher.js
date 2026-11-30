@@ -150,22 +150,45 @@ export const SITUATION_CHIPS = [
   },
   {
     id: 'frustrated',
-    label: 'Stuck / Plan Changed',
-    triggers: ['frustrated'],
-    strategyBoosts: ['jump-into-the-hole', 'team-up-micro-step', 'validate-magnitude'],
+    label: 'Stuck / Scared of New',
+    triggers: ['frustrated', 'flooded'],
+    strategyBoosts: ['jump-into-the-hole', 'team-up-micro-step', 'small-safe-space'],
     keywords: [
       'stuck', 'cant do', "can't do", 'broken', 'broke', 'wrong', 'plan',
-      'changed', 'ruined', 'perfection', 'lego', 'puzzle', 'draw', 'frustrated', 'hard',
+      'changed', 'ruined', 'perfection', 'lego', 'puzzle', 'draw', 'frustrated',
+      'hard', 'soccer', 'drill', 'coach', 'class', 'scared', 'afraid', 'shy',
+      'new thing', 'ran away', 'participate',
     ],
   },
   {
     id: 'mealtime',
-    label: 'Mealtime / Food',
-    triggers: ['boundaries', 'overtired'],
-    strategyBoosts: ['step-out-of-power-struggle', 'two-choice-agency', 'name-the-wish'],
+    label: 'Refusing Meal / Throwing Food',
+    triggers: ['boundaries', 'physical', 'overtired'],
+    strategyBoosts: [
+      'safe-food-anchor-discard-bowl',
+      'step-out-of-power-struggle',
+      'two-choice-agency',
+    ],
     keywords: [
       'eat', 'eating', 'food', 'dinner', 'lunch', 'breakfast', 'meal',
-      'table', 'chair', 'yucky', 'plate', 'cup', 'milk', 'water', 'dinner',
+      'table', 'chair', 'yucky', 'plate', 'cup', 'milk', 'rice', 'snack',
+      'snacks', 'snacking', 'picky', 'throw food', 'throws food', 'throwing food',
+    ],
+  },
+  {
+    id: 'after-school',
+    label: 'After-School Crash',
+    triggers: ['overtired', 'flooded', 'dfk'],
+    setsTired: true,
+    prefersLowWords: true,
+    strategyBoosts: [
+      'soft-landing-rhythm',
+      'sensory-reset-no-demands',
+      'drop-demands-coregulate',
+    ],
+    keywords: [
+      'school', 'preschool', 'pickup', 'dropoff', 'nap', 'chinese',
+      'teacher', 'classmates', 'starving', 'bottled', 'collapse',
     ],
   },
   {
@@ -180,13 +203,13 @@ export const SITUATION_CHIPS = [
   },
   {
     id: 'public',
-    label: 'Public Meltdown',
+    label: 'Public / Field Meltdown',
     triggers: ['flooded', 'physical', 'boundaries'],
     prefersLowWords: true,
     strategyBoosts: ['small-safe-space', 'pilot-in-turbulence', 'calm-body-fewest-words'],
     keywords: [
       'public', 'store', 'grocery', 'restaurant', 'target', 'costco',
-      'mall', 'outside', 'staring', 'people', 'embarrassed', 'floor',
+      'mall', 'outside', 'staring', 'people', 'embarrassed', 'floor', 'field',
     ],
   },
 ];

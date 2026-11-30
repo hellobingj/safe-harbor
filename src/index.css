@@ -284,8 +284,8 @@ p {
   max-width: var(--app-max-w);
   z-index: 35;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+  grid-template-columns: repeat(5, 1fr);
+  padding: 7px 6px calc(10px + env(safe-area-inset-bottom));
   background: hsla(40, 50%, 99%, 0.94);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -297,11 +297,11 @@ p {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  min-height: 50px;
+  gap: 3px;
+  min-height: 48px;
   border-radius: var(--radius-md);
   color: var(--ink-muted);
-  font-size: 0.72rem;
+  font-size: 0.69rem;
   font-weight: 600;
   transition: color 0.15s ease, background 0.15s ease;
 }

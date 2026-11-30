@@ -4,11 +4,14 @@ import {
   BookOpen,
   CheckCircle2,
   HeartHandshake,
+  Sprout,
   Users,
 } from 'lucide-react';
 import { STRATEGIES, createSampleLogs } from './data/strategies';
 import {
   deleteCustomScriptFromCloud,
+  deleteGrowthLogFromCloud,
+  deleteGrowthTrackFromCloud,
   deleteLogFromCloud,
   getActiveCloudProvider,
   getChildrenList,
@@ -17,6 +20,9 @@ import {
   pullFamilyFromCloud,
   pushBulkToCloud,
   pushCustomScriptToCloud,
+  pushGrowthLogToCloud,
+  pushGrowthStagesToCloud,
+  pushGrowthTrackToCloud,
   pushLogToCloud,
   pushProfileToCloud,
   saveDevicePrefs,
@@ -26,6 +32,7 @@ import {
 } from './lib/storage';
 import PinGate from './components/PinGate';
 import SosView from './components/SosView';
+import GrowthView from './components/GrowthView';
 import LibraryView from './components/LibraryView';
 import InsightsView from './components/InsightsView';
 import FamilyView from './components/FamilyView';
@@ -35,7 +42,7 @@ export default function App() {
   const [familyState, setFamilyState] = useState(() => loadLocalState());
   const [devicePrefs, setDevicePrefs] = useState(() => loadDevicePrefs());
   const [unlocked, setUnlocked] = useState(() => loadDevicePrefs().trustedDevice);
-  const [activeTab, setActiveTab] = useState('sos'); // 'sos' | 'library' | 'insights' | 'family'
+  const [activeTab, setActiveTab] = useState('sos'); // 'sos' | 'growth' | 'library' | 'insights' | 'family'
   const [logSheetData, setLogSheetData] = useState(null);
   const [syncStatus, setSyncStatus] = useState(() =>
     getActiveCloudProvider() ? 'syncing' : 'local'
@@ -60,7 +67,16 @@ export default function App() {
     saveDevicePrefs(devicePrefs);
   }, [devicePrefs]);
 
-  const { profile, logs, customScripts, favorites, chipUsage = {} } = familyState;
+  const {
+    profile,
+    logs,
+    customScripts,
+    favorites,
+    chipUsage = {},
+    growthLogs = [],
+    growthCustomTracks = [],
+    growthStages = {},
+  } = familyState;
   const latestStateRef = useRef(familyState);
   useEffect(() => {
     latestStateRef.current = familyState;
@@ -111,7 +127,10 @@ export default function App() {
         const result =
           pushLocalFirst &&
           provider === 'sheets' &&
-          (current.logs.length > 0 || current.customScripts.length > 0)
+          (current.logs.length > 0 ||
+            current.customScripts.length > 0 ||
+            (current.growthLogs || []).length > 0 ||
+            (current.growthCustomTracks || []).length > 0)
             ? await pushBulkToCloud(current)
             : await pullFamilyFromCloud(current.profile.familyCode, current.profile);
         if (result && result.connected) {
@@ -119,7 +138,12 @@ export default function App() {
             ...prev,
             profile: result.profile || prev.profile,
             logs: result.logs,
+            growthLogs: Array.isArray(result.growthLogs) ? result.growthLogs : prev.growthLogs,
             customScripts: result.customScripts,
+            growthCustomTracks: Array.isArray(result.growthCustomTracks)
+              ? result.growthCustomTracks
+              : prev.growthCustomTracks,
+            growthStages: result.growthStages || prev.growthStages || {},
             favorites: result.favorites.length > 0 ? result.favorites : prev.favorites,
           }));
           setSyncStatus('synced');
@@ -432,6 +456,87 @@ export default function App() {
             />
           )}
 
+          {activeTab === 'growth' && (
+            <GrowthView
+              profile={profile}
+              childrenList={childrenList}
+              activeChild={activeChild}
+              activeParentName={activeParentName}
+              customTracks={growthCustomTracks}
+              growthStages={growthStages}
+              growthLogs={growthLogs}
+              onSelectChild={(childId) =>
+                setDevicePrefs((prev) => ({ ...prev, activeChildId: childId }))
+              }
+              onSetStage={async (trackId, stageIdx) => {
+                const nextStages = { ...growthStages, [trackId]: stageIdx };
+                setFamilyState((prev) => ({ ...prev, growthStages: nextStages }));
+                showToast(`Updated to Stage ${stageIdx + 1}`);
+                try {
+                  await pushGrowthStagesToCloud(nextStages, profile.familyCode);
+                } catch {
+                  // saved locally
+                }
+              }}
+              onLogCheckin={async (entry) => {
+                setFamilyState((prev) => ({
+                  ...prev,
+                  growthLogs: [entry, ...(prev.growthLogs || [])],
+                }));
+                showToast(
+                  entry.kind === 'win'
+                    ? 'Logged tiny win!'
+                    : entry.kind === 'practiced'
+                      ? 'Logged daily rep'
+                      : 'Logged hard rep — proud of staying sturdy'
+                );
+                try {
+                  await pushGrowthLogToCloud(entry, profile.familyCode);
+                } catch (err) {
+                  setSyncError(err?.message || 'Saved locally; cloud sync failed');
+                }
+              }}
+              onDeleteLog={async (logId) => {
+                setFamilyState((prev) => ({
+                  ...prev,
+                  growthLogs: (prev.growthLogs || []).filter((l) => l.id !== logId),
+                }));
+                showToast('Removed check-in');
+                try {
+                  await deleteGrowthLogFromCloud(logId, profile.familyCode);
+                } catch {
+                  // ignore
+                }
+              }}
+              onAddCustomTrack={async (track) => {
+                setFamilyState((prev) => ({
+                  ...prev,
+                  growthCustomTracks: [track, ...(prev.growthCustomTracks || [])],
+                }));
+                showToast(`Added growth goal for ${activeChild.name}`);
+                try {
+                  await pushGrowthTrackToCloud(track, profile.familyCode);
+                } catch (err) {
+                  setSyncError(err?.message || 'Saved locally; cloud sync failed');
+                }
+              }}
+              onDeleteCustomTrack={async (trackId) => {
+                setFamilyState((prev) => ({
+                  ...prev,
+                  growthCustomTracks: (prev.growthCustomTracks || []).filter(
+                    (t) => t.id !== trackId
+                  ),
+                }));
+                showToast('Deleted growth goal');
+                try {
+                  await deleteGrowthTrackFromCloud(trackId, profile.familyCode);
+                } catch {
+                  // ignore
+                }
+              }}
+            />
+          )}
+
           {activeTab === 'library' && (
             <LibraryView
               profile={activeChildProfile}
@@ -486,8 +591,17 @@ export default function App() {
             className={`nav-item sos-tab ${activeTab === 'sos' ? 'active' : ''}`}
             onClick={() => setActiveTab('sos')}
           >
-            <HeartHandshake size={21} />
+            <HeartHandshake size={20} />
             <span>SOS</span>
+          </button>
+          <button
+            type="button"
+            id="nav-growth"
+            className={`nav-item ${activeTab === 'growth' ? 'active' : ''}`}
+            onClick={() => setActiveTab('growth')}
+          >
+            <Sprout size={20} />
+            <span>Growth</span>
           </button>
           <button
             type="button"
@@ -495,7 +609,7 @@ export default function App() {
             className={`nav-item ${activeTab === 'library' ? 'active' : ''}`}
             onClick={() => setActiveTab('library')}
           >
-            <BookOpen size={21} />
+            <BookOpen size={20} />
             <span>Scripts</span>
           </button>
           <button
@@ -504,7 +618,7 @@ export default function App() {
             className={`nav-item ${activeTab === 'insights' ? 'active' : ''}`}
             onClick={() => setActiveTab('insights')}
           >
-            <BarChart3 size={21} />
+            <BarChart3 size={20} />
             <span>Insights</span>
           </button>
           <button
@@ -513,7 +627,7 @@ export default function App() {
             className={`nav-item ${activeTab === 'family' ? 'active' : ''}`}
             onClick={() => setActiveTab('family')}
           >
-            <Users size={21} />
+            <Users size={20} />
             <span>Family</span>
           </button>
         </nav>
