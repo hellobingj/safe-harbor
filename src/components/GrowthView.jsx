@@ -4,8 +4,6 @@ import {
   BookOpen,
   CheckCircle2,
   ChevronDown,
-  ChevronLeft,
-  ChevronRight,
   ChevronUp,
   Heart,
   Plus,
@@ -37,30 +35,32 @@ function GrowthTrackCard({
   onDeleteTrack,
   onUpdateTrack,
 }) {
+  const [activePillar, setActivePillar] = useState('mindset'); // 'mindset' | 'calm' | 'moment'
   const [tipOffset, setTipOffset] = useState(0);
-  const [detailsOpen, setDetailsOpen] = useState(false);
+  const [sourcesExpanded, setSourcesExpanded] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [noteOpen, setNoteOpen] = useState(false);
   const [noteText, setNoteText] = useState('');
   const [upgrading, setUpgrading] = useState(false);
 
-  const stages =
-    Array.isArray(track.stages) && track.stages.length > 0
-      ? track.stages
-      : [
-          { title: 'Stage 1: Lower Pressure & Build Safety', desc: 'Focus on calm consistency.' },
-          { title: 'Stage 2: Tiny Daily Reps', desc: 'Practice small, low-stakes steps.' },
-          { title: 'Stage 3: Growing Confidence', desc: 'Notice effort and self-trust.' },
-        ];
-  const safeStageIdx = Math.max(0, Math.min(stages.length - 1, Number(stageIndex) || 0));
-  const currentStage = stages[safeStageIdx];
+  const calmSteps = useMemo(() => {
+    if (Array.isArray(track.calmSteps) && track.calmSteps.length > 0) return track.calmSteps;
+    if (Array.isArray(track.stages) && track.stages.length > 0) return track.stages;
+    return [
+      { title: 'Mini-Step 1: Connection Deposit When Calm', desc: 'Fill connection before coaching.' },
+      { title: 'Mini-Step 2: Tiny Low-Stakes Practice', desc: 'Rehearse outside hard moments.' },
+      { title: 'Mini-Step 3: Sturdy Daily Rhythm', desc: 'Notice effort and self-trust.' },
+    ];
+  }, [track.calmSteps, track.stages]);
+
+  const safeStepIdx = Math.max(0, Math.min(calmSteps.length - 1, Number(stageIndex) || 0));
 
   const tips =
     Array.isArray(track.dailyTips) && track.dailyTips.length > 0
       ? track.dailyTips
       : [
           {
-            title: 'Daily Steady Rep',
+            title: 'Daily Calm-Time Rep',
             action: track.northStar || 'Stay warm, low-pressure, and consistent today.',
             script: track.customScript || '',
           },
@@ -68,9 +68,20 @@ function GrowthTrackCard({
   const tipIdx = getDailyTipIndex(track.id, tips.length, tipOffset);
   const activeTip = tips[tipIdx];
 
-  const isIncompleteLegacyTrack =
+  const inTheMoment = track.inTheMoment || {
+    trigger: `When ${childName} hits a hard moment around ${track.title.toLowerCase()}`,
+    script: activeTip?.script || `“I’m right here with you, ${childName}. Two things can be true—this feels hard, AND we can get through it together.”`,
+    boundary: 'Stay grounded as the Sturdy Pilot—hold safety calmly while validating the feeling.',
+    miniSteps: [
+      'Take one slow exhale first so your nervous system co-regulates theirs.',
+      'Validate the feeling underneath without lecturing or cheerleading.',
+      'Hold the calm boundary with as few words as possible.',
+    ],
+  };
+
+  const isLegacyIncomplete =
     Boolean(track.isCustom) &&
-    (!track.whyItHappens || !track.sources || tips.length < 3);
+    (!track.reframe || !track.inTheMoment || !track.sources || tips.length < 3);
 
   const winsCount = trackLogs.filter((l) => l.kind === 'win').length;
   const totalReps = trackLogs.length;
@@ -108,9 +119,13 @@ function GrowthTrackCard({
         title: built.title,
         currentReality: built.currentReality,
         northStar: built.northStar,
+        reframe: built.reframe,
         whyItHappens: built.whyItHappens,
+        whatToDrop: built.whatToDrop,
         sources: built.sources,
-        stages: built.stages,
+        calmSteps: built.calmSteps,
+        stages: built.calmSteps,
+        inTheMoment: built.inTheMoment,
         dailyTips: built.dailyTips,
       });
     } finally {
@@ -126,7 +141,7 @@ function GrowthTrackCard({
           <div className="strategy-meta-row">
             <span className="meta-tag">{track.badge || 'Long-Term Growth'}</span>
             <span className="meta-tag helped">
-              Stage {safeStageIdx + 1} of {stages.length}
+              Calm Step {safeStepIdx + 1}/{calmSteps.length}
             </span>
             {totalReps > 0 && (
               <span className="meta-tag tired">
@@ -143,19 +158,19 @@ function GrowthTrackCard({
             type="button"
             className="star-btn"
             onClick={() => onDeleteTrack(track.id)}
-            title="Delete custom goal"
-            aria-label="Delete custom goal"
+            title="Delete custom playbook"
+            aria-label="Delete custom playbook"
           >
             <Trash2 size={16} />
           </button>
         )}
       </div>
 
-      {/* 1-Tap Upgrade Banner if an older custom track was saved without Good Inside synthesis */}
-      {isIncompleteLegacyTrack && onUpdateTrack && (
+      {/* 1-Tap Upgrade Banner for older custom goals */}
+      {isLegacyIncomplete && onUpdateTrack && (
         <div
           style={{
-            background: 'var(--amber-50, hsl(42, 78%, 95%))',
+            background: 'hsl(42, 78%, 95%)',
             border: '1px solid var(--amber-500)',
             borderRadius: 'var(--radius-md)',
             padding: '10px 12px',
@@ -165,7 +180,7 @@ function GrowthTrackCard({
           }}
         >
           <p style={{ fontSize: '0.8rem', color: 'var(--ink-primary)', lineHeight: 1.4 }}>
-            Want Safe Harbor to fill in the full Good Inside science, 4-stage plan, and 7 daily tips + scripts for this goal?
+            Upgrade this goal to the full 3-Part Good Inside format (Kid’s-Eye Reframe, Calm-Time Mini-Steps, and In-the-Moment Script)?
           </p>
           <button
             type="button"
@@ -175,224 +190,458 @@ function GrowthTrackCard({
             onClick={handleUpgradeLegacyTrack}
           >
             <Wand2 size={14} />
-            {upgrading ? 'Building Playbook…' : 'Upgrade to Full Good Inside Playbook'}
+            {upgrading ? 'Upgrading Playbook…' : 'Upgrade to 3-Part Playbook'}
           </button>
         </div>
       )}
 
-      {/* Stage Progress Bar + Stepper */}
+      {/* Dr. Becky's 3-Part Segmented Pillar Tabs */}
       <div
+        role="tablist"
+        aria-label="Playbook pillars"
         style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(3, 1fr)',
+          gap: 4,
           background: 'var(--bg-subtle)',
+          padding: 4,
           borderRadius: 'var(--radius-md)',
-          padding: '10px 12px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 7,
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-          <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--sage-700)' }}>
-            {formatScript(currentStage.title, childName)}
-          </span>
-          <div style={{ display: 'inline-flex', gap: 4, flexShrink: 0 }}>
+        {[
+          { id: 'mindset', label: '1. Mindset', sub: 'The Reframe' },
+          { id: 'calm', label: '2. Calm Time', sub: 'Connect & Prep' },
+          { id: 'moment', label: '3. In Moment', sub: 'Say & Do' },
+        ].map((tab) => {
+          const isActive = activePillar === tab.id;
+          return (
             <button
+              key={tab.id}
               type="button"
-              className="icon-btn"
-              style={{ width: 26, height: 26 }}
-              disabled={safeStageIdx === 0}
-              onClick={() => onSetStage(track.id, safeStageIdx - 1)}
-              aria-label="Previous stage"
-            >
-              <ChevronLeft size={14} />
-            </button>
-            <button
-              type="button"
-              className="icon-btn"
-              style={{ width: 26, height: 26 }}
-              disabled={safeStageIdx >= stages.length - 1}
-              onClick={() => onSetStage(track.id, safeStageIdx + 1)}
-              aria-label="Next stage"
-            >
-              <ChevronRight size={14} />
-            </button>
-          </div>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: `repeat(${stages.length}, 1fr)`, gap: 4 }}>
-          {stages.map((_, i) => (
-            <div
-              key={i}
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => setActivePillar(tab.id)}
               style={{
-                height: 5,
-                borderRadius: 999,
-                background: i <= safeStageIdx ? 'var(--sage-600)' : 'var(--border-hairline)',
-                transition: 'background 0.2s ease',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: '7px 4px',
+                borderRadius: 'var(--radius-sm)',
+                border: isActive ? '1px solid var(--border-hairline)' : '1px solid transparent',
+                background: isActive ? 'var(--bg-surface)' : 'transparent',
+                boxShadow: isActive ? 'var(--shadow-xs)' : 'none',
+                cursor: 'pointer',
+                transition: 'all 0.14s ease',
               }}
-            />
-          ))}
-        </div>
-
-        <p style={{ fontSize: '0.8rem', color: 'var(--ink-secondary)', lineHeight: 1.42 }}>
-          {formatScript(currentStage.desc, childName)}
-        </p>
+            >
+              <span
+                style={{
+                  fontSize: '0.77rem',
+                  fontWeight: 700,
+                  color: isActive ? 'var(--sage-700)' : 'var(--ink-secondary)',
+                  lineHeight: 1.2,
+                }}
+              >
+                {tab.label}
+              </span>
+              <span
+                style={{
+                  fontSize: '0.67rem',
+                  color: isActive ? 'var(--ink-secondary)' : 'var(--ink-muted)',
+                  marginTop: 1,
+                }}
+              >
+                {tab.sub}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
-      {/* Today's Rotating Tip */}
-      <div className="script-box" style={{ gap: 8 }}>
-        <div className="script-mode-row">
-          <span
-            className="script-mode-label"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}
-          >
-            <Sparkles size={13} />
-            {tipOffset === 0 ? 'Today’s Tip' : 'Daily Tip'} ({tipIdx + 1}/{tips.length})
-          </span>
-          {tips.length > 1 && (
-            <div style={{ display: 'inline-flex', gap: 4 }}>
-              <button
-                type="button"
-                className="filter-chip"
-                style={{ minHeight: 24, padding: '0 8px', fontSize: '0.72rem' }}
-                onClick={() => setTipOffset((o) => o - 1)}
+      {/* ── PILLAR 1: MINDSET & THE REFRAME (Why This Is Happening) ── */}
+      {activePillar === 'mindset' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 11 }}>
+          {/* Kid's-Eye Reframe (MGI) */}
+          {track.reframe && (
+            <div
+              style={{
+                background: 'var(--sage-50)',
+                border: '1px solid hsl(154, 24%, 83%)',
+                borderRadius: 'var(--radius-md)',
+                padding: '12px 14px',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 5,
+              }}
+            >
+              <span
+                style={{
+                  fontSize: '0.71rem',
+                  fontWeight: 700,
+                  letterSpacing: '0.06em',
+                  textTransform: 'uppercase',
+                  color: 'var(--sage-700)',
+                }}
               >
-                Prev
-              </button>
-              <button
-                type="button"
-                className="filter-chip"
-                style={{ minHeight: 24, padding: '0 8px', fontSize: '0.72rem' }}
-                onClick={() => setTipOffset((o) => o + 1)}
+                The Reframe · In {childName}’s Shoes
+              </span>
+              <p
+                style={{
+                  fontFamily: 'var(--font-serif)',
+                  fontSize: '0.97rem',
+                  lineHeight: 1.45,
+                  color: 'var(--ink-primary)',
+                }}
               >
-                Next tip
-              </button>
+                {formatScript(track.reframe, childName)}
+              </p>
+            </div>
+          )}
+
+          {/* Brain & Body Root Cause */}
+          {track.whyItHappens && (
+            <div className="strategy-detail">
+              <div className="detail-heading">Why This Is Happening (Brain & Attachment)</div>
+              <p className="detail-text">{formatScript(track.whyItHappens, childName)}</p>
+            </div>
+          )}
+
+          {/* Reflex to Drop so we don't escalate */}
+          {track.whatToDrop && (
+            <div
+              style={{
+                background: 'var(--bg-canvas)',
+                borderLeft: '3px solid var(--amber-500)',
+                borderRadius: '0 var(--radius-sm) var(--radius-sm) 0',
+                padding: '8px 11px',
+              }}
+            >
+              <div className="detail-heading" style={{ color: 'var(--amber-700)', marginBottom: 2 }}>
+                Parent Reflex to Drop (So We Don’t Panic)
+              </div>
+              <p style={{ fontSize: '0.83rem', color: 'var(--ink-secondary)', lineHeight: 1.44 }}>
+                {formatScript(track.whatToDrop, childName)}
+              </p>
+            </div>
+          )}
+
+          {track.northStar && (
+            <div className="strategy-detail">
+              <div className="detail-heading">Long-Term North Star</div>
+              <p className="detail-text" style={{ fontSize: '0.83rem' }}>
+                {formatScript(track.northStar, childName)}
+              </p>
             </div>
           )}
         </div>
+      )}
 
-        <div style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--ink-primary)' }}>
-          {formatScript(activeTip.title, childName)}
-        </div>
-        <p style={{ fontSize: '0.84rem', color: 'var(--ink-secondary)', lineHeight: 1.48 }}>
-          {formatScript(activeTip.action, childName)}
-        </p>
-
-        {activeTip.script && (
-          <div
-            style={{
-              marginTop: 2,
-              paddingTop: 8,
-              borderTop: '1px dashed var(--border-soft)',
-            }}
-          >
-            <div className="detail-heading" style={{ marginBottom: 3 }}>
-              What to Say
+      {/* ── PILLAR 2: CALM TIME & CONNECTION (How to Develop & Prevent) ── */}
+      {activePillar === 'calm' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          {/* Today's Rotating Calm-Time Tip */}
+          <div className="script-box" style={{ gap: 8 }}>
+            <div className="script-mode-row">
+              <span
+                className="script-mode-label"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}
+              >
+                <Sparkles size={13} />
+                {tipOffset === 0 ? 'Today’s Calm-Time Tip' : 'Calm-Time Tip'} ({tipIdx + 1}/{tips.length})
+              </span>
+              {tips.length > 1 && (
+                <div style={{ display: 'inline-flex', gap: 4 }}>
+                  <button
+                    type="button"
+                    className="filter-chip"
+                    style={{ minHeight: 24, padding: '0 8px', fontSize: '0.72rem' }}
+                    onClick={() => setTipOffset((o) => o - 1)}
+                  >
+                    Prev
+                  </button>
+                  <button
+                    type="button"
+                    className="filter-chip"
+                    style={{ minHeight: 24, padding: '0 8px', fontSize: '0.72rem' }}
+                    onClick={() => setTipOffset((o) => o + 1)}
+                  >
+                    Next tip
+                  </button>
+                </div>
+              )}
             </div>
-            <p className="script-quote" style={{ fontSize: '0.9rem' }}>
-              {formatScript(activeTip.script, childName)}
-            </p>
-          </div>
-        )}
-      </div>
 
-      {/* Always-visible Source Citation */}
+            <div style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--ink-primary)' }}>
+              {formatScript(activeTip.title, childName)}
+            </div>
+            <p style={{ fontSize: '0.84rem', color: 'var(--ink-secondary)', lineHeight: 1.48 }}>
+              {formatScript(activeTip.action, childName)}
+            </p>
+
+            {activeTip.script && (
+              <div
+                style={{
+                  marginTop: 2,
+                  paddingTop: 8,
+                  borderTop: '1px dashed var(--border-soft)',
+                }}
+              >
+                <div className="detail-heading" style={{ marginBottom: 3 }}>
+                  Calm-Time Words
+                </div>
+                <p className="script-quote" style={{ fontSize: '0.9rem' }}>
+                  {formatScript(activeTip.script, childName)}
+                </p>
+              </div>
+            )}
+          </div>
+
+          {/* Progressive Calm-Time Mini-Steps */}
+          <div className="strategy-detail">
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+              <span className="detail-heading">
+                Outside-the-Moment Mini-Steps (Tap Current Focus)
+              </span>
+              <span style={{ fontSize: '0.73rem', fontWeight: 600, color: 'var(--sage-700)' }}>
+                {safeStepIdx + 1} of {calmSteps.length}
+              </span>
+            </div>
+
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: `repeat(${calmSteps.length}, 1fr)`,
+                gap: 4,
+                margin: '4px 0 6px',
+              }}
+            >
+              {calmSteps.map((_, i) => (
+                <div
+                  key={i}
+                  style={{
+                    height: 5,
+                    borderRadius: 999,
+                    background: i <= safeStepIdx ? 'var(--sage-600)' : 'var(--border-hairline)',
+                    transition: 'background 0.2s ease',
+                  }}
+                />
+              ))}
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              {calmSteps.map((step, idx) => {
+                const isCurrent = idx === safeStepIdx;
+                const isDone = idx < safeStepIdx;
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => onSetStage(track.id, idx)}
+                    style={{
+                      textAlign: 'left',
+                      padding: '8px 10px',
+                      borderRadius: 'var(--radius-sm)',
+                      border: isCurrent
+                        ? '1.5px solid var(--sage-600)'
+                        : '1px solid var(--border-hairline)',
+                      background: isCurrent ? 'var(--sage-50)' : 'var(--bg-surface)',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: 6,
+                      }}
+                    >
+                      <span
+                        style={{
+                          fontSize: '0.8rem',
+                          fontWeight: 700,
+                          color: isCurrent ? 'var(--sage-700)' : 'var(--ink-primary)',
+                        }}
+                      >
+                        {isDone ? '✓ ' : ''}
+                        {formatScript(step.title, childName)}
+                      </span>
+                      {isCurrent && (
+                        <span
+                          style={{
+                            fontSize: '0.67rem',
+                            fontWeight: 700,
+                            textTransform: 'uppercase',
+                            color: 'var(--sage-700)',
+                          }}
+                        >
+                          Practicing
+                        </span>
+                      )}
+                    </div>
+                    <div style={{ fontSize: '0.77rem', color: 'var(--ink-secondary)', marginTop: 2, lineHeight: 1.4 }}>
+                      {formatScript(step.desc, childName)}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── PILLAR 3: IN THE MOMENT (What to Say & Do When It Happens) ── */}
+      {activePillar === 'moment' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 11 }}>
+          {inTheMoment.trigger && (
+            <div style={{ fontSize: '0.8rem', color: 'var(--ink-secondary)', lineHeight: 1.4 }}>
+              <strong style={{ color: 'var(--ink-primary)' }}>When it happens:</strong>{' '}
+              {formatScript(inTheMoment.trigger, childName)}
+            </div>
+          )}
+
+          {/* Verbatim In-the-Moment Script */}
+          <div className="script-box" style={{ gap: 6 }}>
+            <span className="script-mode-label">What to Say in the Moment</span>
+            <p className="script-quote">{formatScript(inTheMoment.script, childName)}</p>
+          </div>
+
+          {/* Sturdy Boundary */}
+          {inTheMoment.boundary && (
+            <div className="strategy-detail">
+              <div className="detail-heading">Sturdy Boundary (“Know Your Job”)</div>
+              <p className="detail-text" style={{ fontSize: '0.84rem' }}>
+                {formatScript(inTheMoment.boundary, childName)}
+              </p>
+            </div>
+          )}
+
+          {/* 1-2-3 Heat-of-the-Moment Mini-Steps */}
+          {Array.isArray(inTheMoment.miniSteps) && inTheMoment.miniSteps.length > 0 && (
+            <div className="strategy-detail">
+              <div className="detail-heading">In-the-Moment Mini-Steps</div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 3 }}>
+                {inTheMoment.miniSteps.map((stepText, idx) => (
+                  <div
+                    key={idx}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: 8,
+                      padding: '8px 10px',
+                      borderRadius: 'var(--radius-sm)',
+                      background: 'var(--bg-subtle)',
+                      fontSize: '0.82rem',
+                      color: 'var(--ink-primary)',
+                      lineHeight: 1.42,
+                    }}
+                  >
+                    <span
+                      style={{
+                        width: 20,
+                        height: 20,
+                        borderRadius: '50%',
+                        background: 'var(--sage-600)',
+                        color: '#fff',
+                        fontSize: '0.72rem',
+                        fontWeight: 700,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                        marginTop: 1,
+                      }}
+                    >
+                      {idx + 1}
+                    </span>
+                    <span>{formatScript(stepText, childName)}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Verified Sources Bar (Good Inside + Modern Child Psychologists) */}
       {track.sources && (
         <div
           style={{
             display: 'flex',
-            alignItems: 'flex-start',
-            gap: 6,
-            fontSize: '0.75rem',
+            flexDirection: 'column',
+            gap: 4,
+            fontSize: '0.74rem',
             color: 'var(--sage-700)',
             background: 'var(--sage-50)',
-            padding: '7px 10px',
+            padding: '8px 10px',
             borderRadius: 'var(--radius-sm)',
             lineHeight: 1.38,
           }}
         >
-          <BookOpen size={13} style={{ flexShrink: 0, marginTop: 2 }} />
-          <span>
-            <strong>Source:</strong> {track.sources.book}
-            {track.sources.media ? ` · ${track.sources.media}` : ''}
-          </span>
-        </div>
-      )}
+          <button
+            type="button"
+            onClick={() => setSourcesExpanded((v) => !v)}
+            style={{
+              display: 'flex',
+              alignItems: 'flex-start',
+              justifyContent: 'space-between',
+              gap: 6,
+              width: '100%',
+              background: 'none',
+              border: 'none',
+              padding: 0,
+              textAlign: 'left',
+              color: 'inherit',
+              font: 'inherit',
+              cursor: 'pointer',
+            }}
+          >
+            <span style={{ display: 'flex', alignItems: 'flex-start', gap: 6 }}>
+              <BookOpen size={13} style={{ flexShrink: 0, marginTop: 2 }} />
+              <span>
+                <strong>Sources:</strong> {track.sources.book}
+              </span>
+            </span>
+            {sourcesExpanded ? (
+              <ChevronUp size={14} style={{ flexShrink: 0, marginTop: 2 }} />
+            ) : (
+              <ChevronDown size={14} style={{ flexShrink: 0, marginTop: 2 }} />
+            )}
+          </button>
 
-      {/* Expandable Why + Science + Full Roadmap */}
-      <button
-        type="button"
-        className="expand-toggle"
-        onClick={() => setDetailsOpen((o) => !o)}
-      >
-        {detailsOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-        {detailsOpen
-          ? 'Hide why this happens & 4-stage plan'
-          : 'Why this happens (science) & 4-stage plan'}
-      </button>
-
-      {detailsOpen && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          {track.currentReality && (
-            <div className="strategy-detail">
-              <div className="detail-heading">What We’re Seeing</div>
-              <p className="detail-text">{formatScript(track.currentReality, childName)}</p>
+          {sourcesExpanded && (
+            <div
+              style={{
+                paddingLeft: 19,
+                paddingTop: 4,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 4,
+                color: 'var(--ink-secondary)',
+              }}
+            >
+              {track.sources.media && (
+                <div>
+                  <strong style={{ color: 'var(--sage-700)' }}>Podcasts & Media:</strong>{' '}
+                  {track.sources.media}
+                </div>
+              )}
+              {track.sources.science && (
+                <div>
+                  <strong style={{ color: 'var(--sage-700)' }}>Child Psychology & Research:</strong>{' '}
+                  {track.sources.science}
+                </div>
+              )}
             </div>
           )}
-          {track.whyItHappens && (
-            <div className="strategy-detail">
-              <div className="detail-heading">Why This Happens (Good Inside Lens)</div>
-              <p className="detail-text">{formatScript(track.whyItHappens, childName)}</p>
-            </div>
-          )}
-          {track.sources?.science && (
-            <div className="strategy-detail">
-              <div className="detail-heading">Clinical & Developmental Science</div>
-              <p className="detail-text">{track.sources.science}</p>
-            </div>
-          )}
-          {track.northStar && (
-            <div className="strategy-detail">
-              <div className="detail-heading">Long-Term North Star</div>
-              <p className="detail-text">{formatScript(track.northStar, childName)}</p>
-            </div>
-          )}
-          <div className="strategy-detail">
-            <div className="detail-heading">Full Progression (Tap to Set Current Stage)</div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 4 }}>
-              {stages.map((st, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => onSetStage(track.id, idx)}
-                  style={{
-                    textAlign: 'left',
-                    padding: '8px 10px',
-                    borderRadius: 'var(--radius-sm)',
-                    border:
-                      idx === safeStageIdx
-                        ? '1.5px solid var(--sage-600)'
-                        : '1px solid var(--border-hairline)',
-                    background: idx === safeStageIdx ? 'var(--sage-50)' : 'var(--bg-surface)',
-                    cursor: 'pointer',
-                  }}
-                >
-                  <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--ink-primary)' }}>
-                    {formatScript(st.title, childName)}
-                  </div>
-                  <div style={{ fontSize: '0.76rem', color: 'var(--ink-secondary)', marginTop: 2 }}>
-                    {formatScript(st.desc, childName)}
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
         </div>
       )}
 
       {/* 1-Tap Daily Check-In & Wins Tracker */}
       <div className="card-log-bar">
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <span className="card-log-prompt">Track today’s rep or small win:</span>
+          <span className="card-log-prompt">Log today’s rep or small win:</span>
           <button
             type="button"
             className="filter-chip"
@@ -408,7 +657,7 @@ function GrowthTrackCard({
             type="text"
             className="text-input"
             style={{ minHeight: 38, fontSize: '0.84rem' }}
-            placeholder="Optional note (e.g. used Boss of Play timer, great drop-off…)"
+            placeholder="Optional note (e.g. did 15m Boss of Play, smooth pickup…)"
             value={noteText}
             onChange={(e) => setNoteText(e.target.value)}
           />
@@ -624,9 +873,13 @@ export default function GrowthView({
       title: editableDraftTitle.trim() || draftPlaybook.title,
       currentReality: draftPlaybook.currentReality,
       northStar: draftPlaybook.northStar,
+      reframe: draftPlaybook.reframe,
       whyItHappens: draftPlaybook.whyItHappens,
+      whatToDrop: draftPlaybook.whatToDrop,
       sources: draftPlaybook.sources,
-      stages: draftPlaybook.stages,
+      calmSteps: draftPlaybook.calmSteps,
+      stages: draftPlaybook.calmSteps,
+      inTheMoment: draftPlaybook.inTheMoment,
       dailyTips: draftPlaybook.dailyTips,
       isCustom: true,
     };
@@ -640,7 +893,7 @@ export default function GrowthView({
         <div className="page-intro">
           <h1 className="page-title">Long-Term Growth</h1>
           <p className="page-subtitle">
-            Not emergencies—slow, science-backed daily reps to build {currentChild.name}’s confidence over weeks.
+            Dr. Becky’s 3-part method for {currentChild.name}: <strong>1. Mindset</strong> (why), <strong>2. Calm Time</strong> (connect & prep), and <strong>3. In the Moment</strong>.
           </p>
         </div>
         <button
@@ -671,21 +924,21 @@ export default function GrowthView({
         </div>
       )}
 
-      {/* Good Inside Long-Game Principle Callout */}
+      {/* Good Inside Principle Banner */}
       <div className="reframe-banner">
-        <span className="reframe-kicker">How Long-Term Skills Grow</span>
+        <span className="reframe-kicker">Why We Start With The Reframe</span>
         <p className="reframe-text">
-          Big skills—liking school, eating peacefully, trying scary new things—aren’t taught during meltdowns. Describe any struggle via <strong>+ Add Goal</strong> and Safe Harbor builds a full Good Inside playbook with daily tips & scripts.
+          When we remember what the world feels like in {currentChild.name}’s shoes, we stop panicking. Then we build skills during <strong>Calm Time</strong>—never mid-meltdown—and stay sturdy <strong>In the Moment</strong>.
         </p>
       </div>
 
-      {/* Growth Track List */}
+      {/* Growth Playbook List */}
       {allTracksForChild.length === 0 ? (
         <div className="empty-state">
           <Sprout size={26} color="var(--sage-600)" />
           <div className="empty-title">No growth playbooks for {currentChild.name} yet</div>
           <p className="empty-sub">
-            Just describe a situation or habit you want help with for {currentChild.name} (like sleep, biting, weaning, or sharing)—Safe Harbor will search Good Inside teachings and write the complete playbook for you.
+            Describe any struggle or habit for {currentChild.name} (sleep, biting, weaning, sharing)—Safe Harbor builds the full Reframe, Calm-Time steps, and In-the-Moment scripts for you.
           </p>
           <button
             type="button"
@@ -718,7 +971,7 @@ export default function GrowthView({
         </div>
       )}
 
-      {/* Intelligent Good Inside Playbook Builder Sheet */}
+      {/* Intelligent 3-Part Good Inside Playbook Builder Sheet */}
       {addOpen && (
         <div
           className="sheet-backdrop"
@@ -733,12 +986,12 @@ export default function GrowthView({
                 <h2 className="sheet-title">
                   {builderStep === 'describe'
                     ? `Build a Playbook for ${currentChild.name}`
-                    : 'Your Good Inside Playbook'}
+                    : '3-Part Good Inside Playbook'}
                 </h2>
                 <p style={{ fontSize: '0.8rem', color: 'var(--ink-secondary)', marginTop: 2 }}>
                   {builderStep === 'describe'
-                    ? 'Just describe what’s hard—Safe Harbor writes the stages, science, and daily scripts.'
-                    : `Sourced from Dr. Becky’s Good Inside & child development research`}
+                    ? 'Describe the situation—Safe Harbor synthesizes Mindset, Calm Time & In-the-Moment guides.'
+                    : 'Grounded in Dr. Becky’s Good Inside + modern child psychology'}
                 </p>
               </div>
               <button
@@ -822,24 +1075,16 @@ export default function GrowthView({
                 >
                   <Wand2 size={16} />
                   {generating
-                    ? 'Searching Good Inside & Building Guide…'
-                    : 'Build Full Good Inside Playbook'}
+                    ? 'Synthesizing 3-Part Playbook…'
+                    : 'Build 3-Part Good Inside Playbook'}
                 </button>
               </form>
             ) : (
               draftPlaybook && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 13 }}>
-                  {/* Ready Badge */}
-                  <div
-                    style={{
-                      display: 'flex',
-                      flexWrap: 'wrap',
-                      gap: 6,
-                      alignItems: 'center',
-                    }}
-                  >
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
                     <span className="meta-tag helped">
-                      {draftPlaybook.stages.length} Stages · {draftPlaybook.dailyTips.length} Daily Tips + Scripts
+                      Reframe · {draftPlaybook.calmSteps.length} Calm Steps · {draftPlaybook.dailyTips.length} Daily Tips · In-Moment Script
                     </span>
                     <span className="meta-tag">{draftPlaybook.badge}</span>
                   </div>
@@ -855,32 +1100,97 @@ export default function GrowthView({
                     />
                   </label>
 
-                  {/* Why It Happens */}
+                  {/* 1. Mindset & Reframe Preview */}
                   <div
                     style={{
-                      background: 'var(--bg-subtle)',
+                      background: 'var(--sage-50)',
+                      border: '1px solid hsl(154, 24%, 83%)',
                       borderRadius: 'var(--radius-md)',
                       padding: '11px 13px',
                       display: 'flex',
                       flexDirection: 'column',
-                      gap: 5,
+                      gap: 6,
                     }}
                   >
-                    <span className="detail-heading">Why This Happens (Good Inside Lens)</span>
-                    <p style={{ fontSize: '0.83rem', color: 'var(--ink-secondary)', lineHeight: 1.46 }}>
+                    <span className="detail-heading" style={{ color: 'var(--sage-700)' }}>
+                      1. Mindset & The Reframe (In {currentChild.name}’s Shoes)
+                    </span>
+                    <p
+                      style={{
+                        fontFamily: 'var(--font-serif)',
+                        fontSize: '0.93rem',
+                        color: 'var(--ink-primary)',
+                        lineHeight: 1.44,
+                      }}
+                    >
+                      {formatScript(draftPlaybook.reframe, currentChild.name)}
+                    </p>
+                    <p style={{ fontSize: '0.8rem', color: 'var(--ink-secondary)', lineHeight: 1.44 }}>
                       {formatScript(draftPlaybook.whyItHappens, currentChild.name)}
                     </p>
                   </div>
 
-                  {/* Sources */}
+                  {/* 2. Calm Time Mini-Steps Preview */}
+                  <div className="strategy-detail">
+                    <span className="detail-heading">
+                      2. Calm Time & Connection ({draftPlaybook.calmSteps.length} Mini-Steps + {draftPlaybook.dailyTips.length} Daily Tips)
+                    </span>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 5, marginTop: 3 }}>
+                      {draftPlaybook.calmSteps.map((st, i) => (
+                        <div
+                          key={i}
+                          style={{
+                            padding: '7px 10px',
+                            borderRadius: 'var(--radius-sm)',
+                            border: '1px solid var(--border-hairline)',
+                            background: 'var(--bg-surface)',
+                          }}
+                        >
+                          <div style={{ fontSize: '0.79rem', fontWeight: 700, color: 'var(--ink-primary)' }}>
+                            {formatScript(st.title, currentChild.name)}
+                          </div>
+                          <div style={{ fontSize: '0.75rem', color: 'var(--ink-secondary)', marginTop: 1 }}>
+                            {formatScript(st.desc, currentChild.name)}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* 3. In the Moment Script + Mini-Steps Preview */}
+                  <div className="script-box" style={{ gap: 7 }}>
+                    <span className="script-mode-label">3. In the Moment (Say & Do)</span>
+                    <p className="script-quote" style={{ fontSize: '0.92rem' }}>
+                      {formatScript(draftPlaybook.inTheMoment.script, currentChild.name)}
+                    </p>
+                    <div
+                      style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 4,
+                        paddingTop: 6,
+                        borderTop: '1px dashed var(--border-soft)',
+                        fontSize: '0.78rem',
+                        color: 'var(--ink-secondary)',
+                      }}
+                    >
+                      {draftPlaybook.inTheMoment.miniSteps.map((ms, idx) => (
+                        <div key={idx}>
+                          <strong>{idx + 1}.</strong> {formatScript(ms, currentChild.name)}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Verified Sources Preview */}
                   <div
                     style={{
                       display: 'flex',
                       alignItems: 'flex-start',
                       gap: 7,
-                      fontSize: '0.76rem',
+                      fontSize: '0.75rem',
                       color: 'var(--sage-700)',
-                      background: 'var(--sage-50)',
+                      background: 'var(--bg-subtle)',
                       padding: '9px 11px',
                       borderRadius: 'var(--radius-sm)',
                       lineHeight: 1.4,
@@ -889,84 +1199,12 @@ export default function GrowthView({
                     <BookOpen size={14} style={{ flexShrink: 0, marginTop: 2 }} />
                     <div>
                       <div>
-                        <strong>Good Inside:</strong> {draftPlaybook.sources.book}
+                        <strong>Good Inside:</strong> {draftPlaybook.sources.book} · {draftPlaybook.sources.media}
                       </div>
-                      {draftPlaybook.sources.media && (
-                        <div style={{ marginTop: 2 }}>
-                          <strong>Media:</strong> {draftPlaybook.sources.media}
-                        </div>
-                      )}
-                      {draftPlaybook.sources.science && (
-                        <div style={{ marginTop: 2 }}>
-                          <strong>Clinical Science:</strong> {draftPlaybook.sources.science}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* 4 Stages Preview */}
-                  <div className="strategy-detail">
-                    <span className="detail-heading">4-Stage Roadmap</span>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 3 }}>
-                      {draftPlaybook.stages.map((st, i) => (
-                        <div
-                          key={i}
-                          style={{
-                            padding: '8px 10px',
-                            borderRadius: 'var(--radius-sm)',
-                            border: '1px solid var(--border-hairline)',
-                            background: 'var(--bg-surface)',
-                          }}
-                        >
-                          <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--ink-primary)' }}>
-                            {formatScript(st.title, currentChild.name)}
-                          </div>
-                          <div style={{ fontSize: '0.76rem', color: 'var(--ink-secondary)', marginTop: 2 }}>
-                            {formatScript(st.desc, currentChild.name)}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* 7 Daily Rotating Tips Preview */}
-                  <div className="script-box" style={{ gap: 7 }}>
-                    <span className="script-mode-label">
-                      Sample Day 1 Tip (of {draftPlaybook.dailyTips.length} Rotating Daily Practices)
-                    </span>
-                    <div style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--ink-primary)' }}>
-                      {formatScript(draftPlaybook.dailyTips[0].title, currentChild.name)}
-                    </div>
-                    <p style={{ fontSize: '0.82rem', color: 'var(--ink-secondary)', lineHeight: 1.45 }}>
-                      {formatScript(draftPlaybook.dailyTips[0].action, currentChild.name)}
-                    </p>
-                    {draftPlaybook.dailyTips[0].script && (
-                      <p
-                        className="script-quote"
-                        style={{
-                          fontSize: '0.88rem',
-                          paddingTop: 6,
-                          borderTop: '1px dashed var(--border-soft)',
-                        }}
-                      >
-                        {formatScript(draftPlaybook.dailyTips[0].script, currentChild.name)}
-                      </p>
-                    )}
-                    {draftPlaybook.dailyTips.length > 1 && (
-                      <div
-                        style={{
-                          fontSize: '0.75rem',
-                          color: 'var(--ink-muted)',
-                          paddingTop: 4,
-                        }}
-                      >
-                        <strong>Plus {draftPlaybook.dailyTips.length - 1} more daily tips included:</strong>{' '}
-                        {draftPlaybook.dailyTips
-                          .slice(1)
-                          .map((t) => formatScript(t.title, currentChild.name))
-                          .join(' · ')}
+                      <div style={{ marginTop: 3, color: 'var(--ink-secondary)' }}>
+                        <strong>Child Psychology:</strong> {draftPlaybook.sources.science}
                       </div>
-                    )}
+                    </div>
                   </div>
 
                   {/* Actions */}

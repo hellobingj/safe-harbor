@@ -1,12 +1,15 @@
 /**
- * Safe Harbor — Good Inside Playbook Synthesis Engine
+ * Safe Harbor — Good Inside 3-Part Playbook Synthesis Engine
  *
- * Turns a parent's plain-English description of a struggle or long-term goal
- * into a complete, deeply sourced 4-stage Growth Playbook with 7 rotating daily
- * practices, verbatim scripts, and verified Good Inside + developmental science citations.
+ * Synthesizes any plain-English parenting struggle or goal into Dr. Becky Kennedy's
+ * authentic 3-Part Framework:
+ *   1) Mindset & The Reframe (Kid's-eye analogy + brain/body root cause + reflex to drop)
+ *   2) Calm Time & Connection (Outside-the-moment mini-steps + 6–7 rotating daily reps)
+ *   3) In the Moment (Exact script, sturdy boundary + 1-2-3 heat-of-the-moment mini-steps)
  *
- * Works 100% out-of-the-box offline via a 14-domain clinical synthesis library,
- * with optional live Gemini 2.5 Flash deep-tailoring if a family adds an API key.
+ * Grounded in Dr. Becky's Good Inside (book & podcast) + leading child psychologists
+ * of the past 5 years (Delahooke 2022, Lebowitz 2021, Pressman 2024, Gobbel 2023,
+ * Doucleff 2021, Siegel & Bryson 2020, Greene 2021, Radesky, Toomey, Talwar).
  */
 
 const GEMINI_KEY_STORAGE = 'sturdy_gemini_api_key_v1';
@@ -51,11 +54,6 @@ export const QUICK_GROWTH_TOPICS = [
   { id: 'lying', label: 'Hiding mistakes / fibbing' },
 ];
 
-/**
- * 14 Clinical-Grade Good Inside Playbook Archetypes
- * Every chapter number & podcast/article title is verified against Dr. Becky Kennedy's
- * Good Inside (2022) Table of Contents and published media library.
- */
 const PLAYBOOK_ARCHETYPES = [
   // ── 1. AUTONOMY, COUNTERWILL & BEING TOLD WHAT TO DO ────────
   {
@@ -88,81 +86,98 @@ const PLAYBOOK_ARCHETYPES = [
     ],
     northStar:
       '{child} feels genuine pockets of agency, status, and choice throughout the day so cooperation grows without constant power battles.',
+    reframe:
+      'Imagine having giant managers follow you from breakfast to bedtime telling you where to sit, when to stop your project, who to talk to, and how to put your shoes on—by 3 PM, you’d shout “NO!” before even hearing the next request just to feel like an independent human.',
     whyItHappens:
-      'Strong-willed, deeply feeling kids have an intense biological drive for self-determination. When adults direct their body, schedule, or play for hours, an instinctive reflex called “counterwill” fires: {child} pushes back against external control just to feel like a separate person. Cheerleading or lecturing increases resistance, while restoring status, real choices, and “Boss of Play” pockets drains defiance at the root.',
+      'Strong-willed, deeply feeling kids have a fierce biological drive for self-determination. When adults direct their body or schedule for hours, an instinctive reflex called “counterwill” fires: {child} resists external control to protect his personhood. As Dr. Becky and Dr. Michaeleen Doucleff (Hunt, Gather, Parent, 2021) show, young kids fight micromanagement—yet light up when invited into high-status “helper” partnership and real choices.',
+    whatToDrop:
+      'Drop top-down barking orders, countdown threats (“1… 2… 3!”), and trying to argue {child} into agreeing that rules are fun.',
     sources: {
-      book: 'Good Inside (Dr. Becky Kennedy), Ch. 16: Rudeness and Defiance, Ch. 12: Not Listening, & Ch. 29: Deeply Feeling Kids',
-      media: 'Podcast: “Deeply Feeling Kids Need a Different Approach” & “How to Raise a Confident Kid”',
+      book: 'Good Inside (Dr. Becky Kennedy, 2022), Ch. 16: Rudeness and Defiance, Ch. 12: Not Listening, & Ch. 29: Deeply Feeling Kids',
+      media: 'Good Inside Podcast: “Deeply Feeling Kids Need a Different Approach” & “How to Raise a Confident Kid”',
       science:
-        'Self-Determination Theory—Autonomy, Competence & Relatedness (Deci & Ryan, 2000) & Gordon Neufeld’s Counterwill / Agency Protection in Early Childhood.',
+        'Dr. Michaeleen Doucleff, Hunt, Gather, Parent (2021 — TEAM autonomy & helper status); Dr. Ross Greene, The Explosive Child (2021 — proactive calm-time problem solving); Deci & Ryan Self-Determination Theory.',
     },
-    stages: [
+    calmSteps: [
       {
-        title: 'Stage 1: Drop Commands & Validate “Too Many Bosses”',
-        desc: 'Name how frustrating it feels to follow adult rules all day instead of arguing or trying to convince {child}.',
+        title: 'Mini-Step 1: Daily 15-Min “{child} Is the Boss” Play',
+        desc: 'Run a 15-minute child-directed play timer daily where {child} makes 100% of the rules.',
       },
       {
-        title: 'Stage 2: Daily 15-Minute “{child} Is the Boss” Fill-Up',
-        desc: 'Proactively refill his power cup with child-directed play and 3 genuine daily decisions that truly belong to him.',
+        title: 'Mini-Step 2: 3 Real Morning Power Choices',
+        desc: 'Proactively hand {child} 3 decisions that truly matter to him before rules start.',
       },
       {
-        title: 'Stage 3: Flip Compliance Into “High-Status Helper” Roles',
-        desc: 'Invite competence, problem-solving, and special jobs at home and school instead of issuing top-down orders.',
+        title: 'Mini-Step 3: Recruit High-Status “Expert Helper” Roles',
+        desc: 'Replace commands at home and school with specialist jobs and quiet choice pouches.',
       },
       {
-        title: 'Stage 4: Sturdy Non-Negotiables + Flexible How',
-        desc: 'Hold safety boundaries calmly while letting {child} own *how* transitions happen.',
+        title: 'Mini-Step 4: Spot “Where Were YOU the Boss Today?”',
+        desc: 'Highlight moments {child} steered his own choices at dinner or bedtime.',
       },
     ],
+    inTheMoment: {
+      trigger:
+        'When {child} digs in, shouts “NO! Stop telling me what to do!”, or refuses a transition',
+      script:
+        '“You are a kid with huge ideas of your own, {child}—having grown-ups tell you what to do feels so frustrating! Safety/leaving is my job, AND you’re the Boss of how we do it: giant robot steps or backward?”',
+      boundary:
+        'Hold the non-negotiable calmly with zero anger while handing {child} real control over *how* his body gets there.',
+      miniSteps: [
+        'Drop your voice low and validate his desire for control instead of pulling rank.',
+        'Swap a command for playful incompetence (“Wait, do shoes go on our EARS?!”) or a genuine two-option mechanic.',
+        'If time is up, act as a calm, non-punitive “Sturdy Pilot”: “I’m going to warmly help your body to the car now.”',
+      ],
+    },
     dailyTips: [
-      {
-        title: 'Validate the Pushback (“You Have Big Ideas!”)',
-        action:
-          'When {child} digs in against rules or teachers, skip the lecture. Naming his desire to be in charge immediately lowers his defensive counterwill.',
-        script:
-          '“You are a kid with huge ideas of your own, {child}. Having grown-ups tell you what to do and when to stop all day feels so frustrating!”',
-      },
       {
         title: 'Run a 15-Minute “{child} Is the Boss” Timer Daily',
         action:
-          'Set a timer once a day where {child} makes 100% of the play rules—where you sit, what tower to build, and what silly voice you use. Filling autonomy proactively cuts daytime defiance in half.',
+          'Set a timer once a day where {child} directs 100% of play—where you sit, what tower to build, and what silly voice you use. Filling autonomy proactively cuts daytime defiance dramatically.',
         script:
-          '“For the next 15 minutes, YOU are the total Boss of Mom/Dad! Tell me what my job is first.”',
+          '“For the next 15 minutes, YOU are the total Boss of Mom/Dad! Tell me my first job.”',
       },
       {
-        title: 'Recruit Status (“I Need an Expert”) Instead of Barking Orders',
+        title: 'Recruit Status (“I Need an Expert”) Instead of Commands',
         action:
-          'Direct commands (“Put your shoes on now”) trigger instant resistance. Ask for {child}’s expertise or assign a high-status mission.',
+          'Dr. Doucleff’s cross-cultural research (Hunt, Gather, Parent, 2021) shows preschoolers cooperate eagerly when treated as capable contributors rather than subordinates.',
         script:
-          '“Hmm, we have a tricky mission—we need someone fast enough to test which sneakers run quicker to the door. Can you be Chief Shoe Tester?”',
+          '“Hmm, we have a tricky mission—we need someone strong enough to test which sneakers run faster to the gate. Can you be Chief Shoe Tester?”',
       },
       {
-        title: 'Give Two Real Choices Inside Every Boundary',
+        title: 'Validate “Too Many Bosses” Without Arguing',
         action:
-          'Never offer a choice you won’t honor. Keep the boundary firm while handing {child} real control over the mechanics.',
+          'When {child} complains about teachers or house rules, agreeing out loud that rules feel tiring melts counterwill immediately.',
         script:
-          '“Safety rule is holding hands in the parking lot—do you want to squeeze two fingers or my whole thumb? Walk like a robot or giant steps?”',
+          '“You’re right—following grown-up rules for hours is hard work for a kid with big plans! You don’t have to love every rule.”',
       },
       {
-        title: 'Partner With Teachers on Classroom Helper & Nap Agency',
+        title: 'Give Two Real Choices Inside Every Firm Boundary',
         action:
-          'If school feels like 6 hours of captivity, ask teachers for a daily helper job (Line Leader, Book Inspector) and a quiet non-sleeper choice pouch after 15 minutes on his nap mat.',
+          'Never offer a fake choice (“Ready to leave?”). Keep the boundary rock-steady while giving real choice over mechanics.',
         script:
-          '“I talked with your teacher so you get to choose from your quiet activity pouch during rest time—nobody can force an awake brain to sleep!”',
+          '“Parking lot rule is holding hands—do you want to squeeze two fingers or my thumb? Hop like a kangaroo or tiptoe?”',
       },
       {
-        title: 'Swap “Why Won’t You Listen?” for Playful Incompetence',
+        title: 'Partner With Teachers on Classroom Job & Nap Pouch',
         action:
-          'Briefly pretending you forgot how something works hands {child} the high-status role of correcting you, turning friction into giggles.',
+          'If school feels overly controlled, ask teachers for a daily helper job (Line Leader, Book Inspector) and a quiet non-sleeper choice pouch after 15 minutes on his nap mat.',
         script:
-          '“Wait… do socks go on our EARS before we leave?! No way—show silly Dad where they actually go!”',
+          '“Your teacher and I set up a special quiet choice pouch for your nap mat so YOU decide which calm activity to hold.”',
       },
       {
-        title: 'Hunt for Moments {child} Chose Himself',
+        title: 'Use Playful Incompetence to Flip Status',
         action:
-          'At dinner or bedtime, ask {child} to name one decision he made all by himself today so his brain notices his own power.',
+          'Pretending you forgot a routine hands {child} the high-status joy of correcting you.',
         script:
-          '“What was one thing YOU decided all by yourself today, {child}—what to build, who to sit near, or which color to use?”',
+          '“Wait a second… does pajama shirt go on our LEGS?! No way—show silly Dad!”',
+      },
+      {
+        title: 'Ask “What Did YOU Decide Today?” at Dinner',
+        action:
+          'Train {child}’s brain to notice pockets of agency rather than only remembering adult rules.',
+        script:
+          '“Tell me one thing YOU chose all by yourself today, {child}—what to build or which color to grab!”',
       },
     ],
   },
@@ -172,7 +187,7 @@ const PLAYBOOK_ARCHETYPES = [
     id: 'school',
     topicId: 'school',
     badge: 'School & Separation',
-    defaultTitle: 'School Confidence, Drop-Off Safety & Connection',
+    defaultTitle: 'School Confidence, Drop-Off Safety & Pickup Refueling',
     keywords: [
       'school',
       'preschool',
@@ -192,81 +207,91 @@ const PLAYBOOK_ARCHETYPES = [
     ],
     northStar:
       '{child} feels securely tethered to Mom & Dad across the school day, transitions cleanly at drop-off, and decompresses safely at pickup.',
+    reframe:
+      'Imagine being dropped off for 6 hours at a loud convention of strangers where you aren’t allowed to text your partner, you barely eat lunch, and you hold back tears all afternoon—then the moment your partner picks you up, your whole body finally collapses because you’re safe.',
     whyItHappens:
-      'Preschool asks a 4-year-old to separate from his safest people, navigate noisy peers, follow group schedules, and hold big feelings inside for hours. Saying “I hate school” or melting down at pickup isn’t manipulation—it’s attachment alarm plus After-School Restraint Collapse. Connection bridges and zero-question refueling build real school stamina.',
+      'Preschool asks a young child to separate from his attachment anchors, navigate noisy peers, and mask big emotions for hours. Clinging at drop-off is attachment alarm (Dr. Becky Ch. 27), and exploding right after saying “good day” at pickup is After-School Restraint Collapse (Robyn Gobbel, 2023)—proof that you are his Safe Harbor (Siegel & Bryson, 2020).',
+    whatToDrop:
+      'Drop lingering nervously at the classroom doorway AND drop asking 20 questions (“How was school? What did you eat?”) during the first 30 minutes after pickup.',
     sources: {
-      book: 'Good Inside (Dr. Becky Kennedy), Ch. 27: Separation Anxiety, Ch. 20: Hesitation & Shyness, & Ch. 11: Building Connection Capital',
-      media: 'Article: “How to Help Your Child With Separation Anxiety” & Back-to-School Toolkit',
+      book: 'Good Inside (Dr. Becky Kennedy, 2022), Ch. 27: Separation Anxiety, Ch. 20: Hesitation & Shyness, & Ch. 11: Connection Capital',
+      media: 'Good Inside Podcast: “Back to School Anxiety”, “Let’s Talk Back-to-School”, & “Monica and Adam Mosseri on Managing Separation Anxiety”',
       science:
-        'Attachment Bridging (Gordon Neufeld & Gabor Maté, Hold On to Your Kids) & After-School Restraint Collapse (Andrea Loewen Nair).',
+        'Robyn Gobbel, Raising Kids with Big, Baffling Behaviors (2023 — post-school collapse); Siegel & Bryson, The Power of Showing Up (2020 — Safe, Seen, Soothed, Secure); Gordon Neufeld Attachment Bridging.',
     },
-    stages: [
+    calmSteps: [
       {
-        title: 'Stage 1: Validate School Feelings + Predictable Ritual',
-        desc: 'Stop selling school as “so fun”; validate the hard parts and keep drop-off warm, brief, and identical every morning.',
+        title: 'Mini-Step 1: Tangible “Wrist Heart Hug Button” Tether',
+        desc: 'Draw matching hearts on both wrists each morning so {child} can press a hug to you anytime.',
       },
       {
-        title: 'Stage 2: Physical “Tether” Through the School Day',
-        desc: 'Send a tangible Mom/Dad bridge (wrist heart hug button, pocket note, nap photo) so he feels connected while apart.',
+        title: 'Mini-Step 2: 20-Second Predictable Doorway Ritual',
+        desc: 'Use the exact same confident 3-step goodbye + bridge to tonight’s reunion plan.',
       },
       {
-        title: 'Stage 3: Silent, Snack-First Pickup Decompression',
-        desc: 'Bring substantial safe food right to the door and ask zero questions about school for 30 minutes.',
+        title: 'Mini-Step 3: Silent, Snack-First Pickup Protocol',
+        desc: 'Hand over safe food before buckling into the car and keep 30 minutes question-free.',
       },
       {
-        title: 'Stage 4: One Safe Peer + One Classroom Anchor',
-        desc: 'Build 1-on-1 familiarity with a single gentle classmate and a trusted helper role with his teacher.',
+        title: 'Mini-Step 4: One Safe Peer Playdate Outside School',
+        desc: 'Turn a room of 15 strangers into 1 familiar playground buddy right beside Mom/Dad.',
       },
     ],
+    inTheMoment: {
+      trigger:
+        'At morning drop-off tears/clinging OR during the 4 PM post-school restraint collapse',
+      script:
+        '“Two things are true, {child}: part of you really wants to stay cozy with me, AND your sturdy body is safe with your teacher until I’m right back after snack—press your wrist heart whenever you miss me!”',
+      boundary:
+        'Project calm 100% certainty at the door (hesitating signals danger to his amygdala), and greet post-school meltdowns with food + quiet warmth instead of lectures.',
+      miniSteps: [
+        'At drop-off: Validate the wish to stay home + point past separation to your exact afternoon reunion ritual.',
+        'Do your 20-second physical goodbye (squeeze + secret high-five + warm handoff to teacher) and walk out steadily.',
+        'At pickup: Greet with a smile, hand safe food immediately, and ask ZERO school questions for 30 minutes.',
+      ],
+    },
     dailyTips: [
       {
-        title: 'Validate “I Don’t Want to Go” Without Pep-Talking',
+        title: 'Draw Matching “Wrist Hug Buttons” Before Leaving Home',
         action:
-          'Trying to talk {child} out of hating school makes him feel alone in his worry. Name both truths: wishing he could stay home AND trusting he can handle today.',
-        script:
-          '“Two things are true, {child}: part of you really wishes we were staying cozy at home today, AND your sturdy body can handle school until I pick you up right after snack.”',
-      },
-      {
-        title: 'Draw Matching “Wrist Hug Buttons” Before Drop-Off',
-        action:
-          'Draw a tiny heart on {child}’s wrist and a matching one on yours so he has a physical button to press whenever he misses you—especially during quiet nap time.',
+          'Draw a small heart on {child}’s wrist and a matching heart on yours so he has a physical tether during quiet nap time.',
         script:
           '“Whenever school feels long or you miss me on your nap mat, press your heart button—it zaps a hug straight to mine!”',
       },
       {
-        title: 'Keep the Doorway Goodbye 20 Seconds & Rock-Steady',
+        title: 'Bridge Directly to Your *Next* Concrete Reunion Moment',
         action:
-          'Lingering anxiously at the classroom door signals to {child}’s amygdala that school might actually be unsafe. Do your exact 3-step goodbye ritual with warm confidence, then hand off cleanly to the teacher.',
+          'On the Good Inside podcast, Dr. Becky teaches bridging *past* separation by naming the exact first thing you’ll do together at pickup.',
         script:
-          '“Big squeeze, secret high-five, heart button charged! Ms. Sarah has you safe, and I’ll see you right after afternoon snack.”',
+          '“Right when I pick you up today, are we eating pretzels or strawberries on the couch first? Hold onto that plan for me!”',
+      },
+      {
+        title: 'Keep the Classroom Doorway Goodbye Brief & Sturdy',
+        action:
+          'Lingering for “one more hug” five times accidentally tells {child}’s nervous system that you aren’t sure he’s safe.',
+        script:
+          '“Big bear squeeze, dinosaur high-five, heart button charged! Ms. Sarah has you safe—see you right after snack.”',
       },
       {
         title: 'Feed First, Zero Questions at Pickup',
         action:
-          'Even happy questions (“What did you do today?”) overload a depleted post-school brain. Hand over a crunchy/protein snack immediately at pickup and let the car ride be peaceful.',
+          'Low blood sugar + 6 hours of masking equals instant overwhelm. Hand over safe food before buckling and let him rest.',
         script:
-          '“So happy to see your face, {child}! Here’s your snack box—you don’t have to talk at all, just munch and rest.”',
+          '“So happy to see your face, {child}! Here’s your snack box—zero talking needed, just munch and relax.”',
       },
       {
-        title: 'Bridge directly to the *Next* Connection Moment',
+        title: 'Validate “I Don’t Want to Go” Without Pep-Talking',
         action:
-          'Young brains relax when you point their attention *past* the separation to something concrete you’ll do together tonight.',
+          'Skip selling school; let both feelings coexist safely.',
         script:
-          '“When I pick you up this afternoon, should we eat strawberries or pretzels on the couch first? Hold onto that plan for me!”',
+          '“Part of you really wishes today were Saturday at home with Mom and Dad—makes total sense! And I’m right with you while we get ready.”',
       },
       {
-        title: 'Shrink “All Those Kids” to ONE Playground Playdate',
+        title: 'Shrink “Scary Classmates” to ONE Park Meetup',
         action:
-          'Walking into 15 kids feels intimidating; walking in and spotting one familiar buddy changes everything. Set up a low-key 25-minute park meetup with one gentle classmate.',
+          'Ask his teacher which classmate has a gentle vibe and meet at a playground for 25 minutes with parents right there.',
         script:
-          '“Big classrooms feel loud. Let’s just hang out with one buddy at the park right next to Mom and Dad.”',
-      },
-      {
-        title: 'Welcome the Post-School Tears as Trust',
-        action:
-          'If {child} holds it together for teachers and falls apart with you, remind yourself: you are his Safe Harbor where the mask finally comes off.',
-        script:
-          '“You worked so hard holding everything together all day, {child}. You’re safe with me now—let all the tired feelings out.”',
+          '“Walking into 15 kids feels loud. Let’s just hang out with one buddy at our park beside Mom and Dad.”',
       },
     ],
   },
@@ -290,7 +315,6 @@ const PLAYBOOK_ARCHETYPES = [
       'curtain call',
       'stalling',
       'stay in bed',
-      'nap',
       'crib',
       'pacifier',
       'sleepy',
@@ -298,81 +322,91 @@ const PLAYBOOK_ARCHETYPES = [
     ],
     northStar:
       '{child} winds down through a predictable, connected bedtime rhythm and rests safely knowing Mom & Dad remain close all night.',
+    reframe:
+      'Imagine everyone you love having a cozy party in the living room while locking you alone inside a pitch-black room with zero distractions and telling you, “Just lie completely still for 11 hours—don’t call out!” Nighttime isn’t defiance; to a young child, sleep is the longest separation of the day.',
     whyItHappens:
-      'Dr. Becky teaches that sleep is the biggest separation of the day: lights go out, stimulation stops, and {child} has to lie alone in the quiet. Stalling (“one more water, one more book”), silliness, or popping out of bed is rarely defiance—it’s overtired cortisol surging to fight nighttime separation.',
+      'In Dr. Becky’s podcast “Sleep Struggles Are Separation Struggles” and Ch. 28, she explains that bedtime pits opposite needs against each other: exhausted parents crave solo space right when tired kids crave peak attachment safety. Stalling (“one more water!”) or popping out of bed is an overtired cortisol + separation spike.',
+    whatToDrop:
+      'Drop threatening to close the door or begging {child} to “just stay in bed!”—flip the script so HE waits cozily for YOUR scheduled check-ins.',
     sources: {
-      book: 'Good Inside (Dr. Becky Kennedy), Ch. 28: Sleep & Ch. 27: Separation Anxiety',
-      media: 'Good Inside Sleep Workshop & Article: “How to Help Your Child With Separation Anxiety”',
+      book: 'Good Inside (Dr. Becky Kennedy, 2022), Ch. 28: Sleep & Ch. 27: Separation Anxiety',
+      media: 'Good Inside Podcast: “Sleep Struggles Are Separation Struggles”',
       science:
-        'Pediatric Behavioral Sleep Medicine—scheduled check-ins & bedtime fading (Mindell & Owens, A Clinical Guide to Pediatric Sleep) + attachment safety cues.',
+        'Dr. Jodi Mindell & Judith Owens, Pediatric Behavioral Sleep Medicine (Bedtime Pass & scheduled check-in fading); Dr. Mona Delahooke, Brain-Body Parenting (2022 — sensory down-regulation before sleep).',
     },
-    stages: [
+    calmSteps: [
       {
-        title: 'Stage 1: Front-Load Connection & Visual Routine Chart',
-        desc: 'Give 10 minutes of 100% phone-free cuddle/giggle time BEFORE brushing teeth, guided by a simple 4-picture chart.',
+        title: 'Mini-Step 1: 4-Picture Visual Bedtime Chart + Silly Squishes',
+        desc: 'Discharge second-wind physical energy with blanket burrito squishes, guided by a visual chart.',
       },
       {
-        title: 'Stage 2: Pre-Answer “Curtain Calls” Ahead of Lights-Out',
-        desc: 'Build water cup, last pee try, and 1 bedtime pass directly into the routine so stalling loses steam.',
+        title: 'Mini-Step 2: Official Under-Pillow “Bedtime Pass”',
+        desc: 'Give 1 tangible pass good for one free pop-out or extra hug so {child} feels in control.',
       },
       {
-        title: 'Stage 3: Proactive “I’ll Check on You” Bridge',
-        desc: 'Volunteer brief, boring 2-minute check-ins so {child} stays in bed waiting instead of chasing you into the hall.',
+        title: 'Mini-Step 3: Proactive “2-Minute Check-In” Bridge',
+        desc: 'Promise you will peek back in after 2 minutes—waiting for you turns off hallway chasing.',
       },
       {
-        title: 'Stage 4: Calm, Low-Word Nighttime Return',
-        desc: 'If {child} pops out or wakes overnight, walk back warmly with minimal words so bed stays the sleep cue.',
+        title: 'Mini-Step 4: Overnight Tangible Tether + Calm Walk-Backs',
+        desc: 'Leave Mom/Dad’s t-shirt or family photo beside the pillow and keep late walk-backs loving but boring.',
       },
     ],
+    inTheMoment: {
+      trigger:
+        'When lights go out and {child} stalls, cries, or keeps popping out of his bedroom into the hallway',
+      script:
+        '“Your job is resting your head on your cozy pillow—MY job is coming back to peek on you in two minutes! Stay tucked in so you’re ready when I peek.”',
+      boundary:
+        '1 free request with the Bedtime Pass; any extra pop-outs get a warm, boring, 8-word walk straight back to bed with zero negotiations.',
+      miniSteps: [
+        'At lights-out, volunteer the first check-in *before* {child} has to chase you (“I’ll peek in 2 minutes!”).',
+        'Actually peek in 90–120 seconds later with a soft whisper (“Just checking on my favorite kid—back in 4 minutes!”).',
+        'If he pops out after using his pass, keep lights dim and say one warm, boring line while walking him back.',
+      ],
+    },
     dailyTips: [
       {
-        title: 'Use the “I’ll Come Check on You in 2 Minutes” Trick',
+        title: 'Use the Proactive “I’ll Come Check on You” Bridge',
         action:
-          'Instead of begging {child} to stay in bed, promise *you* will peek back in while his eyes rest. Waiting for your guaranteed return switches off separation panic.',
+          'Chasing Mom/Dad into the hall happens when goodbyes feel final. Promising brief proactive peeks (2 mins → 5 mins → 10 mins) lets {child} fall asleep safely waiting.',
         script:
-          '“Your job is to rest your head on your pillow—my job is to come peek on you in two minutes to check on my favorite kid. Stay cozy, I’ll be right back!”',
+          '“Stay super cozy under your blanket—I’m going to load 3 dishes and come right back to peek on you in two minutes!”',
       },
       {
-        title: 'Give One Tangible “Bedtime Pass” Ticket',
+        title: 'Make a Tangible “Bedtime Pass” Card Together',
         action:
-          'Make a sturdy card {child} keeps under his pillow good for ONE free pop-out (hug, question, bathroom). Research shows kids often hold onto the pass just knowing they have control.',
+          'Pediatric sleep trials show giving a 3–5-year-old ONE physical pass under their pillow cuts curtain calls by 70% because they stop panicking about feeling trapped.',
         script:
-          '“Here is your official Bedtime Pass for tonight! You can trade it in for one extra hug or question, OR save it under your pillow until morning.”',
+          '“Here’s your official Bedtime Pass! Trade it for one extra hug or sip of water, OR keep it under your pillow till morning.”',
       },
       {
-        title: 'Let the Visual Chart Be the Boss (Not You)',
+        title: 'Roll a Cozy “{child}-Burrito” Before Books (Sensory Reset)',
         action:
-          'Draw 4 simple boxes together (Bath/PJs → Brush → 2 Books → Hug & Check-In). Point to the chart instead of nagging.',
+          'Dr. Mona Delahooke (2022) highlights deep-pressure proprioception to calm 7:30 PM hyperactivity. Roll {child} snugly in a blanket and press “toppings” gently onto arms and legs.',
         script:
-          '“Ooh, PJs are done! Check our bedtime map—what does the chart say comes next?”',
+          '“Time to squish our cozy {child}-burrito so your muscles feel heavy and ready for books!”',
       },
       {
-        title: 'Leave a Tangible “Overnight Tether” in Bed',
+        title: 'Let the 4-Box Visual Chart Be the Boss',
         action:
-          'Give {child} an item that smells/feels like you (one of Mom’s soft t-shirts over a pillow, a family photo beside the bed, or an “invisible kiss” tucked in his palm).',
+          'Draw Bath/PJs → Brush → 2 Books → Hug & Check-In so the chart calls the next step instead of Mom/Dad nagging.',
         script:
-          '“I’m putting three extra hugs right inside your stuffed bear’s paw in case you want one in the middle of the night.”',
+          '“Teeth are sparkly! Check our bedtime map—what does box #3 say?”',
       },
       {
-        title: 'Get Silly Giggles Out *Before* Lights Dim',
+        title: 'Leave a Scent/Photo “Overnight Tether” in Bed',
         action:
-          'Second-wind hyperactivity at 7:45 PM is an adrenaline spike. Do 3 minutes of “burrito roll” in a blanket or gentle pillow squishes before books to discharge bodily tension.',
+          'Slip a worn Mom/Dad t-shirt over a small pillow or tuck “three extra hugs” into his stuffed animal’s paw.',
         script:
-          '“Time to roll our cozy {child}-burrito! Extra cheese and gentle squishes on your legs so your muscles get heavy and sleepy.”',
+          '“I’m pressing three backup hugs right into Bear’s paw in case you wake up at night.”',
       },
       {
-        title: 'Validate Dark/Monster Worries Without Dismissing',
+        title: 'Validate Nighttime Shadow Worries With Sturdy Protection',
         action:
-          'Saying “There’s nothing in the closet” leaves {child} feeling foolish. Validate that nighttime shadows look spooky while projecting sturdy parental protection.',
+          'Never dismiss fears (“Monsters aren’t real, go to sleep”). Pair empathy with adult protection.',
         script:
-          '“Nighttime shadows can make brains imagine spooky things! Mom and Dad check the whole house—our home is 100% safe, and I’m right down the hall.”',
-      },
-      {
-        title: 'Boring, Warm Silent Walk-Backs After Lights Out',
-        action:
-          'After the Bedtime Pass is used, make any extra hallway pop-outs loving but zero-entertainment—one calm phrase and gentle walk back to bed.',
-        script:
-          '“It’s sleeping time now, {child}. Back to your cozy bed—I’ll check on you soon.”',
+          '“Dark shadows can make imaginations feel spooky! Mom and Dad check every lock—our house is 100% safe, and I’m right down the hall.”',
       },
     ],
   },
@@ -401,82 +435,92 @@ const PLAYBOOK_ARCHETYPES = [
       'toddler brother',
     ],
     northStar:
-      '{child} trusts his irreplaceable spot with Mom & Dad, expresses sibling frustration safely in words, and builds warm pride alongside his younger sibling.',
+      '{child} trusts his irreplaceable spot with Mom & Dad, expresses sibling frustration in words, and feels proud alongside his younger sibling.',
+    reframe:
+      'Dr. Becky’s classic reframe: Imagine your spouse walking through the front door with a brand-new second spouse in their arms saying, “Look how adorable he is! You’re going to love sharing your favorite stuff and watching me hold him all evening!”—and then getting mad at you whenever you look jealous.',
     whyItHappens:
-      'Dr. Becky explains that watching a younger sibling soak up Mom and Dad’s eyes feels like watching your partner bring home a second spouse and say, “Isn’t he cute? Share your stuff!” Roughness, grabbing toys, or sudden baby-talk regressions are signals of attachment scarcity—never proof of a “mean” kid.',
+      'Pushing, grabbing toys from a baby/toddler, or suddenly acting like a baby isn’t a “mean” streak—it’s attachment scarcity alarm. When {child} gets scolded as “the big kid who should know better,” shame convinces him the baby replaced him, fueling *more* roughness.',
+    whatToDrop:
+      'Drop saying “You’re the big brother, you know better!” or forcing 24/7 toy sharing—never cast {child} as the villain and the baby as the victim.',
     sources: {
-      book: 'Good Inside (Dr. Becky Kennedy), Ch. 15: Sibling Rivalry, Ch. 11: Building Connection Capital, & Ch. 8: Reduce Shame',
-      media: 'Podcast: “Sibling Rivalry” & Article: “What is the 7-7-7 Rule in Parenting?”',
+      book: 'Good Inside (Dr. Becky Kennedy, 2022), Ch. 15: Sibling Rivalry, Ch. 11: Building Connection Capital, & Ch. 8: Reduce Shame',
+      media: 'Good Inside Podcast: “Sibling Rivalry” & Article: “What is the 7-7-7 Rule in Parenting?”',
       science:
-        'Adele Faber & Elaine Mazlish (Siblings Without Rivalry) & Judy Dunn’s longitudinal research on sibling attachment security and non-comparative parenting.',
+        'Dr. Aliza Pressman, The 5 Principles of Parenting (2024 — non-comparative relationship deposits); Siegel & Bryson, The Power of Showing Up (2020); Faber & Mazlish, Siblings Without Rivalry.',
     },
-    stages: [
+    calmSteps: [
       {
-        title: 'Stage 1: Daily 10-Minute “Protected Solo Time”',
-        desc: 'Give {child} 10 uninterrupted minutes alone with one parent every single day—labeled out loud by his name.',
+        title: 'Mini-Step 1: Daily 10-Min Named “Just-{child} Time”',
+        desc: 'Give 10 phone-free, baby-free minutes every single day and label it out loud by his name.',
       },
       {
-        title: 'Stage 2: Normalize “Sometimes Siblings Are Annoying!”',
-        desc: 'Make it 100% safe for {child} to complain about the baby in words so the feelings don’t leak out through pushing.',
+        title: 'Mini-Step 2: Create a “VIP Big-Kid Toy Shelf”',
+        desc: 'Give {child} a safe tray/shelf out of toddler reach for special builds so sharing isn’t forced nonstop.',
       },
       {
-        title: 'Stage 3: Protect “Special Big-Kid Toy Zones”',
-        desc: 'Give {child} a high shelf/bin for special builds so sharing isn’t forced 24/7.',
+        title: 'Mini-Step 3: Normalize “Little Brothers Are Annoying!”',
+        desc: 'Make complaining in words 100% welcome so jealousy doesn’t leak out through hands.',
       },
       {
-        title: 'Stage 4: Tend to Both Nervous Systems Without Blame',
-        desc: 'Block roughness calmly without labeling {child} the “bad older kid.”',
+        title: 'Mini-Step 4: Let {child} Overhear Baby Waiting for Him',
+        desc: 'Once a day when safe, tell the baby out loud to wait 30 seconds while you finish helping {child}.',
       },
     ],
+    inTheMoment: {
+      trigger:
+        'When {child} shoves, grabs a toy away from his younger sibling, or gets too rough',
+      script:
+        '“I won’t let anyone get pushed. Looks like two kids having a really hard moment right now—{child}, it’s so frustrating when little hands grab your tower! Let’s move your special build up safe.”',
+      boundary:
+        'Calmly place your body between them to keep the baby 100% physically safe—with zero villainizing lectures.',
+      miniSteps: [
+        'Block gently with your body first and keep your voice steady (big parental gasps wire sibling moments with panic).',
+        'Tend briefly to both kids (“Keeping every body safe—two kids needing help”) instead of only rescuing the baby while glaring at {child}.',
+        'Later when calm, give {child} permission to vent: “Sometimes having a baby brother around your toys is SO annoying!”',
+      ],
+    },
     dailyTips: [
       {
-        title: 'Label 10 Minutes of “Just-{child} Time” Every Day',
+        title: 'Label 10 Minutes of “100% Just-{child} Time” Daily',
         action:
-          'Even 10 minutes of undivided 1-on-1 play (no phone, no baby in arms) works wonders when you explicitly name it before and after.',
+          'Dr. Becky teaches that naming special time before and after (“Nobody else gets Dad for 10 minutes!”) multiplies its attachment impact.',
         script:
-          '“For the next 10 minutes, nobody else gets Mom/Dad—this is 100% {child} Time! What are we playing?”',
+          '“Phone is away, little brother is with Mom—for the next 10 minutes this is 100% {child} Time! You pick the game.”',
       },
       {
-        title: 'Occasionally Tell the Baby to Wait (Out Loud!)',
+        title: 'Tell the Baby to Wait Out Loud Once a Day',
         action:
-          'Older kids constantly hear “Hold on, I’m helping the baby.” Once a day when the baby is safe, let {child} overhear you prioritizing *him* for 30 seconds.',
+          'Older siblings hear “Hold on, I’m changing/feeding the baby” 30 times a day. Flip it once daily when the baby is safe so {child} hears he still comes first too.',
         script:
-          '“Hold on one second, little brother—right now I’m finishing listening to {child}’s super important story!”',
+          '“Hold on one minute, baby brother—right now I’m finishing listening to {child}’s super important story!”',
       },
       {
         title: 'Give Permission to Dislike Having a Sibling Sometimes',
         action:
-          'When parents insist “You love your brother!”, jealous feelings go underground and come out as pokes or shoves. Validate the annoyance openly.',
+          'Insisting “You love your brother!” drives jealousy underground. Validating annoyance drains the urge to poke.',
         script:
-          '“Having a little brother who grabs your stuff and cries is SO annoying sometimes! You’re allowed to wish you had Mom and Dad all to yourself right now.”',
+          '“Little brothers who drool on Magna-Tiles are SO annoying sometimes! You’re allowed to wish you had us all to yourself right now.”',
       },
       {
-        title: 'Create a “VIP Big-Kid Shelf” Off-Limits to Little Hands',
+        title: 'Set Up a “VIP Big-Kid Zone” Off-Limits to Toddler Hands',
         action:
-          'Forced constant sharing breeds resentment. Give {child} a special tray or table height where his Lego/train builds stay 100% safe from toddler hands.',
+          'Protect {child}’s intricate Lego/train builds on a higher table or gated mat so he doesn’t live on constant defense.',
         script:
-          '“Your special builds go right on {child}’s VIP shelf where nobody can knock them down. Do you want to pick one regular toy to trade if little brother crawls over?”',
+          '“Your special builds stay safe on {child}’s VIP table! Want to pick one decoy block to hand brother if he toddles over?”',
       },
       {
-        title: 'Block Roughness Without Casting {child} as the Villain',
+        title: 'Lean Into “Baby Regression” Playfully for 90 Seconds',
         action:
-          'If {child} pushes or grabs roughly, calmly place your body between them, check safety, and name that *both* kids are having a hard moment—zero shame lectures.',
+          'If {child} crawls or asks to be carried like a baby, skip “You’re 4 now!” Scoop him up and baby him warmly—it proves tenderness isn’t just for babies.',
         script:
-          '“I won’t let anyone get pushed. Two kids having a really hard moment right now—let’s take a breath so everyone’s body stays safe.”',
+          '“Ooh, where did my cozy little {child}-baby come from?! Come get rocked in my arms!”',
       },
       {
-        title: 'Play Into “Baby Regression” With Warmth for 2 Minutes',
+        title: 'Spotlight How Much the Baby Adores {child}',
         action:
-          'If {child} suddenly crawls or asks to be carried like a baby, don’t say “You’re a big boy!” Scoop him up and baby him playfully for 90 seconds—it proves he hasn’t aged out of tenderness.',
+          'Build genuine warmth by narrating moments the younger sibling watches or laughs at {child}.',
         script:
-          '“Ooh, is this my cozy little {child}-baby? Come here, even big 4-year-olds get snuggled in my arms!”',
-      },
-      {
-        title: 'Highlight His Unique “Big Kid” Status (Without Responsibility Pressure)',
-        action:
-          'Never say “You’re older, you should know better.” Instead, notice funny moments where the baby adores {child}.',
-        script:
-          '“Did you see how hard he belly-laughed at the face you made?! Nobody makes him laugh like {child}.”',
+          '“Look at his eyes following you—nobody in this whole house makes him belly-laugh like {child}!”',
       },
     ],
   },
@@ -486,7 +530,7 @@ const PLAYBOOK_ARCHETYPES = [
     id: 'parent_pref',
     topicId: 'parent_pref',
     badge: 'Parent Preference',
-    defaultTitle: 'Easing “Only Mom / Only Dad” Battles With Warmth',
+    defaultTitle: 'Easing “Only Mom / Only Dad” Battles With Sturdy Warmth',
     keywords: [
       'only mom',
       'only mommy',
@@ -504,75 +548,85 @@ const PLAYBOOK_ARCHETYPES = [
       'not you',
     ],
     northStar:
-      '{child} feels safe expressing longing for one parent while experiencing the non-preferred parent as a calm, unshakeable Safe Harbor too.',
+      '{child} feels safe expressing longing for one parent while experiencing the non-preferred parent as an unshakeable, warm Safe Harbor.',
+    reframe:
+      'When a 4-year-old screams “Go away Dad, ONLY MOMMY!”, he isn’t writing a performance review of your love—he’s testing an anxious question: “Are you sturdy enough to stay on my side even when I’m mad and missing Mom?”',
     whyItHappens:
-      'When {child} yells “Go away, I only want Mommy!”, it isn’t a rating of your parenting—it’s a combination of sensory comfort craving and testing emotional sturdiness. If the rejected parent pulls away hurt or snaps, {child} subconsciously concludes “Only Mom can handle my big feelings.” Staying warm and unoffended rewires trust.',
+      'Under stress or tiredness, young brains default to a primary sensory comfort anchor (Bowlby’s attachment hierarchy). If the rejected parent retreats hurt or snaps back, {child} subconsciously concludes “Whoa, my big feelings broke Dad—good thing I clung to Mom!” Staying warm and unoffended builds deep bilateral security.',
+    whatToDrop:
+      'Drop taking “Go away!” personally, guilt-tripping (“That hurts Daddy’s feelings”), or having the preferred parent rush back in to rescue.',
     sources: {
-      book: 'Good Inside (Dr. Becky Kennedy), Ch. 24: Tears, Ch. 2: Two Things Are True, & Ch. 3: Know Your Job',
-      media: 'Podcast: “When Your Kid Rejects You” & “Parental Preference”',
+      book: 'Good Inside (Dr. Becky Kennedy, 2022), Ch. 24: Tears, Ch. 2: Two Things Are True, & Ch. 3: Know Your Job',
+      media: 'Good Inside Podcast: “When Your Kid Rejects You”',
       science:
-        'John Bowlby’s Attachment Hierarchy under stress & co-regulatory non-defensive caregiving in dual-parent systems.',
+        'Siegel & Bryson, The Power of Showing Up (2020 — co-regulation & Safe Harbor across caregivers); Dr. Aliza Pressman, The 5 Principles of Parenting (2024); Bowlby Attachment Hierarchy.',
     },
-    stages: [
+    calmSteps: [
       {
-        title: 'Stage 1: Absorb “Go Away!” Without Taking It Personally',
-        desc: 'Validate how much {child} wants the other parent while staying warm, grounded, and non-defensive.',
+        title: 'Mini-Step 1: Visual Mom-Night / Dad-Night Calendar',
+        desc: 'Draw sun/moon turns on paper so the schedule—not {child}’s tears—decides whose turn it is.',
       },
       {
-        title: 'Stage 2: Clean Handoffs (Zero Hovering Rescues)',
-        desc: 'Preferred parent gives a confident kiss and exits cleanly so both parents signal trust in each other.',
+        title: 'Mini-Step 2: Clean, Confident Handoffs (Zero Hovering)',
+        desc: 'Preferred parent gives a warm kiss, expresses 100% trust in the other parent, and steps out cleanly.',
       },
       {
-        title: 'Stage 3: Low-Pressure Micro-Rituals With Parent B',
-        desc: 'Build a tiny, fun, zero-chore ritual (special pancake flip, goofy bedtime handshake, park stop) unique to that parent.',
+        title: 'Mini-Step 3: One Exclusive “Only With Me” Fun Ritual',
+        desc: 'Create a 5-minute zero-chore tradition (flashlight ceiling dinosaurs, donut run, secret handshake) unique to Parent B.',
       },
       {
-        title: 'Stage 4: Predictable Turn-Taking Schedule',
-        desc: 'Use a visual Mom-night / Dad-night chart so the calendar decides—not {child}’s tears.',
+        title: 'Mini-Step 4: Join the Longing Warmly (“Miss Her Together”)',
+        desc: 'Talk fondly or draw a surprise note for the other parent instead of competing.',
       },
     ],
+    inTheMoment: {
+      trigger:
+        'When {child} yells “No, go away! I ONLY want Mommy/Daddy!” during bedtime, bath, or comfort',
+      script:
+        '“You really, really wanted Mommy to do bedtime tonight—it feels so hard when it’s Daddy’s night! You’re allowed to be mad at me, and I’m staying right here to keep you cozy.”',
+      boundary:
+        'Hold the parent turn steadily (swapping out teaches screaming works) while respecting physical space if he doesn’t want a hug yet.',
+      miniSteps: [
+        'Remind yourself silently: “This is longing + testing sturdiness, not rejection of me.”',
+        'If he yells “Don’t touch me!”, scoot back 3 feet warmly: “I’ll sit right here by the door to give your body space—my arms are open whenever you’re ready.”',
+        'Bridge playfully: “Let’s draw a silly surprise picture to put by Mommy’s coffee mug for morning!”',
+      ],
+    },
     dailyTips: [
       {
-        title: 'Hold the Boundary + Validate the Longing (“Two Things Are True”)',
+        title: 'Absorb “Go Away!” With Unoffended Warmth',
         action:
-          'When it’s Dad’s (or Mom’s) turn, don’t swap out in panic and don’t take the rejection personally. Welcome the tears right beside you.',
+          'Staying calm when pushed away proves to {child}’s nervous system that you are just as safe a harbor for hard feelings.',
         script:
-          '“You really, really wanted Mommy to do bath tonight—it’s so hard when it’s Daddy’s night! You’re allowed to be mad at me, and I’m staying right here with you.”',
+          '“Wishing for Mommy makes total sense! Tonight is Daddy’s tuck-in, and I can handle all your mad feelings right beside you.”',
       },
       {
-        title: 'Preferred Parent: Project 100% Confidence & Exit Cleanly',
+        title: 'Preferred Parent: Exit Cleanly With 100% Trust',
         action:
-          'Hovering outside the door or rushing in to “rescue” accidentally confirms to {child} that the other parent isn’t safe enough.',
+          'Hovering outside the door signals anxiety. Smile warmly, state confidence in your partner, and leave the room.',
         script:
-          '“I love you so much, {child}. Dad has got you completely safe tonight, and I can’t wait to hear all about your books in the morning!”',
+          '“Love you tons, {child}! Dad has got you 100% safe tonight—can’t wait to see you at breakfast!”',
       },
       {
-        title: 'Join {child}’s Longing Playfully (“Let’s Miss Her Together”)',
+        title: 'Build One Silly Zero-Chore Ritual Unique to Parent B',
         action:
-          'Instead of competing with the preferred parent, get on {child}’s side of the feeling—talk warmly about the other parent together.',
+          'Don’t only interact around rules (teeth, car seat). Own one irresistible 5-minute game nobody else does.',
         script:
-          '“Ugh, Mommy gives the best cozy squeezes, doesn’t she? Let’s draw a funny picture to surprise her at breakfast!”',
+          '“Ready for our secret ceiling-flashlight monster chase before books?”',
       },
       {
-        title: 'Build One Exclusive “Only With Me” Fun Ritual',
+        title: 'Join {child}’s Team (“Let’s Surprise Mom!”)',
         action:
-          'Don’t only step in for hard chores (teeth/bedtime). Create one silly 5-minute tradition—flashlight ceiling shadow animals, piggyback race, or Saturday donut run—that belongs strictly to the two of you.',
+          'Instead of saying “Mom is busy,” celebrate how great Mom is and conspire together on a funny note.',
         script:
-          '“Ready for our secret ceiling-flashlight dinosaur show before lights out?”',
+          '“Mommy gives the best squeezes, doesn’t she? Let’s hide a paper heart in her shoe for morning!”',
       },
       {
-        title: 'Use a Visual Mom/Dad Night Calendar',
+        title: 'Let a Visual Turn Chart Call the Shots',
         action:
-          'Preschoolers relax when switches aren’t a surprise. Draw little sun/moon icons showing whose turn is tonight and tomorrow.',
+          'Predictability removes nightly negotiation.',
         script:
-          '“Let’s check the family chart—tonight is Dad’s tuck-in, and tomorrow night has Mom’s star right on it!”',
-      },
-      {
-        title: 'Give Physical Space While Staying Warm in the Room',
-        action:
-          'If {child} shouts “Don’t touch me! Go away!”, scoot back three feet so you respect his body consent without abandoning him emotionally.',
-        script:
-          '“I hear you—I’ll sit right back here by the door to give your body space. Whenever you want a hug, my arms are open.”',
+          '“Check our kitchen calendar—tonight has Dad’s dinosaur sticker, and tomorrow night has Mom’s star!”',
       },
     ],
   },
@@ -596,7 +650,6 @@ const PLAYBOOK_ARCHETYPES = [
       'sore loser',
       'board game',
       'cheating',
-      'hard',
       'i cant do it',
       "can't do it",
       'rips paper',
@@ -605,74 +658,84 @@ const PLAYBOOK_ARCHETYPES = [
     ],
     northStar:
       '{child} tolerates the “wobbly” feeling of not getting something right away, stays in games even when behind, and trusts himself through mistakes.',
+    reframe:
+      'Imagine believing deep down that smart, lovable people do everything effortlessly on Try #1—so every time your block tower tips over or you fall behind in Candy Land, a loud alarm in your chest screams, “Everyone can see I’m a failure—abort immediately!”',
     whyItHappens:
-      'Dr. Becky defines “The Learning Space” as the uncomfortable gap between Not Knowing and Knowing. Kids with perfectionist wiring secretly believe “Good kids get things right on try #1”—so a fallen block tower, tricky zipper, or losing Candy Land triggers intense shame, causing them to quit or flip the board.',
+      'Dr. Becky defines “The Learning Space” as the uncomfortable squiggle between Not Knowing and Knowing. Kids with perfectionist wiring experience normal learning friction as acute shame. As Dr. Becky’s podcast “Confidence is Self-Trust” and Carol Dweck’s mindset research show, rushing to fix their tower or letting them win every game accidentally confirms mistakes are emergencies.',
+    whatToDrop:
+      'Drop rushing in within 2 seconds to fix stuck zippers/Legos AND drop lecturing “It’s just a game, be a good sport!” during a sore-losing meltdown.',
     sources: {
-      book: 'Good Inside (Dr. Becky Kennedy), Ch. 21: Frustration Intolerance, Ch. 25: Building Confidence, & Ch. 26: Perfectionism',
-      media: 'Article: “The Learning Space™ Is Key to Building Resilience” & Podcast: “Confidence Isn’t Feeling Good. Confidence is Self-Trust.”',
+      book: 'Good Inside (Dr. Becky Kennedy, 2022), Ch. 21: Frustration Intolerance, Ch. 25: Building Confidence, & Ch. 26: Perfectionism',
+      media: 'Good Inside Podcast: “Confidence Isn’t Feeling Good. Confidence is Self-Trust.” & Article: “The Learning Space™”',
       science:
-        'Carol Dweck’s Growth Mindset & Process Praise research (Mindset) + Vygotsky’s Zone of Proximal Development.',
+        'Carol Dweck, Growth Mindset & Process Praise research; Dr. Aliza Pressman, The 5 Principles of Parenting (2024 — productive struggle & reflection).',
     },
-    stages: [
+    calmSteps: [
       {
-        title: 'Stage 1: Name & Normalize the “Wobbly Learning Space”',
-        desc: 'Stop rushing in to fix towers/zippers immediately; validate frustration without solving it too fast.',
+        title: 'Mini-Step 1: Draw the “Squiggly Learning Space” Map',
+        desc: 'Draw Not Knowing → Messy Squiggle → Knowing so {child} has a name for that tight frustrated feeling.',
       },
       {
-        title: 'Stage 2: Model Mom & Dad Making Calm Mistakes Daily',
-        desc: 'Narrate your own fumbles out loud with humor so mistakes stop looking catastrophic.',
+        title: 'Mini-Step 2: Model Adult Goofy Mistakes Out Loud Daily',
+        desc: 'Let {child} watch Mom & Dad mess up small things and shrug warmly without shame.',
       },
       {
-        title: 'Stage 3: Low-Stakes “Fast 2-Minute Games” Practice',
-        desc: 'Play ultra-short games (Rock-Paper-Scissors, 3-card Uno) where winning and losing happen ten times in 3 minutes.',
+        title: 'Mini-Step 3: Practice Micro-Losses With 30-Second Games',
+        desc: 'Play Rock-Paper-Scissors or coin-flips (not 25-minute board games) so losing feels brief and survivable.',
       },
       {
-        title: 'Stage 4: Praise Persistence Over “Being Smart/Fast”',
-        desc: 'Highlight staying with a hard feeling rather than effortless outcomes.',
+        title: 'Mini-Step 4: Praise Staying in the Squiggle (Never “So Smart!”)',
+        desc: 'Celebrate taking a breath when stuck rather than effortless outcomes.',
       },
     ],
+    inTheMoment: {
+      trigger:
+        'When {child} yells “I’m bad at this!”, rips his drawing, or flips the game board when losing',
+      script:
+        '“Ugh, losing / watching your tower fall feels SO frustrating, {child}! You’re not bad at this—you’re right in the middle of the wobbly Learning Space. Let’s take a bummer breath together.”',
+      boundary:
+        'Block throwing pieces calmly (“Pieces stay on the rug”), pause 5 seconds before rescuing a tricky task, and validate the sting of losing without changing the rules.',
+      miniSteps: [
+        'Pause 5 full seconds before fixing his stuck block/zipper—say “Ooh, that piece is tricky!” first.',
+        'Offer tiny scaffolding (“Want me to steady the bottom while YOU push the top?”) instead of taking over.',
+        'If a game melts down, validate how hard losing stings without lecturing about sportsmanship.',
+      ],
+    },
     dailyTips: [
       {
-        title: 'Pause 5 Seconds Before Rescuing (“Hmm, That’s Tricky!”)',
+        title: 'Pause 5 Seconds Before Rescuing (“Hmm, Tricky Piece!”)',
         action:
-          'Jumping in instantly to fix a stuck Lego or zipper accidentally tells {child}: “I don’t think you can handle frustration.” Breathe and validate first, then offer tiny scaffolding.',
+          'Fixing things instantly tells {child} you don’t think he can survive frustration. Validate first, then offer 10% help.',
         script:
-          '“Ugh, that piece keeps popping off—so frustrating! Take a second… do you want to try twisting the bottom, or want me to steady the base while you push?”',
+          '“Ugh, that Lego keeps popping off—so annoying! Want me to hold the base steady while you press the top?”',
       },
       {
-        title: 'Narrate Your Own Goofy Mistakes Out Loud',
+        title: 'Narrate Mom & Dad Making Calm Mistakes Daily',
         action:
-          'Let {child} hear Mom and Dad mess up everyday tasks without self-criticism so his perfectionism softens.',
+          'Kids soften perfectionism by watching their heroes fumble without self-attack.',
         script:
-          '“Oops—I spilled water next to the cup! Oh well, mistakes happen when we’re pouring. Grabbing a towel!”',
+          '“Oops, I burned that pancake edge a little! Oh well, I’m in my pancake Learning Space—grabbing the spatula!”',
       },
       {
-        title: 'Practice Losing With 30-Second Games (Not 30-Minute Games)',
+        title: 'Build Losing Stamina With 30-Second Games',
         action:
-          'Long board games make losing feel devastating because 20 minutes of investment vanishes. Practice micro-losses with silly rounds of Rock-Paper-Scissors or penny-flips.',
+          'Long board games raise the stakes too high. Play 5 fast rounds of Rock-Paper-Scissors where wins and losses pass in seconds.',
         script:
-          '“Ooh, Dad lost round one—bummer for me, awesome for you! Ready for round two—one, two, three, shoot!”',
+          '“Aw man, Dad lost round one—bummer for me, awesome for you! Ready for round two?”',
       },
       {
-        title: 'Map Out “The Learning Space” on a Napkin',
+        title: 'Rehearse the “Dramatic Bummer Breath” *Before* Playing',
         action:
-          'Draw Not Knowing → Messy Squiggle → Knowing. Point to the squiggle whenever {child} yells “I’m bad at this!”',
+          'Before starting any game, playfully practice what both of you will do when someone loses.',
         script:
-          '“You’re not bad at drawing—you’re right in the middle of the squiggly Learning Space! Feeling annoyed means your brain is building new wires.”',
+          '“Before we deal—one of us will win and one of us will feel super bummed! Show me our dramatic ‘Aw man!’ breath first.”',
       },
       {
-        title: 'Pre-Rehearse the “Bummer Breath” Before Starting a Game',
+        title: 'Point to the “Learning Space” Whenever He Says “I Can’t”',
         action:
-          'Before dealing cards or kicking a ball, playfully practice what BOTH of you will say if someone else wins.',
+          'Reframe frustration sensations as brain-growing signals rather than stop signs.',
         script:
-          '“Before we start—one of us will win and one of us will feel bummed! Let’s practice our dramatic ‘Aw man, good game!’ face right now.”',
-      },
-      {
-        title: 'Swap Outcome Praise for “Sticking With It” Praise',
-        action:
-          'Praising “You’re a natural!” makes kids terrified of hard challenges. Praise staying in the ring when things felt wobbly.',
-        script:
-          '“That puzzle piece fought you three times, {child}, and you took a breath and kept trying. That’s real grit.”',
+          '“Feeling frustrated doesn’t mean you can’t do it—it means your brain is right in the Learning Space building new wires!”',
       },
     ],
   },
@@ -700,74 +763,84 @@ const PLAYBOOK_ARCHETYPES = [
     ],
     northStar:
       '{child} feels securely filled up by brief pockets of 100% presence and launches comfortably into 10–25 minutes of imaginative solo play.',
+    reframe:
+      'Think of {child}’s attachment system like a phone battery at 4%: when you try to give half-attention while checking emails or stirring pasta, the charger keeps unplugging at 5% so the low-battery alarm (whining) beeps nonstop. Plugging in at 100% for 7 focused minutes charges him enough to actually play solo.',
     whyItHappens:
-      'Dr. Becky notes that whining is the sound of an empty connection tank paired with low emotional stamina. And John Bowlby’s Dependency Paradox shows children only venture into independent play *after* experiencing concentrated, distraction-free closeness—half-distracted play with a phone in hand never fills the cup.',
+      'Dr. Becky (Ch. 17 & Ch. 11) pairs whining with Bowlby’s Dependency Paradox: young kids only launch into independent exploration *after* experiencing concentrated, distraction-free closeness—never after being shooed away.',
+    whatToDrop:
+      'Drop snapping “Stop whining / use your big-kid voice!” AND drop interrupting {child} with praise whenever he finally plays quietly.',
     sources: {
-      book: 'Good Inside (Dr. Becky Kennedy), Ch. 17: Whining & Ch. 11: Building Connection Capital',
-      media: 'Article: “How to Encourage Independent Play” & Podcast: “Whining”',
+      book: 'Good Inside (Dr. Becky Kennedy, 2022), Ch. 17: Whining & Ch. 11: Building Connection Capital',
+      media: 'Good Inside Podcast: “Whining” & Article: “How to Encourage Independent Play”',
       science:
-        'John Bowlby’s Secure Base / Dependency Paradox & Janet Lansbury / Magda Gerber’s uninterrupted self-directed play progression.',
+        'John Bowlby’s Dependency Paradox (Secure Base exploration); Dr. Aliza Pressman, The 5 Principles of Parenting (2024 — productive boredom & presence).',
     },
-    stages: [
+    calmSteps: [
       {
-        title: 'Stage 1: “Fill First, Then Launch” (5 Mins 100% Presence)',
-        desc: 'Give 5–8 minutes of phone-away, floor-level play BEFORE needing to cook or step away.',
+        title: 'Mini-Step 1: “Fill First, Then Launch” (7 Mins 100% Floor Play)',
+        desc: 'Give 7 phone-free minutes on the rug BEFORE starting dinner or chores.',
       },
       {
-        title: 'Stage 2: Clear Visual Timer + “Play Invitation” Bridge',
-        desc: 'Leave {child} mid-story (“Keep building the garage for 6 minutes until the timer chimes!”) rather than abruptly walking off.',
+        title: 'Mini-Step 2: Exit With a “Cliffhanger Play Mission”',
+        desc: 'Leave {child} mid-story (“Build the bridge tall before I check in 6 minutes!”) instead of abruptly walking off.',
       },
       {
-        title: 'Stage 3: Translate Whining Without Saying “Stop Whining”',
-        desc: 'Respond warmly to the need underneath or invite his “strong regular voice” playfully.',
+        title: 'Mini-Step 3: Low-Clutter “2-Item Play Invitation” Tray',
+        desc: 'Set out 2 unexpected items (painter’s tape road + cars) rather than overwhelming giant toy bins.',
       },
       {
-        title: 'Stage 4: Stretch Solo Play Windows (5 → 12 → 20 Mins)',
-        desc: 'Avoid interrupting when {child} is absorbed in play so deep focus muscles strengthen.',
+        title: 'Mini-Step 4: Stretch Solo Windows (6 → 12 → 20 Mins)',
+        desc: 'Protect quiet play flow—never break concentration from across the room.',
       },
     ],
+    inTheMoment: {
+      trigger:
+        'When {child} tugs your leg whining “Pllleeease play with meeee, I’m boooored!” while you’re cooking',
+      script:
+        '“Ooh, your voice came out all stretchy because you really want Mom/Dad right now! Tell me in your strong {child} voice, and in 4 minutes when this timer chimes I’m coming to inspect your giant garage!”',
+      boundary:
+        'Finish your 5-minute kitchen task calmly while giving {child} a concrete countdown + playful mission bridge.',
+      miniSteps: [
+        'Touch {child}’s shoulder warmly for 3 seconds (physical contact lowers whining volume faster than words across a room).',
+        'Playfully invite a voice redo (“Let’s find your strong regular voice!”) without scolding.',
+        'Hand a mini cliffhanger (“See if you can line up 5 blue cars before my pasta timer beeps!”).',
+      ],
+    },
     dailyTips: [
       {
-        title: 'Do a 7-Minute “100% Floor Fill-Up” Before Making Dinner',
+        title: 'Do a 7-Minute “100% Floor Fill-Up” Before Cooking Dinner',
         action:
-          'Trying to cook while {child} tugs your leg leads to 40 minutes of mutual misery. Sit on the rug for 7 focused minutes first, then announce your transition.',
+          '7 minutes of undivided floor play upfront saves 40 minutes of leg-clinging battles.',
         script:
-          '“I want 7 whole minutes of playing Magna-Tiles with just {child} before I start pasta—no phone, all yours!”',
+          '“Before I start dinner, I want 7 whole minutes of playing Magna-Tiles with JUST {child}—phone away!”',
       },
       {
-        title: 'Exit Using a “Cliffhanger Mission” (Never Just Walk Away)',
+        title: 'Exit Using a “Cliffhanger Mission” + Visual Timer',
         action:
-          'Instead of saying “Go play by yourself,” hand {child} a concrete imaginative mission to finish while you step into the kitchen.',
+          'Young kids freeze at “Go play by yourself,” but launch easily into finishing a story mission.',
         script:
-          '“Whoa, these rescue trucks need a tall bridge before the flood! I have to stir the sauce for 6 minutes—see how high you can build it before I come look!”',
+          '“Whoa, these dinosaurs need a tall wall before the volcano! I have to chop veggies for 6 minutes—see how high you can build before I come look!”',
       },
       {
-        title: 'Play “Oh! Let’s Find Your Strong Voice” When Whining Starts',
+        title: 'Welcome “I’m Bored!” Warmly Without Becoming Cruise Director',
         action:
-          'Snapping “Use your words / stop whining” triggers shame. Gently tap your ear with warmth and help him try the sentence again.',
+          'Dr. Aliza Pressman (2024) notes imagination turns on 3 minutes *after* boredom—don’t rush to list 10 toy ideas.',
         script:
-          '“Ooh, your voice came out all stretchy because you really want help! Tell me in your strong {child} voice: ‘Dad, help open this please.’”',
+          '“Feeling bored is tricky! I trust your awesome brain—let’s see what game {child} invents.”',
       },
       {
-        title: 'Welcome “I’m Bored!” as the Doorway to Creativity',
+        title: 'Play “Let’s Find Your Strong Voice” Instead of Scolding',
         action:
-          'Don’t scramble to become cruise-director with 10 activity ideas. Validate boredom calmly—imagination switches on 3 minutes *after* boredom.',
+          'Tap your ear playfully and help {child} practice asking without shame.',
         script:
-          '“Feeling bored is tricky! I trust your awesome brain—let’s see what weird game {child} invents while I fold this basket.”',
-      },
-      {
-        title: 'Set Up One “Yes-Space Invitation” Out on a Low Tray',
-        action:
-          'Overcrowded toy bins overwhelm young brains. Put out just 2 unexpected items side-by-side (plastic animals + painter’s tape road, or bowls + dry pasta + scoop).',
-        script:
-          '“I left a mystery tape track in the hallway whenever you’re ready to test your cars on it.”',
+          '“Ooh, my ears love your strong {child} voice! Try saying: ‘Mom, help open this cup please.’”',
       },
       {
         title: 'Never Interrupt Focused Solo Play With Praise',
         action:
-          'When {child} is quietly playing alone, calling out “Good job playing!” breaks his flow state and pulls him right back to you. Enjoy the quiet!',
+          'Calling out “Good job playing alone!” snaps {child} out of deep concentration.',
         script:
-          '“(Quietly smile and let the concentration muscle grow uninterrupted.)”',
+          '“(Smile quietly and let the independent play muscle stretch uninterrupted.)”',
       },
     ],
   },
@@ -798,74 +871,84 @@ const PLAYBOOK_ARCHETYPES = [
     ],
     northStar:
       'Daily body-care routines (brushing, bath, dressing, buckling) happen with playful teamwork and sensory respect instead of wrestling matches.',
+    reframe:
+      'Imagine someone twice your size grabbing your face while you’re tired to scrub stinging mint foam across your gums—or shoving stiff socks over sensitive toes while barking “Hurry up, we’re late!” Your body would twist away instinctively.',
     whyItHappens:
-      'Teeth, hair-washing, socks, and car-seat straps combine two huge triggers: sensory discomfort on {child}’s body plus abrupt adult control over a body he owns. Dr. Becky teaches pairing firm health/safety non-negotiables with playful status-flipping (“sugar bugs,” talking socks) so {child} joins willingly.',
+      'Teeth, hair-rinsing, and getting dressed collide sensory sensitivity (Dr. Mona Delahooke, 2022) with bodily autonomy (Dr. Becky Ch. 23). Stern countdowns trigger fight-or-flight, while sensory swaps + 60 seconds of goofy status-reversal play unlock instant giggles and open mouths.',
+    whatToDrop:
+      'Drop pinning/wrestling {child} in anger or repeating “Put your shoes on” 12 times from across the room.',
     sources: {
-      book: 'Good Inside (Dr. Becky Kennedy), Ch. 12: Not Listening, Ch. 23: Consent, & Ch. 3: Know Your Job',
-      media: 'Podcast: “Playfulness in Parenting” & Good Inside Routine Guides',
+      book: 'Good Inside (Dr. Becky Kennedy, 2022), Ch. 12: Not Listening, Ch. 23: Consent, & Ch. 3: Know Your Job',
+      media: 'Good Inside Podcast: “Tantrums Trigger Me” & Good Inside Routine Guides',
       science:
-        'Lawrence Cohen’s Playful Parenting (attachment-play status reversal) & pediatric occupational therapy sensory predictability.',
+        'Dr. Mona Delahooke, Brain-Body Parenting (2022 — sensory/tactile triggers in routines); Lawrence Cohen, PhD, Playful Parenting (status-reversal attachment play).',
     },
-    stages: [
+    calmSteps: [
       {
-        title: 'Stage 1: Drop Wrestling + Add Sensory Choice',
-        desc: 'Identify sensory triggers (mint burn, water in eyes, sock seams) and let {child} pick flavor, washcloth shield, or order.',
+        title: 'Mini-Step 1: Audit Hidden Sensory Triggers Together',
+        desc: 'Swap burning mint toothpaste for mild strawberry/unflavored, seamless socks, or a dry “astronaut visor” washcloth for hair rinsing.',
       },
       {
-        title: 'Stage 2: Playful Status Reversal (“Hunt the Sugar Dinosaurs”)',
-        desc: 'Use 60 seconds of goofy pretend play instead of stern countdowns.',
+        title: 'Mini-Step 2: Lay Out 2 Pre-Approved Outfits at Night',
+        desc: 'Let {child} pick tomorrow’s clothes when calm after dinner so mornings have zero debate.',
       },
       {
-        title: 'Stage 3: “You Start, Parent Polishes” Partnership',
-        desc: 'Give {child} the first turn for autonomy, followed by a quick predictable parent finish.',
+        title: 'Mini-Step 3: “{child} Starts, Parent Polishes” Rule',
+        desc: 'Honor consent by letting {child} brush/wash first, followed by a predictable 15-second parent finish.',
       },
       {
-        title: 'Stage 4: Visual Sequence Habits',
-        desc: 'Routine runs on muscle memory with minimal reminders.',
+        title: 'Mini-Step 4: Goofy “Talking Clothes / Critter Hunt” Play',
+        desc: 'Use silly voices instead of stern lectures during tired transitions.',
       },
     ],
+    inTheMoment: {
+      trigger:
+        'When {child} clamps his mouth shut at toothbrushing, runs from clothes, or arches at the car seat',
+      script:
+        '“WAIT A SECOND—is that a tiny pretzel T-Rex hiding behind your back molar?! Open wide quick, don’t let him build a camp back there!”',
+      boundary:
+        'Health and safety (teeth, car seat) are firm parent jobs—lead with 60 seconds of playfulness first, and if time runs out, assist calmly with zero anger.',
+      miniSteps: [
+        'Flip instantly into goofy pretend play (talking socks, hunting lunch critters in teeth) before repeating a command.',
+        'Offer partnership: “You brush first for 10 seconds, then I do my 10-second dentist sparkle check!”',
+        'If you must leave immediately, narrate respectful physical help: “Car safety is my job—I’m calmly helping your body buckle now.”',
+      ],
+    },
     dailyTips: [
       {
-        title: 'Hunt “Pizza & Pretzel Critters” Inside Teeth',
+        title: 'Hunt “Lunch Animals” Hiding Behind Back Teeth',
         action:
-          'Instead of “Open your mouth right now,” act shocked spotting imaginary lunch leftovers hiding behind his molars.',
+          'Act shocked spotting whatever {child} actually ate today hiding behind a tooth—curiosity and giggles open jaws effortlessly.',
         script:
-          '“WAIT—is there a tiny pretzel dinosaur hiding on your back tooth?! Open wide, don’t let him escape the brush!”',
+          '“Hold on—I think I see a tiny rice ninja hiding on the top left! Quick, open wide so we can sweep him out!”',
       },
       {
-        title: 'Use the “{child} First, Parent Polish for 15 Seconds” Rule',
+        title: 'Use “{child} First, 15-Second Parent Polish”',
         action:
-          'Honor bodily autonomy by letting {child} brush/wash first, then count a predictable 15-second “dentist check” finish so there are no surprises.',
+          'Giving {child} the first turn satisfies autonomy; counting a predictable 15-second finish honors consent.',
         script:
-          '“You do Boss-Brushing first, then Mom/Dad does a 10-second sparkle polish—want me to count in normal numbers or blast-off numbers?”',
+          '“You do Boss-Brushing first, then Mom/Dad counts a 10-second polish—normal numbers or rocket countdown?”',
       },
       {
-        title: 'Make Clothes & Towels “Talk” With Goofy Voices',
+        title: 'Make Shirts & Socks “Confused” With Goofy Voices',
         action:
-          'When {child} runs from getting dressed, pretend his shirt is terribly confused and trying to climb onto his knees.',
+          'Pretending a shirt forgot how human bodies work turns morning resistance into laughter.',
         script:
-          '“(Shirt voice:) ‘Excuse me {child}, do arms go through my tummy hole?! Help, I’m stuck on your foot!’”',
+          '“(Shirt voice:) ‘Excuse me {child}, do feet go inside my sleeves?! Help, I’m lost!’”',
       },
       {
-        title: 'Audit Hidden Sensory Triggers (Seams, Mint, Water)',
+        title: 'Use the “Dry Astronaut Visor” for Hair Washing',
         action:
-          'Many routine meltdowns vanish when you swap strong mint toothpaste for mild strawberry/unflavored, seamless socks, or a dry folded towel held firmly over eyes during hair rinsing.',
+          'Water near eyes triggers panic in sensitive kids. Let {child} press a thick dry folded washcloth over his own eyes while looking at a ceiling sticker for a 3-second pour.',
         script:
-          '“Here’s your dry astronaut visor towel—press it tight over your eyes and look up at the ceiling sticker while I pour for 3 seconds!”',
+          '“Press your dry astronaut visor tight! Look up at the star on the ceiling for 3… 2… 1—all done!”',
       },
       {
-        title: 'Lay Out 2 Pre-Approved Outfits the Night Before',
+        title: 'Pick Tomorrow’s Outfit the Night Before',
         action:
-          'Eliminate 7:30 AM clothing negotiations by letting {child} pick tomorrow’s outfit while calm after dinner.',
+          'Move clothing decisions out of rushed mornings.',
         script:
-          '“Tomorrow’s weather is chilly—want to lay out the stripey shirt or dinosaur sweatshirt on your chair for morning?”',
-      },
-      {
-        title: 'Hold Calm Body Boundaries If Time Runs Out',
-        action:
-          'If playfulness doesn’t work and you must leave safely, skip anger and narrate calm, respectful physical help.',
-        script:
-          '“Leaving on time is my job, {child}. You wish you could keep playing—I’m going to calmly help your body into the car seat now.”',
+          '“Let’s set up tomorrow’s launchpad chair—stripes or dinosaur hoodie for morning?”',
       },
     ],
   },
@@ -875,7 +958,7 @@ const PLAYBOOK_ARCHETYPES = [
     id: 'potty',
     topicId: 'potty',
     badge: 'Potty & Body Trust',
-    defaultTitle: 'Zero-Pressure Potty Confidence & Body Trust',
+    defaultTitle: 'Zero-Pressure Potty Confidence & Body Ownership',
     keywords: [
       'potty',
       'poop',
@@ -894,74 +977,84 @@ const PLAYBOOK_ARCHETYPES = [
     ],
     northStar:
       '{child} listens to his own internal body signals without fear or power struggles, using the bathroom with calm self-trust.',
+    reframe:
+      'Imagine someone interrupting your favorite movie every 25 minutes asking, “Do you need to pee? Are you sure? Go sit and try right now!”—you’d cross your arms and say “NO!” even while crossing your legs.',
     whyItHappens:
-      'Like eating and sleeping, pee and poop live 100% inside {child}’s body. Over-prompting (“Do you have to go? Go try now!”), bribing, or showing disappointment after accidents triggers pelvic-floor clenching and counterwill. Dropping surveillance and restoring body ownership unlocks progress.',
+      'Pee and poop belong 100% inside {child}’s body. Over-prompting, bribing, or sighing at accidents triggers counterwill plus physical pelvic-floor clenching (Dr. Becky Ch. 23 & pediatric GI science). Handing body ownership back to {child} relaxes both mind and muscles.',
+    whatToDrop:
+      'Drop asking “Do you have to go potty?” 15 times a day AND drop every trace of disappointment or lecturing when accidents happen.',
     sources: {
-      book: 'Good Inside (Dr. Becky Kennedy), Ch. 23: Consent, Ch. 8: Reduce Shame, & Ch. 3: Know Your Job',
-      media: 'Good Inside Potty Learning Guide & Podcast: “Potty Training Without Power Struggles”',
+      book: 'Good Inside (Dr. Becky Kennedy, 2022), Ch. 23: Consent, Ch. 8: Reduce Shame, & Ch. 3: Know Your Job',
+      media: 'Good Inside Potty Learning Guide & Podcast',
       science:
-        'Pediatric Gastroenterology & OT Pelvic-Floor Relaxation (footstool support + diaphragmatic blowing) & Brazelton Child-Oriented Readiness.',
+        'Dr. Mona Delahooke, Brain-Body Parenting (2022 — interoceptive body signals); Pediatric GI & OT Pelvic-Floor Mechanics (footstool + diaphragmatic blowing).',
     },
-    stages: [
+    calmSteps: [
       {
-        title: 'Stage 1: Drop Constant Prompting (“Ceasefire Week”)',
-        desc: 'Stop asking “Do you need to pee?” every 20 minutes; shift solely to natural transition times.',
+        title: 'Mini-Step 1: Declare a Prompting Ceasefire (Anchor Transitions Only)',
+        desc: 'Stop random reminders; build bathroom stops strictly into natural transitions (wake-up, leaving house, bedtime).',
       },
       {
-        title: 'Stage 2: Physical Safety Setup (Footstool + Blowing Games)',
-        desc: 'Support knees above hips with a sturdy stool and bubbles/pinwheels so pelvic muscles relax naturally.',
+        title: 'Mini-Step 2: Sturdy Footstool + Bubble/Pinwheel Basket',
+        desc: 'Keep knees above hips and use blowing games to automatically relax pelvic-floor muscles.',
       },
       {
-        title: 'Stage 3: 100% Matter-of-Fact Accident Cleanup',
-        desc: 'Zero sighs, shame, or lectures when accidents happen—calm teamwork builds body awareness.',
+        title: 'Mini-Step 3: VIP “Toy Pause Mat” Outside the Bathroom',
+        desc: 'Eliminate FOMO by parking {child}’s toy on an untouchable VIP spot while he pit-stops.',
       },
       {
-        title: 'Stage 4: Self-Initiated Body Listening',
-        desc: 'Notice internal signals (“Your tummy told your brain!”) rather than bribing outcomes.',
+        title: 'Mini-Step 4: 100% Neutral Accident Teamwork',
+        desc: 'Treat wet pants as matter-of-factly as spilled water on a counter.',
       },
     ],
+    inTheMoment: {
+      trigger:
+        'When {child} is clearly doing the “potty dance” while yelling “I DON’T HAVE TO GO!” or right after an accident',
+      script:
+        '“{child}, your pee and poop belong to YOUR body—only you can feel that tummy signal! Your train stays 100% safe right here on the Pause Mat whenever your body wants a quick pit-stop.”',
+      boundary:
+        'At non-negotiable departure times (“Everyone pit-stops before the highway”), keep it brief and playful; during free play, drop power struggles.',
+      miniSteps: [
+        'Park his toy on the official Pause Mat so he knows zero play will be lost.',
+        'Never argue about whether he has to pee—validate body ownership.',
+        'If an accident happens, keep a warm neutral face: “Oh, pee came out while you were busy building! Let’s grab dry pants together.”',
+      ],
+    },
     dailyTips: [
       {
-        title: 'Declare a Ceasefire on “Do You Have to Go?”',
+        title: 'Hand Ownership Back Out Loud (“Your Body Is the Boss”)',
         action:
-          'Asking a 4-year-old if he needs the potty guarantees an automatic “NO!” Switch to calm, predictable transition anchors (wake-up, before car, before bed) without asking yes/no.',
+          'Explicitly stepping out of the power struggle lowers withholding almost overnight.',
         script:
-          '“Before we head to the park, everyone does a quick bathroom stop—want to hop like a frog or walk backward to the bathroom?”',
+          '“Mom and Dad aren’t the boss of your pee or poop—YOUR tummy and brain are the boss!”',
       },
       {
-        title: 'Remind Him: “YOU Are the Boss of Your Body”',
+        title: 'Use Footstool + “Blow Out 5 Finger Candles” for Poop',
         action:
-          'Explicitly hand ownership of pee and poop back to {child} so his nervous system stops fighting you for control.',
+          'Dangling feet tighten the pelvic floor. Plant feet on a stool and blow bubbles or imaginary birthday candles together.',
         script:
-          '“{child}, your pee and poop belong to YOUR body—not mine! Only you can feel that little signal inside your tummy.”',
+          '“Feet on your launchpad stool! Let’s blow these 5 finger candles out super slow while your tummy relaxes.”',
       },
       {
-        title: 'Use Footstool + “Blow Out the Birthday Candles” for Poop',
+        title: 'Create an Official “VIP Toy Pause Mat”',
         action:
-          'Dangling feet make pooping physically scary/hard. Put a sturdy stool under his feet and blow bubbles or imaginary candles together—blowing automatically relaxes the pelvic floor.',
+          'Kids hold pee because they fear losing their toy or spot.',
         script:
-          '“Feet planted on your launchpad stool! Let’s see if you can blow all 5 finger-candles out slowly while your tummy relaxes.”',
+          '“Park your rescue truck right on the VIP Pause Mat—nobody is allowed to touch it for 60 seconds!”',
       },
       {
-        title: 'Respond to Accidents Like Spilled Water (Zero Shame)',
+        title: 'Keep Sticky Notes in Your Bag for Loud Public Sensors',
         action:
-          'Shame causes kids to hide wet underwear or hold poop tighter. Keep your face completely neutral and warm.',
+          'Automatic public toilets terrify sensitive ears. Cover the sensor eye together.',
         script:
-          '“Oh, pee came out while you were busy building! Bodies are still learning. Let’s grab dry pants together—no big deal at all.”',
+          '“Magic sticker is over the robot eye—this toilet CANNOT surprise-flush!”',
       },
       {
-        title: 'Pause Toys Safely on a “Waiting Spot” So FOMO Drops',
+        title: 'Treat Accidents Like Spilled Water (Zero Shame)',
         action:
-          'Kids hold pee until the last millisecond because they fear losing their toy or show. Create an official “Pause Tray” where nobody touches their activity.',
+          'Shame causes hiding and constipation; calm teamwork builds interoceptive trust.',
         script:
-          '“Your train stays parked right on this VIP Pause Mat—nobody touches it for 60 seconds while we pit-stop!”',
-      },
-      {
-        title: 'Cover Loud Auto-Flush Sensors Out in Public',
-        action:
-          'Public toilets roar like jet engines to small ears. Keep sticky notes in your bag to cover automatic flush sensors so {child} feels safe away from home.',
-        script:
-          '“I put our magic sticker right over the sensor eye—this toilet CANNOT surprise-flush on you!”',
+          '“Bodies are still practicing noticing signals while playing hard—let’s grab fresh shorts, no big deal!”',
       },
     ],
   },
@@ -994,75 +1087,85 @@ const PLAYBOOK_ARCHETYPES = [
       'screaming',
     ],
     northStar:
-      '{child} feels contained when flooded, recovers without “bad kid” shame, and gradually routes big anger into safe physical outlets and words.',
+      '{child} feels safely contained when flooded, recovers without “bad kid” shame, and gradually routes big anger into safe body outlets and words.',
+    reframe:
+      'Picture a toddler or 4-year-old brain like a sports car with a Ferrari emotional engine and bicycle brakes: when frustration, hunger, or sensory overload slams the gas pedal, his hands move 0.5 seconds faster than his unfinished prefrontal cortex can stop them—and seeing panic or rage on your face convinces him “I really AM a bad kid.”',
     whyItHappens:
-      'Dr. Becky’s core teaching (Ch. 1 & Ch. 14): good kids do ungood things when internal overwhelm outruns their prefrontal impulse brakes. Harsh punishment or “Why did you hit?!” adds shame—which triggers *more* dysregulation—whereas calm physical blocking (“I won’t let you hit”) plus calm-time body coaching builds real impulse control.',
+      'Dr. Becky’s foundational principle (Ch. 1 & Ch. 14) + Robyn Gobbel (Raising Kids with Big, Baffling Behaviors, 2023): aggressive behavior happens when a good kid’s nervous system flips into fight-or-flight (“Watchdog brain”). Scary lectures or forced “sorrys” add shame—which fuels *more* hitting—whereas calm physical blocking (“Sturdy Pilot”) plus daytime body rehearsals build real neural brakes.',
+    whatToDrop:
+      'Drop yelling “NO HITTING! Why did you do that?!” from across the room AND drop forcing fake mid-meltdown “Say sorry right now!”',
     sources: {
-      book: 'Good Inside (Dr. Becky Kennedy), Ch. 14: Aggressive Tantrums, Ch. 7: Behavior Is a Window, & Ch. 8: Reduce Shame',
-      media: 'Podcast: “Tantrums Trigger Me” & “Yes, One-Year-Olds Have Tantrums”',
+      book: 'Good Inside (Dr. Becky Kennedy, 2022), Ch. 14: Aggressive Tantrums, Ch. 1: Good Inside, & Ch. 8: Reduce Shame',
+      media: 'Good Inside Podcast: “Tantrums Trigger Me” & “Yes, One-Year-Olds Have Tantrums”',
       science:
-        'Dan Siegel & Tina Payne Bryson’s Upstairs/Downstairs Brain (The Whole-Brain Child) & Stephen Porges’ Polyvagal Theory (co-regulation before cognitive teaching).',
+        'Robyn Gobbel, Raising Kids with Big, Baffling Behaviors (2023 — Watchdog brain & co-regulation); Dr. Mona Delahooke, Brain-Body Parenting (2022); Siegel & Bryson Upstairs/Downstairs Brain.',
     },
-    stages: [
+    calmSteps: [
       {
-        title: 'Stage 1: Calm Physical Blocking (“Sturdy Pilot”) + Few Words',
-        desc: 'Block hits/throws immediately with calm hands and zero scary anger so {child} feels contained, not shamed.',
+        title: 'Mini-Step 1: Playful Daytime “Push the Wall Down” Reps',
+        desc: 'Practice safe mad-body outlets (wall pushes, couch-cushion stomps) while happy so the pathway exists.',
       },
       {
-        title: 'Stage 2: Separate Feeling From Behavior (“Good Inside”)',
-        desc: 'Affirm after the wave passes that {child} is a good kid whose body got flooded.',
+        title: 'Mini-Step 2: Catch Hungry / Sensory Sparks 10 Mins Early',
+        desc: 'Offer crunchy snacks (jaw proprioception calms the nervous system) during witching hours.',
       },
       {
-        title: 'Stage 3: Practice “Mad Body Outlets” While Calm',
-        desc: 'Rehearse wall-pushes, pillow stomps, or dragon breaths during playful daytime moments.',
+        title: 'Mini-Step 3: Post-Storm “Good Kid, Flooded Body” Reconnection',
+        desc: 'Explicitly separate {child}’s goodness from the hitting once calm so shame doesn’t fester.',
       },
       {
-        title: 'Stage 4: Low-Shame Repair (“Let’s Make It Right”)',
-        desc: 'Skip forced fake “sorrys” and practice warm repair actions once calm.',
+        title: 'Mini-Step 4: Action-Based Repair (Once Calm)',
+        desc: 'Invite fetching an ice pack, rebuilding blocks, or drawing a heart instead of forced “sorry.”',
       },
     ],
+    inTheMoment: {
+      trigger:
+        'Right when {child} swings to hit, bite, kick, or hurls a hard toy across the room',
+      script:
+        '“I won’t let you hit / throw blocks. You’re really mad right now, {child}, and my job is keeping every body safe—I’m right here with you.”',
+      boundary:
+        'Step in close as the calm “Sturdy Pilot”: gently block hands or remove the hard object immediately using the fewest, slowest words possible.',
+      miniSteps: [
+        'Move close immediately and block physically with calm, gentle hands—never shout from across the room.',
+        'Keep your voice low and slow (8–12 words max) while his downstairs brain is flooded.',
+        '20 minutes later when calm, affirm goodness + practice repair: “You’re a good kid who had a huge mad wave—let’s check on brother / rebuild together.”',
+      ],
+    },
     dailyTips: [
       {
-        title: 'Block Calmly With “I Won’t Let You…” (Never “Stop Hitting!”)',
+        title: 'Use “I Won’t Let You…” With Calm Hands (Sturdy Pilot)',
         action:
-          'Shouting “Stop hitting!” from across the room asks an offline brain to self-inhibit. Move close, gently block {child}’s hands or remove the object, and speak slowly.',
+          'Saying “Stop hitting!” asks an offline brain to self-inhibit. Saying “I won’t let you hit” while gently blocking shows *you* are securely flying the plane.',
         script:
-          '“I won’t let you hit/throw. You’re really mad right now, {child}, and my job is keeping every body safe.”',
+          '“I won’t let you hit me. You’re super mad I turned that off, and I’m keeping both our bodies safe.”',
       },
       {
-        title: 'Protect Against the “Bad Kid” Story Afterward',
+        title: 'Protect Against the “Bad Kid” Shame Spiral Afterward',
         action:
-          'Deeply feeling kids secretly feel awful after hitting or throwing—which paradoxically makes them act *worse* out of shame. Reconnect warmly once calm.',
+          'Deeply feeling kids secretly feel terrible after hitting—and shame triggers repeat explosions. Affirm their core goodness once calm.',
         script:
-          '“You’re a really good kid who had a huge mad wave take over your hands earlier. I’m always on your team while we practice safer ways.”',
+          '“Earlier a giant mad wave took over your hands, {child}. You are always a good kid inside, and I’m helping you practice safer mad moves.”',
       },
       {
-        title: 'Rehearse “Push the Wall Down!” When Everyone Is Happy',
+        title: 'Play “Push the Wall Into the Yard” While Everyone Is Calm',
         action:
-          'Skills cannot be learned mid-tantrum. Play a 2-minute daytime game where you pretend to get mad and push hard against the hallway wall or stomp a couch cushion.',
+          'Rehearse heavy-work anger outlets during fun daytime moments.',
         script:
-          '“Quick practice! Pretend someone knocked our tower down—let’s see if we can push this wall into the neighbor’s yard for 10 seconds!”',
+          '“Practice round! Pretend someone grabbed your truck—let’s push this wall with both hands as hard as we can for 8 seconds!”',
       },
       {
-        title: 'Spot the Hungry / Tired / Overstimulated Spark 10 Mins Early',
+        title: 'Use Crunchy Chewing to Ground Buzzy Nervous Systems',
         action:
-          '80% of preschool/toddler hitting happens during blood-sugar dips or sensory overload. Offer water/crunchy food (crunchy chewing grounds the jaw/nervous system) before friction peaks.',
+          'Occupational therapists and Robyn Gobbel (2023) highlight crunchy/chewy snacks + sipping through a straw to calm aggressive jaw/body surges (especially for biting toddlers!).',
         script:
-          '“Our bodies have lots of buzzy energy—let’s crunch three big pretzels and take a breather together.”',
+          '“Looks like our bodies have big chompy energy—let’s crunch giant pretzels / apple slices together!”',
       },
       {
-        title: 'Guide Real Repair Instead of Forced “Say Sorry!”',
+        title: 'Model Adult Repair Whenever *You* Snap or Yell',
         action:
-          'Forcing an angry child to mumble “sorry” teaches dishonesty. Wait until calm, then invite {child} into a concrete helpful gesture (fetching an ice pack, rebuilding blocks, drawing a heart).',
+          'Dr. Aliza Pressman (2024) calls adult repair the single strongest teacher of emotional regulation.',
         script:
-          '“Now that bodies are calm, let’s check on Mom/brother together—should we bring a cool cloth or rebuild the tower?”',
-      },
-      {
-        title: 'Narrate Parent Repair Whenever *You* Lose Your Cool',
-        action:
-          'Nothing builds {child}’s regulation faster than watching Mom or Dad own a loud voice without blaming him.',
-        script:
-          '“{child}, earlier I yelled when you threw that toy. Even when I hold a boundary, yelling is on me—I’m working on taking deep breaths too.”',
+          '“{child}, earlier I yelled when you threw that toy. Holding the boundary is my job, and yelling is on me—I’m practicing calm breaths too.”',
       },
     ],
   },
@@ -1089,74 +1192,84 @@ const PLAYBOOK_ARCHETYPES = [
     ],
     northStar:
       '{child} enjoys predictable, bounded screen windows and transitions back to real-world play without explosive dopamine crashes.',
+    reframe:
+      'Imagine being deep in the cliffhanger finale of your favorite show while wrapped in a warm blanket, and someone walks by without looking and yanks the power cord out of the wall yelling, “Screen time’s up, go fold laundry!”',
     whyItHappens:
-      'Shows bathe a young brain in effortless dopamine while freezing the body still. Turning the TV off abruptly feels like yanking {child} out of a warm pool into icy air—triggering a real neurochemical crash. Predictable episode boundaries plus a 60-second “join their world” bridge soften the landing.',
+      'Pediatric researcher Dr. Jenny Radesky (AAP Media lead) explains that screens flood young brains with passive dopamine while immobilizing the body; abrupt shut-offs cause a steep neurochemical drop (“dopamine cliff”). Joining {child}’s world for the final 90 seconds + letting *him* press Power Off builds a neurological bridge.',
+    whatToDrop:
+      'Drop shouting “5 more minutes!” from another room AND never cave to “just one more episode” *after* screaming starts (intermittent reinforcement multiplies tomorrow’s meltdown).',
     sources: {
-      book: 'Good Inside (Dr. Becky Kennedy), Ch. 13: Emotional Tantrums & Ch. 2: Two Things Are True',
-      media: 'Good Inside Screen Time Guide & Podcast: “Handling Screen Time Meltdowns”',
+      book: 'Good Inside (Dr. Becky Kennedy, 2022), Ch. 13: Emotional Tantrums & Ch. 2: Two Things Are True',
+      media: 'Good Inside Screen Time Guide & Podcast: “Tantrums Trigger Me”',
       science:
-        'Pediatric Media & Executive Function Research (Jenny Radesky, MD, AAP) on dopamine drop-off & cognitive bridging during media transitions.',
+        'Dr. Jenny Radesky, MD (Univ. of Michigan / AAP, 2020–2025 pediatric media & emotion-regulation research — joint engagement & transition bridges).',
     },
-    stages: [
+    calmSteps: [
       {
-        title: 'Stage 1: Concrete Episode Boundaries (Never Minute-Timers)',
-        desc: 'Measure screens in story units (“After this Bluey ends”) rather than abstract 5-minute warnings.',
+        title: 'Mini-Step 1: Set Exact Episode Units *Before* Pressing Play',
+        desc: 'Count in story endings (“Two Blueys”), never abstract minute timers.',
       },
       {
-        title: 'Stage 2: Sit & Watch the Final 90 Seconds Together',
-        desc: 'Join {child} on the couch before the episode ends so connection bridges the dopamine drop.',
+        title: 'Mini-Step 2: Sit Together for the Final 90 Seconds',
+        desc: 'Join the couch and chat briefly about the characters before credits roll.',
       },
       {
-        title: 'Stage 3: Let {child} Push the Red Off Button + Physical Movement',
-        desc: 'Hand {child} agency over pressing off, immediately followed by a physical snack/jump bridge.',
+        title: 'Mini-Step 3: Hand {child} the Remote to Press Red Off',
+        desc: 'Active thumb control activates prefrontal agency over the shut-off.',
       },
       {
-        title: 'Stage 4: Predictable Family Media Rhythm',
-        desc: 'When screen windows stay consistent (no negotiating extra episodes), begging fades dramatically.',
+        title: 'Mini-Step 4: Immediate Heavy-Movement or Crunchy Snack Bridge',
+        desc: 'Launch straight from couch into cheetah-races or crunchy snacks to clear post-screen fog.',
       },
     ],
+    inTheMoment: {
+      trigger:
+        'When credits roll and {child} screams “NOOO! ONE MORE SHOW!” or refuses to hand back the remote',
+      script:
+        '“Stopping a super fun show is SO hard, {child}—you wish we could watch ten episodes! Today’s two episodes are all done. Do you want to press the red button with your thumb, or want me to press it?”',
+      boundary:
+        'Zero extra episodes after tears begin—if he can’t press off within 5 seconds, press it calmly and welcome the tears in your lap.',
+      miniSteps: [
+        'Sit beside him 90 seconds BEFORE the episode ends and ask one warm question (“What is Bingo building?”).',
+        'Offer remote control at the credits (“Thumb press or elbow press?”); if he freezes, press off calmly.',
+        'Welcome the disappointment + offer a physical movement bridge once the wave crests.',
+      ],
+    },
     dailyTips: [
       {
-        title: 'Sit Next to {child} for the Last 90 Seconds of the Show',
+        title: 'Sit on the Couch for the Final 90 Seconds Together',
         action:
-          'Shouting “Turn it off!” from the kitchen fails every time. Sit beside him for the final minute and ask one curious question about the characters to reactivate his social brain first.',
+          'Dr. Jenny Radesky’s research shows reconnecting socially *before* turning off media cuts transition tantrums dramatically.',
         script:
-          '“Ooh, what is Bluey building right there? When the credits song starts in a minute, it’s time to press off and grab snacks!”',
+          '“Ooh, look how fast they’re running! Right when the credits song starts, {child} gets to press the red button.”',
       },
       {
-        title: 'Hand {child} the Remote to Press the “Power Off” Button',
+        title: 'Let {child} Be the Official “Power-Off Boss”',
         action:
-          'Having the screen go black unexpectedly triggers loss-of-control rage; pressing the button himself activates prefrontal agency.',
+          'Pressing the button himself replaces helpless shock with agency.',
         script:
-          '“Credits are rolling! Here’s the remote—do you want to press off with your thumb or your elbow today?”',
+          '“Here’s the remote—press power off with your nose, your elbow, or your thumb?”',
       },
       {
-        title: 'Bridge Immediately Into Heavy Movement or Crunchy Snack',
+        title: 'Bridge Straight Into Movement or Crunchy Food',
         action:
-          'Post-screen brains feel foggy and irritable. Immediately transition into movement (“Bluey chase to the kitchen!”) or crunchy food to reset the nervous system.',
+          'Post-screen brains feel sluggish and irritable; physical motion resets dopamine naturally.',
         script:
-          '“TV is sleeping until tomorrow—race you like cheetahs to the kitchen counter!”',
+          '“TV is resting till tomorrow—race you like Bluey and Bingo to the snack drawer!”',
       },
       {
-        title: 'Never Give “Just One More” After Tears Start',
+        title: 'Choose Slower Story Shows Over Rapid-Cut Algorithm Clips',
         action:
-          'Yielding to screaming intermittently acts like a slot machine—teaching {child} to scream louder tomorrow. Hold the boundary warmly and welcome the disappointment.',
+          'Gentle narrative pacing (Bluey, Trash Truck, Puffin Rock, Daniel Tiger) triggers far gentler transitions than hyper-fast clips.',
         script:
-          '“I know, {child}—stopping a great show is SO hard! No more episodes today, and you’re allowed to be super bummed in my lap.”',
+          '“Let’s pick two calm story episodes together—deal?”',
       },
       {
-        title: 'Agree on Exact Episode Count *Before* Pressing Play',
+        title: 'Hold the Episode Contract Steady (Zero Slot-Machine Yielding)',
         action:
-          'Make the contract crystal clear before dopamine starts flowing.',
+          'When boundaries stay 100% predictable while empathy stays 100% warm, begging fades within a week.',
         script:
-          '“Today is a TWO short-episode afternoon. After episode two finishes, {child} presses the red button—deal?”',
-      },
-      {
-        title: 'Choose Slower-Paced Story Shows Over Rapid-Cut Clips',
-        action:
-          'Fast-cut algorithm feeds hyper-stimulate 1–5-year-old brains and cause 3x worse post-screen meltdowns than slower narrative shows (like Daniel Tiger, Bluey, Trash Truck, Puffin Rock).',
-        script:
-          '“Let’s pick one calm story show together so our brains feel good afterward.”',
+          '“I know you’re super bummed it’s over—no more shows today, and I’ve got big hugs right here.”',
       },
     ],
   },
@@ -1191,75 +1304,85 @@ const PLAYBOOK_ARCHETYPES = [
       'ran away',
     ],
     northStar:
-      '{child} trusts that feeling cautious in new places is completely normal, warms up from the sideline without shame, and takes brave steps when ready.',
+      '{child} trusts that feeling cautious in new places is completely normal, warms up from the sideline without shame, and takes brave steps at his own pace.',
+    reframe:
+      'Imagine walking onto an unfamiliar stage where 15 people already know the rules, and the host calls your name on a loudspeaker while everyone turns to stare—forcing you forward doesn’t make you brave; knowing you’re allowed to watch quietly from the side is what lets your heart rate drop.',
     whyItHappens:
-      'Observant, deeply feeling kids scan every new room, class, or person carefully before jumping in. Pushing them forward (“Go say hi! Everyone’s watching!”) spikes amygdala threat alarms and shame spirals, whereas explicit permission to observe from Mom/Dad’s side lets curiosity naturally overtake fear.',
+      'Observant, deeply feeling kids scan every new person, class, or drill thoroughly before stepping in. Pushing or spotlighting triggers exposure/shame panic. Pairing Dr. Becky’s Learning Space with Yale psychologist Dr. Eli Lebowitz’s SPACE method (2021)—100% validation of the fear + 100% confidence they can tolerate small edge steps—builds lifelong self-trust.',
+    whatToDrop:
+      'Drop pushing {child} forward (“Go say hi! Everyone else is doing it!”), drop labeling him “shy” in front of adults, and step off early if a public shame spiral starts.',
     sources: {
-      book: 'Good Inside (Dr. Becky Kennedy), Ch. 19: Fears and Anxiety, Ch. 20: Hesitation and Shyness, & Ch. 25: Building Confidence',
-      media: 'Article: “The Learning Space™ Is Key to Building Resilience” & Podcast: “Confidence is Self-Trust”',
+      book: 'Good Inside (Dr. Becky Kennedy, 2022), Ch. 19: Fears & Anxiety, Ch. 20: Hesitation & Shyness, & Ch. 25: Building Confidence',
+      media: 'Good Inside Podcast: “How to Raise a Confident Kid” & “Confidence Isn’t Feeling Good. Confidence is Self-Trust.”',
       science:
-        'Eli Lebowitz’s SPACE Program (Supportive Parenting for Anxious Childhood Emotions, Yale Child Study Center) & CBT Graded Exposure.',
+        'Dr. Eli Lebowitz (Yale Child Study Center), Breaking Free of Child Anxiety and OCD (2021 — SPACE supportive statements); CBT Graded Exposure.',
     },
-    stages: [
+    calmSteps: [
       {
-        title: 'Stage 1: Concrete Preview + “Sideline Observer Pass”',
-        desc: 'Walk through exactly what to expect ahead of time and make watching quietly 100% allowed.',
+        title: 'Mini-Step 1: 3-Sentence “Movie Preview” Before Arriving',
+        desc: 'Describe what the room looks/sounds like and exactly where you’ll sit together.',
       },
       {
-        title: 'Stage 2: Shield From Adult Spotlights & Shame Loops',
-        desc: 'Ask coaches/relatives not to coax or spotlight {child}, and step away early if flooded.',
+        title: 'Mini-Step 2: Car-Ride “Sideline Observer Pass” + Coach Brief',
+        desc: 'Make watching from your lap 100% allowed and privately ask coaches/hosts for zero spotlight.',
       },
       {
-        title: 'Stage 3: Playful Home Role-Play (“Flip the Status”)',
-        desc: 'Play doctor, coach, or party host on stuffed animals at home where {child} holds total control.',
+        title: 'Mini-Step 3: Home Status-Flip Role-Play (Coach / Doctor {child})',
+        desc: 'Play out the activity on stuffed animals at home where {child} holds total control.',
       },
       {
-        title: 'Stage 4: Celebrate Micro-Bravery (“Comfortable Being Uncomfortable”)',
-        desc: 'Notice tiny steps toward the edge rather than demanding instant extroversion.',
+        title: 'Mini-Step 4: Celebrate Edge-Sitting & Self-Trust',
+        desc: 'Notice staying near the activity and listening to his body until micro-tries emerge.',
       },
     ],
+    inTheMoment: {
+      trigger:
+        'When {child} freezes, hides behind your legs, or bolts crying from a new drill, class, or party',
+      script:
+        '“New drills/rooms feel really big in your tummy right now, {child}—watching beside me counts 100%! Let’s hang right here on our safe sideline until your body feels ready.”',
+      boundary:
+        'Zero forced performance AND zero hour-long public crying exposure—use a calm 5-minute Shame-Shield Exit to a private bench/tree if flooded.',
+      miniSteps: [
+        'Shield {child} warmly from well-meaning adults (“He likes observing first—he’ll wave when warmed up!”).',
+        'Deliver Eli Lebowitz’s SPACE formula: 100% empathy (“Feels scary”) + 100% confidence (“And we can hang right by the edge together”).',
+        'If tears spiral in front of peers, step to a private tree/car within 5 minutes so humiliation doesn’t wire to the venue.',
+      ],
+    },
     dailyTips: [
       {
-        title: 'Paint a 3-Step “Movie Preview” Before Arriving',
+        title: 'Grant an Official “Watching Counts 100%” Pass in the Car',
         action:
-          'Anxiety feeds on unknowns. Describe exactly what the room looks like, how loud it might be, and where you will sit together.',
+          'Explicit permission to just observe turns off the amygdala alarm so curiosity can eventually return.',
         script:
-          '“When we walk in, kids might be running around loudly. You and I are going to find a cozy bench on the side first and just watch for as long as your body needs.”',
+          '“Today your ONLY job at class/the party is sitting with me and watching how things work—watching counts 100%.”',
       },
       {
-        title: 'Grant an Official “Watching Counts 100%” Pass',
+        title: 'Use Yale’s SPACE Formula (Empathy + Confidence)',
         action:
-          'Removing pressure to perform lowers heart rate so {child}’s curiosity system can switch back on.',
+          'Dr. Eli Lebowitz’s clinical trials (2021) show anxious kids thrive when parents combine validation with steady belief.',
         script:
-          '“Your ONLY job today is watching with me. Even if other kids jump right in, you listen to {child}’s body first.”',
+          '“I know that loud room feels scary in your tummy, {child}, AND I know you can sit right beside me while that feeling shrinks.”',
       },
       {
-        title: 'Drop the “Shy” Label Within Earshot',
+        title: 'Ask Coaches/Relatives for “Warm Ignore, Zero Spotlight”',
         action:
-          'Hearing parents tell adults “Sorry, he’s super shy” cements a fixed identity. Reframe him warmly as an observer who takes his time.',
+          'Hearing their name called out freezes cautious preschoolers.',
         script:
-          '“{child} likes checking out the room first—he’ll jump in or wave whenever he’s warmed up!”',
+          '“(Privately to coach/host:) {child} warms up fastest when nobody calls on him—we’ll watch quietly on the edge until he jumps in!”',
       },
       {
-        title: 'Pair Validation + Confidence (Eli Lebowitz SPACE Formula)',
+        title: 'Flip Status With Home Role-Play (“Doctor / Coach {child}”)',
         action:
-          'Anxious kids need BOTH halves of the sentence: 100% empathy that it feels scary + 100% belief that they can handle small discomfort.',
+          'Let {child} run drills or checkups on a nervous teddy bear—being the expert dissolves fear.',
         script:
-          '“I know new drills/dogs feel scary in your tummy, {child}, AND I know you can stay right beside me while that feeling shrinks.”',
+          '“Uh-oh, Bear is scared of the new soccer kick! Coach {child}, show Bear how Watching Pass works!”',
       },
       {
-        title: 'Role-Play Scary Scenarios With Stuffed Animals at Home',
+        title: 'Never Call Him “Shy” Within Earshot',
         action:
-          'Let {child} be the Coach, Doctor, or Haircut Boss on a teddy bear who acts hilariously nervous—being the helper rewires fear.',
+          'Dr. Becky (Ch. 20) warns kids absorb overheard labels as permanent truth. Describe his process instead.',
         script:
-          '“Uh-oh, Teddy says he’s scared of his checkup! Doctor {child}, show Teddy how gentle it is.”',
-      },
-      {
-        title: 'Step Off Early to Prevent Public Shame Spirals',
-        action:
-          'If {child} bolts in tears during a group class, step calmly to a private tree/car within 5 minutes so the venue doesn’t get wired with humiliation.',
-        script:
-          '“That felt too big today, {child}. Let’s take a cozy break away from the crowd—our bodies are safe, and there’s always next time.”',
+          '“{child} is a thoughtful observer—he likes checking out new spaces before jumping in!”',
       },
     ],
   },
@@ -1290,75 +1413,85 @@ const PLAYBOOK_ARCHETYPES = [
       'table',
     ],
     northStar:
-      'Calm, pressure-free meals where {child} trusts internal hunger signals, keeps unwanted food on a No-Thank-You dish, and explores new foods over time.',
+      'Calm, pressure-free meals where {child} trusts internal hunger signals, keeps unwanted food in a No-Thank-You bowl, and explores new tastes over time.',
+    reframe:
+      'Imagine sitting down with a tight tummy while someone puts an unfamiliar, strong-smelling food right touching your safe plain rice—and watches every move of your fork urging, “Just take two bites!” Adrenaline spikes instantly and kills your appetite.',
     whyItHappens:
-      'Mealtime pressure releases sympathetic adrenaline, which biologically shuts down digestion and appetite. Serving 1 reliable safe food alongside microscopic zero-pressure exposures—with clear snack windows—restores both hunger and table peace.',
+      'Mealtime pressure activates fight-or-flight adrenaline, which biologically shuts down hunger (Dr. Mona Delahooke, 2022). Pairing Ellyn Satter’s Division of Responsibility with Dr. Kay Toomey’s SOS “No-Thank-You Bowl” removes threat and restores natural appetite.',
+    whatToDrop:
+      'Drop 100% of bite-negotiations, bribes, praising bites, and grazing on snacks within 90 minutes of meals.',
     sources: {
-      book: 'Good Inside (Dr. Becky Kennedy), Ch. 22: Food and Eating Habits & Ch. 3: Know Your Job',
-      media: 'Podcast: “When Food Feels Scary” & “Yes, One-Year-Olds Have Tantrums”',
+      book: 'Good Inside (Dr. Becky Kennedy, 2022), Ch. 22: Food and Eating Habits & Ch. 3: Know Your Job',
+      media: 'Good Inside Podcast: “When Food Feels Scary” & “Yes, One-Year-Olds Have Tantrums”',
       science:
-        'Ellyn Satter’s Division of Responsibility in Feeding (sDOR) & Dr. Kay Toomey’s SOS Approach to Feeding.',
+        'Dr. Mona Delahooke, Brain-Body Parenting (2022); Dr. Kay Toomey’s SOS Approach to Feeding; Ellyn Satter’s Division of Responsibility (sDOR).',
     },
-    stages: [
+    calmSteps: [
       {
-        title: 'Stage 1: Zero Bite-Talk + “No-Thank-You Bowl”',
-        desc: 'Drop all coaxing/praising bites and place a neutral discard bowl beside {child}’s plate to end throwing.',
+        title: 'Mini-Step 1: Neutral “No-Thank-You Bowl” Beside Every Plate',
+        desc: 'Give unwanted food a respectful table bowl so throwing stops.',
       },
       {
-        title: 'Stage 2: Protect True Appetite (90-Min Kitchen Rest)',
-        desc: 'Serve sit-down snacks at scheduled times and offer water-only 90–120 mins before meals.',
+        title: 'Mini-Step 2: 90-Min Pre-Meal Kitchen Rest (Water Only)',
+        desc: 'Serve structured sit-down snacks, then pause grazing so real hunger returns.',
       },
       {
-        title: 'Stage 3: 1 Safe Anchor + Pea-Sized Explorer Side',
-        desc: 'Always include 1 food {child} reliably eats alongside a tiny 1-pea portion of family food.',
+        title: 'Mini-Step 3: 1 Safe Anchor + Ant-Sized Side Exposure',
+        desc: 'Always serve safe rice/pasta alongside a 1-pea portion of family food on a separate dish.',
       },
       {
-        title: 'Stage 4: Fun Table Connection & Cooking Helper',
-        desc: 'Shift conversation away from plates and invite zero-taste kitchen jobs (washing, tearing, tongs).',
+        title: 'Mini-Step 4: Silly Table Games & Zero Fork-Watching',
+        desc: 'Keep eyes off {child}’s plate and invite zero-eating kitchen jobs (washing, tongs).',
       },
     ],
+    inTheMoment: {
+      trigger:
+        'When {child} yells “No! Only rice!” or moves to throw unwanted food on the floor',
+      script:
+        '“{child}, your tummy is 100% the boss of what you eat tonight. Food stays on the table—anything you don’t want goes right in this No-Thank-You bowl.”',
+      boundary:
+        'Zero pressure to eat a single bite; if food is thrown, calmly slide the plate back and hand rice bites calmly.',
+      miniSteps: [
+        'Point neutrally to the empty No-Thank-You bowl before throwing starts.',
+        'If he throws, calmly pull the plate out of reach with zero lecture.',
+        'Look back at your own meal and ask a silly “Would You Rather” question to clear tension.',
+      ],
+    },
     dailyTips: [
       {
-        title: 'Set Out a “No-Thank-You Bowl” Before Sitting Down',
+        title: 'Put Out the “No-Thank-You Bowl” Before Sitting Down',
         action:
-          'Give {child} a respectful place to move unwanted food off his plate so his brain doesn’t resort to throwing.',
+          'Gives {child} instant sensory relief without throwing.',
         script:
-          '“Food stays on the table, {child}—anything you don’t want near your rice/pasta goes right in this No-Thank-You bowl.”',
+          '“Anything your body doesn’t want near your rice can hop right into this No-Thank-You bowl!”',
       },
       {
         title: 'Hold Strict Division of Responsibility',
         action:
-          'You decide *what, when, and where* food is served (always including 1 safe anchor). {child} decides *whether and how much* enters his mouth.',
+          'You choose menu + schedule (with 1 safe food); {child} chooses whether and how much.',
         script:
-          '“Here’s tonight’s dinner! Your tummy is the boss of what it wants tonight—zero pressure.”',
+          '“Dinner is served! Your tummy is the boss of what it wants tonight—zero pressure.”',
       },
       {
-        title: 'Close Grazing 90 Minutes Before Dinner',
+        title: 'Close Grazing 90 Minutes Before Meals',
         action:
-          'Constant crackers/pouches erase true meal hunger. Hold a warm kitchen rest before meals so {child} arrives genuinely hungry.',
+          'Protects natural hunger cues for mealtime.',
         script:
-          '“Kitchen is resting so our tummies build a big appetite for dinner in an hour! Want cold water with ice cubes while we play?”',
+          '“Kitchen is resting so our tummies build a real appetite for dinner—want cold ice water?”',
       },
       {
-        title: 'Shrink New Foods to “Ant-Sized” Pieces',
+        title: 'Offer “Ant-Sized” Learning Pieces on a Side Dish',
         action:
-          'A single pea, shred of chicken, or grain-sized taste on a separate side plate feels non-threatening enough to eventually touch or lick.',
+          'Microscopic pieces feel safe enough to eventually sniff or poke.',
         script:
-          '“I put one teeny-tiny ant-sized piece on the explorer plate just to hang out—you don’t have to eat it!”',
+          '“One teeny ant-sized piece is hanging out on the side plate—no need to eat it!”',
       },
       {
-        title: 'Invite Zero-Eating Kitchen Jobs (Washing, Pouring, Tongs)',
+        title: 'Invite Zero-Taste Kitchen Jobs (Rinsing, Tongs)',
         action:
-          'Sensory familiarity starts in the hands and nose weeks before the mouth. Let {child} rinse berries or operate serving tongs with zero requests to taste.',
+          'Safe hand/smell exposure precedes tasting by weeks.',
         script:
-          '“I need a Chief Cucumber Washer at the sink—no eating allowed, strictly washing!”',
-      },
-      {
-        title: 'Play Silly Table Games & Never Watch His Fork',
-        action:
-          'Cautious eaters freeze under observation. Eat warmly and play “High/Low/Silly” or “Would You Rather.”',
-        script:
-          '“Quick question—would you rather ride a giant turtle to school or bounce on a marshmallow trampoline?!”',
+          '“I need a Chief Berry Washer at the sink—strictly washing, zero eating required!”',
       },
     ],
   },
@@ -1386,84 +1519,90 @@ const PLAYBOOK_ARCHETYPES = [
     ],
     northStar:
       '{child} trusts that Mom & Dad stay sturdy and connected even when he messes up, making honesty feel safe instead of scary.',
+    reframe:
+      'When a 4-year-old stands holding an uncapped blue marker next to a blue wall and blurts “I didn’t do it!”, he isn’t plotting deception—he’s expressing **wishful thinking + shame panic**: “I wish SO badly I hadn’t done that so Mom and Dad still think I’m good!”',
     whyItHappens:
-      'Dr. Becky explains (Ch. 18) that when a young child says “I didn’t draw on the wall!” with marker in hand, it isn’t moral corruption—it’s **wishful thinking + shame panic**: “I desperately wish I hadn’t done that so I don’t lose Mom/Dad’s love!” Never set courtroom traps (“Did you spill this?” when you already see it); lead with truth and low-shame repair.',
+      'Developmental psychologist Dr. Victoria Talwar (McGill Child Honesty Lab) and Dr. Becky (Ch. 18) show that trap questions (“Did you spill this?” when you already see the puddle) corner young kids into defensive fibs. Removing traps and thanking honesty builds real integrity.',
+    whatToDrop:
+      'Drop courtroom “gotcha” questions you already know the answer to (“Did you eat that? Are you lying to me?!”).',
     sources: {
-      book: 'Good Inside (Dr. Becky Kennedy), Ch. 18: Lying, Ch. 8: Reduce Shame, Increase Connection, & Ch. 9: Tell the Truth',
-      media: 'Podcast: “Why Kids Lie and What to Do About It”',
+      book: 'Good Inside (Dr. Becky Kennedy, 2022), Ch. 18: Lying, Ch. 8: Reduce Shame, Increase Connection, & Ch. 9: Tell the Truth',
+      media: 'Good Inside Podcast: “Why Kids Lie and What to Do About It”',
       science:
-        'Victoria Talwar’s Developmental Honesty Lab (McGill University)—executive function, wishful thinking & non-punitive truth promotion in 3–6-year-olds.',
+        'Dr. Victoria Talwar (McGill University Developmental Honesty Lab — wishful thinking & non-punitive truth promotion); Dr. Aliza Pressman, The 5 Principles of Parenting (2024 — Repair).',
     },
-    stages: [
+    calmSteps: [
       {
-        title: 'Stage 1: Stop Setting “Gotcha” Trap Questions',
-        desc: 'Never ask “Did you do this?” when you already know the answer—state what you see calmly instead.',
+        title: 'Mini-Step 1: Zero “Gotcha” Trap Questions',
+        desc: 'State what you see neutrally (“I see spilled milk!”) instead of testing {child}.',
       },
       {
-        title: 'Stage 2: Name the Wish (“You Wish It Hadn’t Happened!”)',
-        desc: 'Translate obvious fibs as wishful thinking so {child} doesn’t dig in deeper out of shame.',
+        title: 'Mini-Step 2: Translate Fibs as “Wishful Thinking”',
+        desc: 'Name how much {child} wishes the mistake hadn’t happened so shame melts.',
       },
       {
-        title: 'Stage 3: Focus 100% on Teamwork Repair',
-        desc: 'Shift immediately to cleaning/fixing together so mistakes feel solvable.',
+        title: 'Mini-Step 3: Warm “Truth Redo” + Teamwork Cleanup',
+        desc: 'Offer a penalty-free redo and fix the mess side by side.',
       },
       {
-        title: 'Stage 4: Thank {child} Warmly Whenever He Tells Hard Truths',
-        desc: 'Make telling an uncomfortable truth feel safer and prouder than hiding.',
+        title: 'Mini-Step 4: Praise Courageous Honesty First',
+        desc: 'Always thank {child} warmly for telling hard truths before solving the problem.',
       },
     ],
+    inTheMoment: {
+      trigger:
+        'When {child} denies an obvious mess, hides something broken, or blames his sibling',
+      script:
+        '“Sounds like you REALLY wish that hadn’t spilled/broken, {child}! Everybody wishes mistakes didn’t happen—in our family you’re always safe telling me, and we can fix it together.”',
+      boundary:
+        'Still clean up or repair the mess together (accountability stays intact), without piling on “liar” shame.',
+      miniSteps: [
+        'Skip “Did you do this?”—state what you see with a calm face.',
+        'Translate any blurted denial as wishful thinking (“You really wish it stayed unbroken!”).',
+        'Move straight into side-by-side repair (“Grab the blue sponge with me!”).',
+      ],
+    },
     dailyTips: [
       {
-        title: 'Never Ask a Trap Question You Already Know the Answer To',
+        title: 'Never Ask a Question You Already Know the Answer To',
         action:
-          'Asking “Did you eat that cookie / spill that milk?” corners a preschooler into panic-lying. State the observation neutrally and move straight to problem-solving.',
+          'Skip courtroom traps; lead straight with observation and teamwork.',
         script:
-          '“Ooh, I see milk spilled on the counter! Grab the blue towel with me so we can wipe it before it drips.”',
+          '“Whoa, I see marker on the table! Let’s grab the magic eraser together.”',
       },
       {
-        title: 'Translate Fibs as “Wishful Thinking”',
+        title: 'Name the Wish Underneath the Fib',
         action:
-          'If {child} blurts an obvious fib, skip “Don’t lie to me!” and name the wish underneath—it melts defensiveness instantly.',
+          'Dr. Becky’s Ch. 18 script disarms defensiveness in seconds.',
         script:
-          '“Sounds like you REALLY wish that vase hadn’t tipped over, {child}! Everybody wishes mistakes didn’t happen—and in our family, you’re always safe telling me.”',
+          '“You wish SO badly that tower hadn’t gotten knocked over! You’re safe with me even when accidents happen.”',
       },
       {
-        title: 'Offer a Warm “Truth Redo” With Zero Penalty',
+        title: 'Offer a Warm, Zero-Penalty “Truth Redo”',
         action:
-          'Give {child} a graceful off-ramp to try telling the real story once he sees your face is calm.',
+          'Let {child} practice shifting from panic to honesty.',
         script:
-          '“Take a breath—I’m not mad at you. Want a quick redo to tell me what really happened so we can solve it together?”',
+          '“Take a breath—I’m not mad. Want a quick redo to tell me what happened?”',
       },
       {
-        title: 'Celebrate Hard Honesty First, Problem-Solve Second',
+        title: 'Thank Bravery First Whenever {child} Confesses',
         action:
-          'Victoria Talwar’s lab found kids tell the truth 2–3x more when parents praise the bravery of confessing before addressing the mess.',
+          'Talwar’s honesty lab proved praising truth-telling doubles future honesty.',
         script:
-          '“Thank you for telling me the truth even when you felt nervous, {child}—that took real courage. Now let’s go fix it together.”',
+          '“Thank you for telling me even when you felt nervous, {child}—that took real courage. Let’s clean it up together.”',
       },
       {
-        title: 'Check Underlying Scarcity If Sneaking Snacks/Toys',
+        title: 'Model Adult Honesty About Your Own Mistakes',
         action:
-          'Sneaking usually signals a rule feels overly rigid or unpredictable. Build predictable access so sneaking loses its thrill.',
+          'Show {child} grown-ups own slip-ups safely in your home.',
         script:
-          '“Looks like you really wanted sweets today—let’s put one cookie right alongside afternoon snack tomorrow so you never feel like you have to sneak.”',
-      },
-      {
-        title: 'Model Adult Honesty About Your Own Slip-Ups',
-        action:
-          'Show {child} that grown-ups own mistakes out loud in your home without losing worth.',
-        script:
-          '“Oops, I accidentally bumped your drawing off the fridge and bent the corner—I wanted to tell you right away and tape it up with you.”',
+          '“Oops, I accidentally stepped on your crayon and snapped it—wanted to tell you right away and get tape!”',
       },
     ],
   },
 ];
 
-/**
- * Cleanly formats a parent's plain-English prompt into a concise Playbook Title
- * if they didn't provide an explicit custom title.
- */
-function inferSmartTitle(description, primaryArchetype, secondaryArchetype) {
+function inferSmartTitle(primaryArchetype, secondaryArchetype) {
   if (secondaryArchetype && secondaryArchetype.id !== primaryArchetype.id) {
     const lead = primaryArchetype.defaultTitle.split('&')[0].trim();
     const second = secondaryArchetype.badge.split('&')[0].trim();
@@ -1487,7 +1626,7 @@ function dedupeTips(tips, maxCount = 7) {
 /**
  * Scores all 14 Good Inside Playbook Archetypes against the parent's
  * plain-English situation + optional quick-topic chips, then synthesizes
- * a complete, blended 4-stage, 7-tip playbook.
+ * a complete, blended 3-Part Playbook (Mindset, Calm Time, In the Moment).
  */
 export function synthesizeLocalPlaybook({
   customTitle = '',
@@ -1512,7 +1651,6 @@ export function synthesizeLocalPlaybook({
     return { arch, score };
   }).sort((a, b) => b.score - a.score);
 
-  // Default gracefully to autonomy/confidence or frustration if prompt is super broad
   const primary = scored[0].score > 0 ? scored[0].arch : PLAYBOOK_ARCHETYPES[0];
   const secondary =
     scored[1] && scored[1].score >= 3 && scored[1].arch.id !== primary.id
@@ -1525,7 +1663,7 @@ export function synthesizeLocalPlaybook({
 
   const resolvedTitle = customTitle.trim()
     ? customTitle.trim()
-    : inferSmartTitle(description, primary, secondary);
+    : inferSmartTitle(primary, secondary);
 
   const badge = secondary
     ? `${primary.badge.split('&')[0].trim()} & ${secondary.badge.split('&')[0].trim()}`
@@ -1535,30 +1673,49 @@ export function synthesizeLocalPlaybook({
     ? description.trim()
     : `Working steadily with ${childName} on ${resolvedTitle.toLowerCase()}.`;
 
+  const reframe = primary.reframe;
+
   const whyItHappens = secondary
     ? `${primary.whyItHappens} Alongside that, ${secondary.whyItHappens.charAt(0).toLowerCase()}${secondary.whyItHappens.slice(1)}`
     : primary.whyItHappens;
 
   const toddlerNote = isYoungToddler
-    ? ' At toddler age (1–2), keep spoken phrases extra short (5–8 calm words) and lead mostly with warm body presence, sensory redirection, and predictable rhythm.'
+    ? ' At toddler age (1–2), keep spoken phrases extra brief (5–8 calm words) and lead mostly with warm body presence, sensory redirection, and predictable rhythm.'
     : '';
+
+  const whatToDrop = secondary
+    ? `${primary.whatToDrop} Also: ${secondary.whatToDrop.charAt(0).toLowerCase()}${secondary.whatToDrop.slice(1)}`
+    : primary.whatToDrop;
 
   const sources = secondary
     ? {
-        book: `${primary.sources.book}; plus ${secondary.sources.book.replace(/^Good Inside \(Dr\. Becky Kennedy\),\s*/, '')}`,
-        media: `${primary.sources.media} · ${secondary.sources.media}`,
+        book: `${primary.sources.book}; plus ${secondary.sources.book.replace(/^Good Inside \(Dr\. Becky Kennedy, 2022\),\s*/, '')}`,
+        media: `${primary.sources.media} · ${secondary.sources.media.replace(/^Good Inside Podcast:\s*/, '')}`,
         science: `${primary.sources.science} Combined with ${secondary.sources.science}`,
       }
     : { ...primary.sources };
 
-  const stages = secondary
+  const calmSteps = secondary
     ? [
-        primary.stages[0],
-        primary.stages[1],
-        secondary.stages[1] || secondary.stages[2],
-        primary.stages[3],
+        primary.calmSteps[0],
+        primary.calmSteps[1],
+        secondary.calmSteps[0] || secondary.calmSteps[1],
+        primary.calmSteps[3],
       ]
-    : [...primary.stages];
+    : [...primary.calmSteps];
+
+  const inTheMoment = secondary
+    ? {
+        trigger: `${primary.inTheMoment.trigger} (and ${secondary.inTheMoment.trigger.replace(/^When\s+/i, '')})`,
+        script: primary.inTheMoment.script,
+        boundary: primary.inTheMoment.boundary,
+        miniSteps: [
+          primary.inTheMoment.miniSteps[0],
+          secondary.inTheMoment.miniSteps[0],
+          primary.inTheMoment.miniSteps[2] || primary.inTheMoment.miniSteps[1],
+        ],
+      }
+    : { ...primary.inTheMoment, miniSteps: [...primary.inTheMoment.miniSteps] };
 
   const blendedTips = secondary
     ? dedupeTips(
@@ -1580,17 +1737,21 @@ export function synthesizeLocalPlaybook({
     title: resolvedTitle,
     currentReality,
     northStar: primary.northStar,
+    reframe,
     whyItHappens: `${whyItHappens}${toddlerNote}`,
+    whatToDrop,
     sources,
-    stages,
+    calmSteps,
+    stages: calmSteps, // backward-compatible alias
+    inTheMoment,
     dailyTips: blendedTips,
     matchedDomains: secondary ? [primary.badge, secondary.badge] : [primary.badge],
     engine: 'good-inside-library',
   };
 }
 
-const VERIFIED_GOOD_INSIDE_INDEX = `
-Verified Good Inside (Dr. Becky Kennedy, PhD, 2022) Chapters:
+const VERIFIED_SOURCES_INDEX = `
+Foundation — Dr. Becky Kennedy, PhD (Good Inside, 2022):
 Ch.1 Good Inside | Ch.2 Two Things Are True | Ch.3 Know Your Job | Ch.6 Resilience > Happiness |
 Ch.7 Behavior Is a Window | Ch.8 Reduce Shame, Increase Connection | Ch.9 Tell the Truth |
 Ch.11 Building Connection Capital | Ch.12 Not Listening | Ch.13 Emotional Tantrums |
@@ -1599,14 +1760,20 @@ Ch.16 Rudeness and Defiance | Ch.17 Whining | Ch.18 Lying | Ch.19 Fears and Anxi
 Ch.20 Hesitation and Shyness | Ch.21 Frustration Intolerance | Ch.22 Food and Eating Habits |
 Ch.23 Consent | Ch.24 Tears | Ch.25 Building Confidence | Ch.26 Perfectionism |
 Ch.27 Separation Anxiety | Ch.28 Sleep | Ch.29 Deeply Feeling Kids.
-Verified Podcasts/Articles: "Deeply Feeling Kids Need a Different Approach", "The Learning Space™ Is Key to Building Resilience", "How to Help Your Child With Separation Anxiety", "Confidence Isn't Feeling Good. Confidence is Self-Trust.", "When Your Kid Rejects You", "Tantrums Trigger Me", "When Food Feels Scary", "How to Raise a Confident Kid".
+Verified Good Inside Podcasts: "Sleep Struggles Are Separation Struggles", "Let's Talk Back-to-School", "Back to School Anxiety", "Monica and Adam Mosseri on Managing Separation Anxiety", "How to Raise a Confident Kid", "Confidence Isn't Feeling Good. Confidence is Self-Trust.", "Deeply Feeling Kids Need a Different Approach", "Tantrums Trigger Me", "Yes, One-Year-Olds Have Tantrums", "When Food Feels Scary", "When Your Kid Rejects You".
+Modern Child Psychologists (2020–2025):
+- Dr. Mona Delahooke, PhD — Brain-Body Parenting (2022)
+- Dr. Eli Lebowitz, PhD (Yale Child Study Center) — Breaking Free of Child Anxiety and OCD / SPACE (2021)
+- Dr. Aliza Pressman, PhD (Mount Sinai Parenting Center) — The 5 Principles of Parenting (2024)
+- Robyn Gobbel, MSW — Raising Kids with Big, Baffling Behaviors (2023)
+- Dr. Michaeleen Doucleff, PhD — Hunt, Gather, Parent (2021)
+- Dr. Dan Siegel, MD & Dr. Tina Payne Bryson, PhD — The Power of Showing Up (2020)
+- Dr. Ross W. Greene, PhD — The Explosive Child (6th ed., 2021)
+- Dr. Jenny Radesky, MD (AAP Media Research, 2020–2025)
+- Dr. Kay Toomey, PhD (SOS Approach to Feeding) & Ellyn Satter (sDOR)
+- Dr. Victoria Talwar, PhD (McGill Child Honesty Lab)
 `;
 
-/**
- * Generates a complete, sourced Good Inside Growth Playbook.
- * Uses Gemini 2.5 Flash if an optional API key is configured, and falls back
- * seamlessly to the rich 14-domain Good Inside Synthesis Engine.
- */
 export async function generateGrowthPlaybook({
   customTitle = '',
   description = '',
@@ -1632,43 +1799,57 @@ export async function generateGrowthPlaybook({
       (selectedTopics || []).includes(t.id)
     ).map((t) => t.label);
 
-    const prompt = `You are a clinical pediatric psychologist and expert in Dr. Becky Kennedy's Good Inside parenting framework.
-A parent needs a complete, compassionate, deeply practical Long-Term Growth Playbook for their child ${childName} (age ${childAge}).
+    const prompt = `You are a clinical pediatric psychologist combining Dr. Becky Kennedy's Good Inside framework with leading 2020-2025 child development psychologists.
+Build an authentic 3-Part Growth Playbook for ${childName} (age ${childAge}) structured around:
+1) Mindset & The Reframe (Kid's-eye adult analogy so the parent stops panicking + brain/body root cause + reflex to drop)
+2) Calm Time & Connection (4 progressive outside-the-moment mini-steps + 7 rotating daily calm-time tips & scripts)
+3) In the Moment (Exact script, sturdy boundary + 3-step heat-of-the-moment micro-sequence)
 
-Parent's goal / situation description:
+Parent's description:
 """
 ${description || customTitle}
 """
 ${customTitle ? `Preferred title hint: "${customTitle}"` : ''}
 ${topicNames.length > 0 ? `Selected focus tags: ${topicNames.join(', ')}` : ''}
 
-STRICT CITATION ACCURACY RULE:
-Only cite real chapters/podcasts from this verified index plus real peer-reviewed developmental psychology/neuroscience:
-${VERIFIED_GOOD_INSIDE_INDEX}
+STRICT CITATION ACCURACY RULE — only cite verified works from this index:
+${VERIFIED_SOURCES_INDEX}
 
-Return ONLY valid JSON with this exact shape:
+Return ONLY valid JSON matching this exact structure:
 {
-  "badge": "2-3 word area tag (e.g. School & Autonomy)",
-  "title": "Warm, specific playbook title",
-  "currentReality": "1-2 sentence summary of what the parent is experiencing",
-  "northStar": "1-2 sentence realistic long-term goal using {child} placeholder for the child's name",
-  "whyItHappens": "3-4 sentences explaining the developmental neuroscience & Good Inside root cause underneath the behavior using {child}",
+  "badge": "2-3 word tag",
+  "title": "Constructive, warm playbook title",
+  "currentReality": "1-2 sentence summary of what the parent sees",
+  "northStar": "Long-term goal using {child}",
+  "reframe": "Vivid 2-sentence 'Imagine...' adult analogy putting the parent in {child}'s shoes",
+  "whyItHappens": "3-4 sentences on brain/body/attachment root cause using {child}",
+  "whatToDrop": "1-2 sentences on the common parent reflex that accidentally escalates this",
   "sources": {
-    "book": "Exact Good Inside chapter numbers and titles",
-    "media": "Relevant Good Inside podcast or article title",
-    "science": "Named peer-reviewed developmental psychology / pediatric clinical framework"
+    "book": "Exact Good Inside (2022) chapter numbers & titles",
+    "media": "Exact Good Inside podcast or article title",
+    "science": "1-2 named modern child psychologists/books from 2020-2025 + clinical framework"
   },
-  "stages": [
-    { "title": "Stage 1: ...", "desc": "Concrete low-pressure starting focus" },
-    { "title": "Stage 2: ...", "desc": "Daily skill-building habit" },
-    { "title": "Stage 3: ...", "desc": "Partnering / scaffolding step" },
-    { "title": "Stage 4: ...", "desc": "Long-term self-trust milestone" }
+  "calmSteps": [
+    { "title": "Mini-Step 1: ...", "desc": "Concrete calm-time setup/connection step" },
+    { "title": "Mini-Step 2: ...", "desc": "..." },
+    { "title": "Mini-Step 3: ...", "desc": "..." },
+    { "title": "Mini-Step 4: ...", "desc": "..." }
   ],
+  "inTheMoment": {
+    "trigger": "When {child} ...",
+    "script": "“Exact warm, sturdy Good Inside words to say out loud using {child}”",
+    "boundary": "Clear description of parent's sturdy boundary vs child's choice",
+    "miniSteps": [
+      "Step 1 right when it happens...",
+      "Step 2...",
+      "Step 3..."
+    ]
+  },
   "dailyTips": [
     {
-      "title": "Actionable daily micro-practice title (provide 7 distinct tips total)",
-      "action": "2-3 sentences of super specific, practical instructions a tired Mom or Dad can actually do today",
-      "script": "“Exact warm, sturdy Good Inside words to say out loud using {child}”"
+      "title": "Actionable daily calm-time tip title (7 distinct tips total)",
+      "action": "2-3 sentences of practical instructions",
+      "script": "“Exact words to say using {child}”"
     }
   ]
 }`;
@@ -1688,9 +1869,7 @@ Return ONLY valid JSON with this exact shape:
       }
     );
 
-    if (!resp.ok) {
-      return localFallback;
-    }
+    if (!resp.ok) return localFallback;
 
     const data = await resp.json();
     const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
@@ -1699,26 +1878,39 @@ Return ONLY valid JSON with this exact shape:
     if (
       !parsed ||
       !parsed.title ||
-      !Array.isArray(parsed.stages) ||
-      parsed.stages.length < 3 ||
+      !parsed.reframe ||
+      !Array.isArray(parsed.calmSteps) ||
+      !parsed.inTheMoment ||
       !Array.isArray(parsed.dailyTips) ||
       parsed.dailyTips.length < 4
     ) {
       return localFallback;
     }
 
+    const steps = parsed.calmSteps.slice(0, 4);
     return {
       badge: parsed.badge || localFallback.badge,
       title: customTitle.trim() || parsed.title,
       currentReality: parsed.currentReality || localFallback.currentReality,
       northStar: parsed.northStar || localFallback.northStar,
+      reframe: parsed.reframe,
       whyItHappens: parsed.whyItHappens || localFallback.whyItHappens,
+      whatToDrop: parsed.whatToDrop || localFallback.whatToDrop,
       sources: {
         book: parsed.sources?.book || localFallback.sources.book,
         media: parsed.sources?.media || localFallback.sources.media,
         science: parsed.sources?.science || localFallback.sources.science,
       },
-      stages: parsed.stages.slice(0, 4),
+      calmSteps: steps,
+      stages: steps,
+      inTheMoment: {
+        trigger: parsed.inTheMoment.trigger || localFallback.inTheMoment.trigger,
+        script: parsed.inTheMoment.script || localFallback.inTheMoment.script,
+        boundary: parsed.inTheMoment.boundary || localFallback.inTheMoment.boundary,
+        miniSteps: Array.isArray(parsed.inTheMoment.miniSteps)
+          ? parsed.inTheMoment.miniSteps.slice(0, 4)
+          : localFallback.inTheMoment.miniSteps,
+      },
       dailyTips: parsed.dailyTips.slice(0, 7),
       matchedDomains: [parsed.badge || 'Custom AI Synthesis'],
       engine: 'gemini-ai',

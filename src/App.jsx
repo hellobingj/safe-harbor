@@ -471,7 +471,7 @@ export default function App() {
               onSetStage={async (trackId, stageIdx) => {
                 const nextStages = { ...growthStages, [trackId]: stageIdx };
                 setFamilyState((prev) => ({ ...prev, growthStages: nextStages }));
-                showToast(`Updated to Stage ${stageIdx + 1}`);
+                showToast(`Practicing Calm Mini-Step ${stageIdx + 1}`);
                 try {
                   await pushGrowthStagesToCloud(nextStages, profile.familyCode);
                 } catch {
