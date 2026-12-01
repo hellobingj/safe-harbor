@@ -90,7 +90,9 @@ export function loadLocalState() {
         parsed.chipUsage && typeof parsed.chipUsage === 'object' ? parsed.chipUsage : {},
       growthLogs: Array.isArray(parsed.growthLogs) ? parsed.growthLogs : [],
       growthCustomTracks: Array.isArray(parsed.growthCustomTracks)
-        ? parsed.growthCustomTracks
+        ? parsed.growthCustomTracks.filter(
+            (t) => t && t.id !== 'custom-growth-3749ae39-eb56-4f73-a78f-094905106771'
+          )
         : [],
       growthStages:
         parsed.growthStages && typeof parsed.growthStages === 'object'
@@ -289,7 +291,11 @@ function splitCloudData(rawLogs = [], rawScripts = []) {
     if (row.triggerId === 'growth-track') {
       try {
         const parsed = JSON.parse(row.scriptStandard || '{}');
-        if (parsed && parsed.id) {
+        if (
+          parsed &&
+          parsed.id &&
+          parsed.id !== 'custom-growth-3749ae39-eb56-4f73-a78f-094905106771'
+        ) {
           growthCustomTracks.push(parsed);
         }
       } catch {

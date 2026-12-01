@@ -7,7 +7,96 @@
  */
 
 export const BUILTIN_GROWTH_TRACKS = [
-  // ── 1. MEALTIME PEACE & FOOD COURAGE ────────────────────────
+  // ── 1. LIKING SCHOOL & RECLAIMING AUTONOMY (TOO MANY RULES) ──
+  {
+    id: 'liking-school-autonomy',
+    childId: 'child1',
+    badge: 'School & Autonomy',
+    title: 'Liking School & Reclaiming Autonomy (Too Many Rules)',
+    currentReality:
+      'Hates all schools—old and new—because teachers are always telling him what to do, directing who to play with, and making him nap when his body isn’t tired.',
+    northStar:
+      '{child} feels real pockets of choice, status, and self-direction inside the school day, stops feeling “bossed around all day,” and finds genuine bright spots he looks forward to.',
+    whyItHappens:
+      'When a bright, strong-willed, deeply feeling 4-year-old hates EVERY school (even with kind teachers), the problem isn’t the building—it’s Autonomy Starvation and Counterwill. For 6+ hours, adults dictate when he sits, transitions, who he plays near, and force his awake body onto a nap mat. Developmental psychologists call the instinctive pushback against constant external direction “counterwill”: his brain protects his personhood by declaring “I hate all schools!” You cannot cheerlead him into liking captivity; you help him warm up to school by restoring micro-pockets of agency, status, and choice.',
+    sources: {
+      book: 'Good Inside (Dr. Becky Kennedy), Ch. 16: Rudeness and Defiance, Ch. 25: Building Confidence, & Ch. 29: Deeply Feeling Kids',
+      media: 'Podcast: “Deeply Feeling Kids Need a Different Approach” & “How to Raise a Confident Kid”',
+      science:
+        'Self-Determination Theory—Autonomy, Competence & Relatedness (Deci & Ryan, 2000) & Gordon Neufeld’s Counterwill / Agency Protection in Early Childhood (Hold On to Your Kids).',
+    },
+    stages: [
+      {
+        title: 'Stage 1: Drop the Sales Pitch & Validate “Too Many Bosses”',
+        desc: 'Stop trying to convince him school is fun; name how exhausting it feels to follow teacher rules all day so his guard drops.',
+      },
+      {
+        title: 'Stage 2: Refill His “Power Cup” Before & After School',
+        desc: 'Give 3 real morning power choices + 15 minutes of post-school “{child} Is the Boss” play where he makes 100% of the rules.',
+      },
+      {
+        title: 'Stage 3: Partner With Teachers on Status, Play & Nap Agency',
+        desc: 'Replace feeling managed with an official Classroom Helper job, parallel-play permission, and a quiet non-sleeper nap pouch.',
+      },
+      {
+        title: 'Stage 4: Spot “One Pocket Where I Was the Boss”',
+        desc: 'Shift from “loving all of school” to noticing one corner, project, or choice each day that belonged to {child}.',
+      },
+    ],
+    dailyTips: [
+      {
+        title: 'Validate “Too Many Bosses” (Zero Cheerleading)',
+        action:
+          'When {child} says “I hate school,” trying to sell the positives (“Your teachers are nice! Friends are fun!”) triggers stronger counterwill because he feels unheard. Agree out loud that being told what to do for hours is genuinely hard.',
+        script:
+          '“You’re right, {child}—at school, teachers tell you when to clean up, who to play near, AND make you lie on a nap mat. Having bosses all day feels frustrating for a kid with big ideas! You don’t have to pretend you love rules.”',
+      },
+      {
+        title: '15 Minutes of “{child} Is the Boss” Play After School',
+        action:
+          'After 6 hours of following adult rules, his autonomy tank is on empty. Set a 15-minute timer at home where HE directs Mom or Dad completely (within safety)—tell you where to sit, what silly voice to use, and what to build.',
+        script:
+          '“Teachers were in charge all day at school—for the next 15 minutes, YOU are the total Boss of Dad/Mom! Tell me exactly what to do first.”',
+      },
+      {
+        title: 'Ask His Teacher for an Official “Classroom Specialist Job”',
+        action:
+          'Strong-willed 4-year-olds hate being *managed*, yet light up when trusted with *status and responsibility*. Ask his teacher for a daily job that gives him purpose during transitions (Line Scout, Plant Scientist, Book Inspector, Door Holder).',
+        script:
+          '“(To teacher:) {child} struggles when he feels directed all day, even when everyone is kind—could he have a small ‘helper job’ during tough transitions so he feels like your partner?”',
+      },
+      {
+        title: 'Protect His Right to Choose How & Who He Plays With',
+        action:
+          'Well-meaning teachers often nudge “Go play blocks with Leo!”, which makes an autonomous child dig in and hate peers. Ask teachers to let him choose solo or parallel play first, and give {child} a respectful boundary script he owns.',
+        script:
+          '“Even at school, you get to listen to your body about play. If a teacher suggests a group and you want space, you can say: ‘I’m building solo right now, maybe next turn.’”',
+      },
+      {
+        title: 'Upgrade Nap Mat Into a “Non-Sleeper Choice Pouch”',
+        action:
+          'Being forced to sleep when wide awake feels like punishment. Partner with his teacher so after 15 minutes of quiet body rest, {child} gets to open a special zipper pouch and *choose* between 2–3 silent items (Seek-and-Find book, reusable stickers, soft pipe cleaners).',
+        script:
+          '“Nobody can force a 4-year-old brain to sleep! After quiet rest starts, YOU get to pick which secret activity comes out of your nap pouch.”',
+      },
+      {
+        title: 'Load 3 Real “Power Decisions” Into Every Morning',
+        action:
+          'Don’t ask fake choices (“Ready for shoes?”). Give 3 concrete morning choices where his vote genuinely wins—which snack goes in the top compartment, which silly handshake at the door, and whether to hop or tiptoe to the gate.',
+        script:
+          '“Before school rules start, we need three {child}-Boss decisions: pretzels or apple slices on top? Secret fist-bump or dinosaur high-five at drop-off?”',
+      },
+      {
+        title: 'Ask “Where Were YOU the Boss Today?” (Never “Was School Good?”)',
+        action:
+          '“Did you like school today?” invites an automatic “NO!” Instead, at bedtime or dinner, ask a tiny agency-hunting question that trains his brain to recall moments he had control.',
+        script:
+          '“Tell me one thing YOU decided all by yourself at school today—even something tiny, like which marker color you grabbed or what you built!”',
+      },
+    ],
+  },
+
+  // ── 2. MEALTIME PEACE & FOOD COURAGE ────────────────────────
   {
     id: 'mealtime-peace',
     childId: 'child1',

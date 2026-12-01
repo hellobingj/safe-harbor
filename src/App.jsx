@@ -513,9 +513,23 @@ export default function App() {
                   ...prev,
                   growthCustomTracks: [track, ...(prev.growthCustomTracks || [])],
                 }));
-                showToast(`Added growth goal for ${activeChild.name}`);
+                showToast(`Saved playbook for ${activeChild.name}`);
                 try {
                   await pushGrowthTrackToCloud(track, profile.familyCode);
+                } catch (err) {
+                  setSyncError(err?.message || 'Saved locally; cloud sync failed');
+                }
+              }}
+              onUpdateCustomTrack={async (updatedTrack) => {
+                setFamilyState((prev) => ({
+                  ...prev,
+                  growthCustomTracks: (prev.growthCustomTracks || []).map((t) =>
+                    t.id === updatedTrack.id ? updatedTrack : t
+                  ),
+                }));
+                showToast('Upgraded to full Good Inside playbook!');
+                try {
+                  await pushGrowthTrackToCloud(updatedTrack, profile.familyCode);
                 } catch (err) {
                   setSyncError(err?.message || 'Saved locally; cloud sync failed');
                 }

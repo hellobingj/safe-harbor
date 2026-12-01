@@ -24,6 +24,7 @@ import {
   getEnvSupabaseConfig,
   saveRuntimeSupabaseConfig,
 } from '../lib/supabase';
+import { getSavedGeminiKey, saveGeminiKey } from '../lib/growthGenerator';
 
 const QUICK_SQL_SNIPPET = `-- Run supabase/schema.sql in Supabase -> SQL Editor
 -- Tables: families, moment_logs, custom_scripts, strategy_favorites`;
@@ -63,6 +64,9 @@ export default function FamilyView({
   const [sbUrl, setSbUrl] = useState(activeCfg.url || '');
   const [sbKey, setSbKey] = useState(activeCfg.anonKey || '');
   const [supabaseOpen, setSupabaseOpen] = useState(Boolean(activeCfg.source && !activeSheetsCfg.source));
+  const [geminiOpen, setGeminiOpen] = useState(Boolean(getSavedGeminiKey()));
+  const [geminiKey, setGeminiKey] = useState(() => getSavedGeminiKey());
+  const [geminiSaved, setGeminiSaved] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
 
   const handleProfileSubmit = (e) => {
@@ -361,6 +365,63 @@ export default function FamilyView({
           </button>
         </div>
       </form>
+
+      {/* Optional: Live Gemini AI Key for Hyper-Custom Playbooks */}
+      <div className="surface-card" style={{ padding: '13px 15px' }}>
+        <button
+          type="button"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            width: '100%',
+            background: 'none',
+            border: 'none',
+            padding: 0,
+            cursor: 'pointer',
+            color: 'var(--ink-secondary)',
+          }}
+          onClick={() => setGeminiOpen((o) => !o)}
+        >
+          <span className="section-label">
+            Optional: Live AI Playbook Key {geminiKey ? '(Active)' : '(Built-in Engine Ready)'}
+          </span>
+          {geminiOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+        </button>
+
+        {geminiOpen && (
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              saveGeminiKey(geminiKey);
+              setGeminiSaved(true);
+              setTimeout(() => setGeminiSaved(false), 2000);
+            }}
+            style={{ display: 'flex', flexDirection: 'column', gap: 11, marginTop: 12 }}
+          >
+            <p style={{ fontSize: '0.82rem', color: 'var(--ink-secondary)', lineHeight: 1.48 }}>
+              Safe Harbor’s built-in 14-topic <strong>Good Inside Playbook Engine</strong> works
+              100% free out of the box. Optionally paste a free Google Gemini API key here if you
+              ever want live AI deep-tailoring on hyper-specific custom goals.
+            </p>
+            <label className="field-group">
+              <span className="field-label">Gemini API Key (stored only on this phone)</span>
+              <input
+                type="password"
+                className="text-input"
+                placeholder="AIzaSy..."
+                value={geminiKey}
+                onChange={(e) => setGeminiKey(e.target.value)}
+              />
+            </label>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <button type="submit" className="btn-primary" style={{ flex: 1 }}>
+                {geminiSaved ? 'Saved!' : geminiKey.trim() ? 'Save AI Key' : 'Use Built-in Engine'}
+              </button>
+            </div>
+          </form>
+        )}
+      </div>
 
       {/* Optional Alternative: Supabase Sync */}
       <div className="surface-card" style={{ padding: '13px 15px' }}>

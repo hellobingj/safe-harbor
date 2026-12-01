@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import {
+  ArrowLeft,
   BookOpen,
   CheckCircle2,
   ChevronDown,
@@ -11,15 +12,21 @@ import {
   Sparkles,
   Sprout,
   Trash2,
+  Wand2,
   X,
 } from 'lucide-react';
 import { formatScript } from '../data/strategies';
 import { BUILTIN_GROWTH_TRACKS, getDailyTipIndex } from '../data/growthTracks';
+import {
+  QUICK_GROWTH_TOPICS,
+  generateGrowthPlaybook,
+} from '../lib/growthGenerator';
 import { formatRelativeTime } from '../lib/insights';
 
 function GrowthTrackCard({
   track,
   childName,
+  childAge,
   activeChildId,
   activeParentName,
   stageIndex,
@@ -28,34 +35,42 @@ function GrowthTrackCard({
   onLogCheckin,
   onDeleteLog,
   onDeleteTrack,
+  onUpdateTrack,
 }) {
   const [tipOffset, setTipOffset] = useState(0);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [noteOpen, setNoteOpen] = useState(false);
   const [noteText, setNoteText] = useState('');
+  const [upgrading, setUpgrading] = useState(false);
 
-  const stages = Array.isArray(track.stages) && track.stages.length > 0
-    ? track.stages
-    : [
-        { title: 'Stage 1: Lower Pressure & Build Safety', desc: 'Focus on calm consistency.' },
-        { title: 'Stage 2: Tiny Daily Reps', desc: 'Practice small, low-stakes steps.' },
-        { title: 'Stage 3: Growing Confidence', desc: 'Notice effort and self-trust.' },
-      ];
+  const stages =
+    Array.isArray(track.stages) && track.stages.length > 0
+      ? track.stages
+      : [
+          { title: 'Stage 1: Lower Pressure & Build Safety', desc: 'Focus on calm consistency.' },
+          { title: 'Stage 2: Tiny Daily Reps', desc: 'Practice small, low-stakes steps.' },
+          { title: 'Stage 3: Growing Confidence', desc: 'Notice effort and self-trust.' },
+        ];
   const safeStageIdx = Math.max(0, Math.min(stages.length - 1, Number(stageIndex) || 0));
   const currentStage = stages[safeStageIdx];
 
-  const tips = Array.isArray(track.dailyTips) && track.dailyTips.length > 0
-    ? track.dailyTips
-    : [
-        {
-          title: 'Daily Steady Rep',
-          action: track.northStar || 'Stay warm, low-pressure, and consistent today.',
-          script: track.customScript || '',
-        },
-      ];
+  const tips =
+    Array.isArray(track.dailyTips) && track.dailyTips.length > 0
+      ? track.dailyTips
+      : [
+          {
+            title: 'Daily Steady Rep',
+            action: track.northStar || 'Stay warm, low-pressure, and consistent today.',
+            script: track.customScript || '',
+          },
+        ];
   const tipIdx = getDailyTipIndex(track.id, tips.length, tipOffset);
   const activeTip = tips[tipIdx];
+
+  const isIncompleteLegacyTrack =
+    Boolean(track.isCustom) &&
+    (!track.whyItHappens || !track.sources || tips.length < 3);
 
   const winsCount = trackLogs.filter((l) => l.kind === 'win').length;
   const totalReps = trackLogs.length;
@@ -74,6 +89,33 @@ function GrowthTrackCard({
     });
     setNoteText('');
     setNoteOpen(false);
+  };
+
+  const handleUpgradeLegacyTrack = async () => {
+    if (!onUpdateTrack || upgrading) return;
+    setUpgrading(true);
+    try {
+      const built = await generateGrowthPlaybook({
+        customTitle: track.title,
+        description: track.currentReality || track.title,
+        selectedTopics: [],
+        childName,
+        childAge,
+      });
+      onUpdateTrack({
+        ...track,
+        badge: built.badge,
+        title: built.title,
+        currentReality: built.currentReality,
+        northStar: built.northStar,
+        whyItHappens: built.whyItHappens,
+        sources: built.sources,
+        stages: built.stages,
+        dailyTips: built.dailyTips,
+      });
+    } finally {
+      setUpgrading(false);
+    }
   };
 
   return (
@@ -108,6 +150,35 @@ function GrowthTrackCard({
           </button>
         )}
       </div>
+
+      {/* 1-Tap Upgrade Banner if an older custom track was saved without Good Inside synthesis */}
+      {isIncompleteLegacyTrack && onUpdateTrack && (
+        <div
+          style={{
+            background: 'var(--amber-50, hsl(42, 78%, 95%))',
+            border: '1px solid var(--amber-500)',
+            borderRadius: 'var(--radius-md)',
+            padding: '10px 12px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 8,
+          }}
+        >
+          <p style={{ fontSize: '0.8rem', color: 'var(--ink-primary)', lineHeight: 1.4 }}>
+            Want Safe Harbor to fill in the full Good Inside science, 4-stage plan, and 7 daily tips + scripts for this goal?
+          </p>
+          <button
+            type="button"
+            className="btn-primary"
+            style={{ minHeight: 36, fontSize: '0.82rem' }}
+            disabled={upgrading}
+            onClick={handleUpgradeLegacyTrack}
+          >
+            <Wand2 size={14} />
+            {upgrading ? 'Building Playbook…' : 'Upgrade to Full Good Inside Playbook'}
+          </button>
+        </div>
+      )}
 
       {/* Stage Progress Bar + Stepper */}
       <div
@@ -255,8 +326,8 @@ function GrowthTrackCard({
       >
         {detailsOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
         {detailsOpen
-          ? 'Hide why he does this & 4-stage plan'
-          : 'Why he does this (science) & 4-stage plan'}
+          ? 'Hide why this happens & 4-stage plan'
+          : 'Why this happens (science) & 4-stage plan'}
       </button>
 
       {detailsOpen && (
@@ -337,7 +408,7 @@ function GrowthTrackCard({
             type="text"
             className="text-input"
             style={{ minHeight: 38, fontSize: '0.84rem' }}
-            placeholder={`Optional note (e.g. used No-Thank-You bowl, ate snack at pickup…)`}
+            placeholder="Optional note (e.g. used Boss of Play timer, great drop-off…)"
             value={noteText}
             onChange={(e) => setNoteText(e.target.value)}
           />
@@ -459,16 +530,18 @@ export default function GrowthView({
   onLogCheckin,
   onDeleteLog,
   onAddCustomTrack,
+  onUpdateCustomTrack,
   onDeleteCustomTrack,
 }) {
   const [addOpen, setAddOpen] = useState(false);
-  const [title, setTitle] = useState('');
-  const [badge, setBadge] = useState('Daily Habit');
-  const [currentReality, setCurrentReality] = useState('');
-  const [northStar, setNorthStar] = useState('');
-  const [tipTitle, setTipTitle] = useState('');
-  const [tipAction, setTipAction] = useState('');
-  const [tipScript, setTipScript] = useState('');
+  const [builderStep, setBuilderStep] = useState('describe'); // 'describe' | 'preview'
+  const [description, setDescription] = useState('');
+  const [selectedTopics, setSelectedTopics] = useState([]);
+  const [customTitleOpen, setCustomTitleOpen] = useState(false);
+  const [customTitle, setCustomTitle] = useState('');
+  const [generating, setGenerating] = useState(false);
+  const [draftPlaybook, setDraftPlaybook] = useState(null);
+  const [editableDraftTitle, setEditableDraftTitle] = useState('');
 
   const kids =
     childrenList.length > 0
@@ -497,55 +570,68 @@ export default function GrowthView({
     return map;
   }, [growthLogs, currentChild.id]);
 
-  const handleSaveGoal = (e) => {
-    e.preventDefault();
-    if (!title.trim() || !tipAction.trim()) return;
+  const resetBuilderModal = () => {
+    setAddOpen(false);
+    setBuilderStep('describe');
+    setDescription('');
+    setSelectedTopics([]);
+    setCustomTitleOpen(false);
+    setCustomTitle('');
+    setDraftPlaybook(null);
+    setEditableDraftTitle('');
+    setGenerating(false);
+  };
 
+  const toggleTopic = (topicId) => {
+    setSelectedTopics((prev) =>
+      prev.includes(topicId) ? prev.filter((id) => id !== topicId) : [...prev, topicId]
+    );
+  };
+
+  const canGenerate =
+    description.trim().length > 0 ||
+    selectedTopics.length > 0 ||
+    customTitle.trim().length > 0;
+
+  const handleBuildPlaybook = async (e) => {
+    e.preventDefault();
+    if (!canGenerate || generating) return;
+    setGenerating(true);
+    try {
+      const generated = await generateGrowthPlaybook({
+        customTitle: customTitle.trim(),
+        description: description.trim(),
+        selectedTopics,
+        childName: currentChild.name,
+        childAge: currentChild.age,
+      });
+      setDraftPlaybook(generated);
+      setEditableDraftTitle(generated.title);
+      setBuilderStep('preview');
+    } finally {
+      setGenerating(false);
+    }
+  };
+
+  const handleConfirmSavePlaybook = () => {
+    if (!draftPlaybook) return;
     const newTrack = {
       id: `custom-growth-${crypto.randomUUID()}`,
       createdAt: new Date().toISOString(),
       createdBy: activeParentName || 'Mom',
       childId: currentChild.id,
-      badge: badge.trim() || 'Family Goal',
-      title: title.trim(),
-      currentReality: currentReality.trim(),
-      northStar: northStar.trim(),
+      badge: draftPlaybook.badge || 'Family Playbook',
+      title: editableDraftTitle.trim() || draftPlaybook.title,
+      currentReality: draftPlaybook.currentReality,
+      northStar: draftPlaybook.northStar,
+      whyItHappens: draftPlaybook.whyItHappens,
+      sources: draftPlaybook.sources,
+      stages: draftPlaybook.stages,
+      dailyTips: draftPlaybook.dailyTips,
       isCustom: true,
-      stages: [
-        {
-          title: 'Stage 1: Lower Pressure & Hold Safety',
-          desc: 'Drop power struggles and stay consistent on one calm boundary.',
-        },
-        {
-          title: 'Stage 2: Tiny Daily Reps',
-          desc: 'Practice micro-steps when calm—celebrate effort, not perfection.',
-        },
-        {
-          title: 'Stage 3: Building Self-Trust',
-          desc: `${currentChild.name} begins initiating or recovering faster with support.`,
-        },
-        {
-          title: 'Stage 4: Steady Habit',
-          desc: 'Feels familiar and safe most days.',
-        },
-      ],
-      dailyTips: [
-        {
-          title: tipTitle.trim() || 'Daily Micro-Practice',
-          action: tipAction.trim(),
-          script: tipScript.trim(),
-        },
-      ],
     };
-
     onAddCustomTrack(newTrack);
-    setTitle('');
-    setCurrentReality('');
-    setNorthStar('');
-    setTipTitle('');
-    setTipAction('');
-    setTipScript('');
-    setAddOpen(false);
+    resetBuilderModal();
   };
 
   return (
@@ -589,7 +675,7 @@ export default function GrowthView({
       <div className="reframe-banner">
         <span className="reframe-kicker">How Long-Term Skills Grow</span>
         <p className="reframe-text">
-          Big skills—eating peacefully, feeling safe at school, trying scary new things—aren’t taught during meltdowns. They grow through tiny, low-pressure daily reps when {currentChild.name}’s nervous system is calm.
+          Big skills—liking school, eating peacefully, trying scary new things—aren’t taught during meltdowns. Describe any struggle via <strong>+ Add Goal</strong> and Safe Harbor builds a full Good Inside playbook with daily tips & scripts.
         </p>
       </div>
 
@@ -597,16 +683,17 @@ export default function GrowthView({
       {allTracksForChild.length === 0 ? (
         <div className="empty-state">
           <Sprout size={26} color="var(--sage-600)" />
-          <div className="empty-title">No growth goals for {currentChild.name} yet</div>
+          <div className="empty-title">No growth playbooks for {currentChild.name} yet</div>
           <p className="empty-sub">
-            When you’re ready to work on a gentle long-term habit for {currentChild.name} (like sleep, weaning, sharing, or toddler transitions), tap <strong>Add Goal</strong> to track daily tips and wins.
+            Just describe a situation or habit you want help with for {currentChild.name} (like sleep, biting, weaning, or sharing)—Safe Harbor will search Good Inside teachings and write the complete playbook for you.
           </p>
           <button
             type="button"
             className="btn-primary"
             onClick={() => setAddOpen(true)}
           >
-            Add first goal for {currentChild.name}
+            <Wand2 size={16} />
+            Build a Playbook for {currentChild.name}
           </button>
         </div>
       ) : (
@@ -616,6 +703,7 @@ export default function GrowthView({
               key={track.id}
               track={track}
               childName={currentChild.name}
+              childAge={currentChild.age}
               activeChildId={currentChild.id}
               activeParentName={activeParentName}
               stageIndex={growthStages[track.id] ?? 0}
@@ -624,104 +712,287 @@ export default function GrowthView({
               onLogCheckin={onLogCheckin}
               onDeleteLog={onDeleteLog}
               onDeleteTrack={onDeleteCustomTrack}
+              onUpdateTrack={onUpdateCustomTrack}
             />
           ))}
         </div>
       )}
 
-      {/* Add Custom Growth Goal Modal Sheet */}
+      {/* Intelligent Good Inside Playbook Builder Sheet */}
       {addOpen && (
-        <div className="sheet-backdrop" onClick={() => setAddOpen(false)} role="dialog" aria-modal="true">
-          <form
-            className="sheet-panel"
-            onClick={(e) => e.stopPropagation()}
-            onSubmit={handleSaveGoal}
-          >
+        <div
+          className="sheet-backdrop"
+          onClick={resetBuilderModal}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="sheet-panel" onClick={(e) => e.stopPropagation()}>
             <div className="sheet-handle" />
             <div className="sheet-header">
-              <h2 className="sheet-title">Add Growth Goal for {currentChild.name}</h2>
+              <div>
+                <h2 className="sheet-title">
+                  {builderStep === 'describe'
+                    ? `Build a Playbook for ${currentChild.name}`
+                    : 'Your Good Inside Playbook'}
+                </h2>
+                <p style={{ fontSize: '0.8rem', color: 'var(--ink-secondary)', marginTop: 2 }}>
+                  {builderStep === 'describe'
+                    ? 'Just describe what’s hard—Safe Harbor writes the stages, science, and daily scripts.'
+                    : `Sourced from Dr. Becky’s Good Inside & child development research`}
+                </p>
+              </div>
               <button
                 type="button"
                 className="icon-btn"
-                onClick={() => setAddOpen(false)}
+                onClick={resetBuilderModal}
                 aria-label="Close"
               >
                 <X size={18} />
               </button>
             </div>
 
-            <label className="field-group">
-              <span className="field-label">What skill or habit are we building?</span>
-              <input
-                type="text"
-                className="text-input"
-                placeholder="e.g. Independent play, Potty confidence, Dropping pacifier"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                required
-              />
-            </label>
+            {builderStep === 'describe' ? (
+              <form
+                onSubmit={handleBuildPlaybook}
+                style={{ display: 'flex', flexDirection: 'column', gap: 14 }}
+              >
+                <label className="field-group">
+                  <span className="field-label">
+                    What’s going on, or what goal do you want help with?
+                  </span>
+                  <textarea
+                    id="growth-goal-prompt"
+                    className="text-area"
+                    style={{ minHeight: 92 }}
+                    placeholder={`Describe it naturally—e.g. “${currentChild.name} screams at bedtime and yells Go away Dad, only Mommy!” or “Gets jealous and rough whenever we hold the baby.”`}
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                  />
+                </label>
 
-            <label className="field-group">
-              <span className="field-label">Area tag</span>
-              <input
-                type="text"
-                className="text-input"
-                placeholder="e.g. Confidence, Sleep, Sibling, Eating"
-                value={badge}
-                onChange={(e) => setBadge(e.target.value)}
-              />
-            </label>
+                <div className="field-group">
+                  <span className="field-label">
+                    Optional quick topics (tap any that apply):
+                  </span>
+                  <div className="chip-wrap">
+                    {QUICK_GROWTH_TOPICS.map((topic) => {
+                      const active = selectedTopics.includes(topic.id);
+                      return (
+                        <button
+                          key={topic.id}
+                          type="button"
+                          className={`filter-chip ${active ? 'active' : ''}`}
+                          style={{ fontSize: '0.77rem', padding: '6px 11px' }}
+                          onClick={() => toggleTopic(topic.id)}
+                        >
+                          {topic.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
 
-            <label className="field-group">
-              <span className="field-label">What we’re seeing right now (optional)</span>
-              <textarea
-                className="text-area"
-                style={{ minHeight: 62 }}
-                placeholder={`What makes this hard for ${currentChild.name} right now?`}
-                value={currentReality}
-                onChange={(e) => setCurrentReality(e.target.value)}
-              />
-            </label>
+                {!customTitleOpen ? (
+                  <button
+                    type="button"
+                    className="expand-toggle"
+                    style={{ fontSize: '0.78rem' }}
+                    onClick={() => setCustomTitleOpen(true)}
+                  >
+                    + Optional: give this goal a custom title
+                  </button>
+                ) : (
+                  <label className="field-group">
+                    <span className="field-label">Custom goal title (optional)</span>
+                    <input
+                      type="text"
+                      className="text-input"
+                      placeholder="Leave blank to let Safe Harbor title it automatically"
+                      value={customTitle}
+                      onChange={(e) => setCustomTitle(e.target.value)}
+                    />
+                  </label>
+                )}
 
-            <label className="field-group">
-              <span className="field-label">Daily micro-practice (what we’ll do)</span>
-              <textarea
-                className="text-area"
-                style={{ minHeight: 68 }}
-                placeholder="e.g. Practice 3 minutes of special 1-on-1 play before asking him to play solo"
-                value={tipAction}
-                onChange={(e) => setTipAction(e.target.value)}
-                required
-              />
-            </label>
+                <button
+                  type="submit"
+                  id="growth-build-playbook-btn"
+                  className="btn-primary"
+                  disabled={!canGenerate || generating}
+                >
+                  <Wand2 size={16} />
+                  {generating
+                    ? 'Searching Good Inside & Building Guide…'
+                    : 'Build Full Good Inside Playbook'}
+                </button>
+              </form>
+            ) : (
+              draftPlaybook && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 13 }}>
+                  {/* Ready Badge */}
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      gap: 6,
+                      alignItems: 'center',
+                    }}
+                  >
+                    <span className="meta-tag helped">
+                      {draftPlaybook.stages.length} Stages · {draftPlaybook.dailyTips.length} Daily Tips + Scripts
+                    </span>
+                    <span className="meta-tag">{draftPlaybook.badge}</span>
+                  </div>
 
-            <label className="field-group">
-              <span className="field-label">Go-to phrase to say (optional)</span>
-              <input
-                type="text"
-                className="text-input"
-                placeholder={`e.g. “You’re in your Learning Space, ${currentChild.name}—I’m right here.”`}
-                value={tipScript}
-                onChange={(e) => setTipScript(e.target.value)}
-              />
-            </label>
+                  {/* Editable Title */}
+                  <label className="field-group">
+                    <span className="field-label">Playbook Title (edit if you’d like)</span>
+                    <input
+                      type="text"
+                      className="text-input"
+                      value={editableDraftTitle}
+                      onChange={(e) => setEditableDraftTitle(e.target.value)}
+                    />
+                  </label>
 
-            <label className="field-group">
-              <span className="field-label">Long-term North Star (optional)</span>
-              <input
-                type="text"
-                className="text-input"
-                placeholder="Where we hope to be in 1–2 months"
-                value={northStar}
-                onChange={(e) => setNorthStar(e.target.value)}
-              />
-            </label>
+                  {/* Why It Happens */}
+                  <div
+                    style={{
+                      background: 'var(--bg-subtle)',
+                      borderRadius: 'var(--radius-md)',
+                      padding: '11px 13px',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: 5,
+                    }}
+                  >
+                    <span className="detail-heading">Why This Happens (Good Inside Lens)</span>
+                    <p style={{ fontSize: '0.83rem', color: 'var(--ink-secondary)', lineHeight: 1.46 }}>
+                      {formatScript(draftPlaybook.whyItHappens, currentChild.name)}
+                    </p>
+                  </div>
 
-            <button type="submit" className="btn-primary">
-              Save Growth Goal
-            </button>
-          </form>
+                  {/* Sources */}
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: 7,
+                      fontSize: '0.76rem',
+                      color: 'var(--sage-700)',
+                      background: 'var(--sage-50)',
+                      padding: '9px 11px',
+                      borderRadius: 'var(--radius-sm)',
+                      lineHeight: 1.4,
+                    }}
+                  >
+                    <BookOpen size={14} style={{ flexShrink: 0, marginTop: 2 }} />
+                    <div>
+                      <div>
+                        <strong>Good Inside:</strong> {draftPlaybook.sources.book}
+                      </div>
+                      {draftPlaybook.sources.media && (
+                        <div style={{ marginTop: 2 }}>
+                          <strong>Media:</strong> {draftPlaybook.sources.media}
+                        </div>
+                      )}
+                      {draftPlaybook.sources.science && (
+                        <div style={{ marginTop: 2 }}>
+                          <strong>Clinical Science:</strong> {draftPlaybook.sources.science}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* 4 Stages Preview */}
+                  <div className="strategy-detail">
+                    <span className="detail-heading">4-Stage Roadmap</span>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 3 }}>
+                      {draftPlaybook.stages.map((st, i) => (
+                        <div
+                          key={i}
+                          style={{
+                            padding: '8px 10px',
+                            borderRadius: 'var(--radius-sm)',
+                            border: '1px solid var(--border-hairline)',
+                            background: 'var(--bg-surface)',
+                          }}
+                        >
+                          <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--ink-primary)' }}>
+                            {formatScript(st.title, currentChild.name)}
+                          </div>
+                          <div style={{ fontSize: '0.76rem', color: 'var(--ink-secondary)', marginTop: 2 }}>
+                            {formatScript(st.desc, currentChild.name)}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* 7 Daily Rotating Tips Preview */}
+                  <div className="script-box" style={{ gap: 7 }}>
+                    <span className="script-mode-label">
+                      Sample Day 1 Tip (of {draftPlaybook.dailyTips.length} Rotating Daily Practices)
+                    </span>
+                    <div style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--ink-primary)' }}>
+                      {formatScript(draftPlaybook.dailyTips[0].title, currentChild.name)}
+                    </div>
+                    <p style={{ fontSize: '0.82rem', color: 'var(--ink-secondary)', lineHeight: 1.45 }}>
+                      {formatScript(draftPlaybook.dailyTips[0].action, currentChild.name)}
+                    </p>
+                    {draftPlaybook.dailyTips[0].script && (
+                      <p
+                        className="script-quote"
+                        style={{
+                          fontSize: '0.88rem',
+                          paddingTop: 6,
+                          borderTop: '1px dashed var(--border-soft)',
+                        }}
+                      >
+                        {formatScript(draftPlaybook.dailyTips[0].script, currentChild.name)}
+                      </p>
+                    )}
+                    {draftPlaybook.dailyTips.length > 1 && (
+                      <div
+                        style={{
+                          fontSize: '0.75rem',
+                          color: 'var(--ink-muted)',
+                          paddingTop: 4,
+                        }}
+                      >
+                        <strong>Plus {draftPlaybook.dailyTips.length - 1} more daily tips included:</strong>{' '}
+                        {draftPlaybook.dailyTips
+                          .slice(1)
+                          .map((t) => formatScript(t.title, currentChild.name))
+                          .join(' · ')}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Actions */}
+                  <div style={{ display: 'flex', gap: 8 }}>
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      onClick={() => setBuilderStep('describe')}
+                    >
+                      <ArrowLeft size={15} />
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      id="growth-save-playbook-btn"
+                      className="btn-primary"
+                      style={{ flex: 1 }}
+                      onClick={handleConfirmSavePlaybook}
+                    >
+                      Save Playbook to Growth
+                    </button>
+                  </div>
+                </div>
+              )
+            )}
+          </div>
         </div>
       )}
     </>
